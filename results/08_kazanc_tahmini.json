@@ -1,0 +1,16 @@
+{
+ "MWh_basina_dengesizlik_TL_2024": {
+  "A_hava_yok": 16.14,
+  "B_2gun_once_tahmin": 14.51,
+  "tasarruf": 1.63
+ },
+ "izmir_2025_tuketim_TWh": {
+  "toplam": 13.06,
+  "serbest_olmayan": 7.9
+ },
+ "tahmini_yillik_tasarruf_milyon_TL": {
+  "izmir_serbest_olmayan": 12.9,
+  "izmir_toplam": 21.3
+ },
+ "not": "Kaba tahmin (varsayım): 2024 fiyatları, Türkiye geneli hata oranı, basitleştirilmiş dengesizlik kuralı."
+}

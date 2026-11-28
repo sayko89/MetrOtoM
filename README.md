@@ -31,7 +31,7 @@
 **MetrOtoM**, meteorolojik tahminleri ve iklimsel parametreleri makine öğrenmesiyle birleştirip perakende abone portföyünün saatlik tüketimini 48 saat önceden, belirsizlik aralığıyla birlikte tahmin eder. Tek bir tahmin motorundan iki çıktı üretir:
 
 - **Perakende paneli:** Portföy tahmini, "yarın 14:00–17:00 arası sapma riski yüksek" türünde dengesizlik uyarısı ve tahmini TL etkisi; ay sonu fatura tahminine göre fatura şoku yaşayacak abonelerin müşteri kaybı risk listesi.
-- **Abone bildirimi:** "Bu ay faturanız sıcak hava nedeniyle normalin üzerinde gelecek" uyarısı, yıllık 4.000 kWh sınırına yaklaşma bildirimi ve klima ya da sulama pompası kullanımını güneşli, ucuz saatlere kaydırma önerisi.
+- **Abone bildirimi:** "Bu ay faturanız sıcak hava nedeniyle normalin üzerinde gelecek" uyarısı, yıllık tüketim sınırına (2027'de 3.000 kWh) yaklaşma bildirimi ve klima ya da sulama pompası kullanımını güneşli, ucuz saatlere kaydırma önerisi.
 
 İki çıktı birbirini besler: aboneler tüketimlerini kaydırdıkça portföy talebi daha öngörülebilir olur, dengesizlik maliyeti ve müşteri kaybı birlikte azalır.
 
@@ -45,8 +45,8 @@
 |---|---|
 | **Hava, tüketimin en büyük dış etkeni** | İklim değişikliğiyle sıklaşan sıcak hava dalgaları soğutmanın toplam talepteki payını artırıyor ve günlük tüketim rekorlarına yol açıyor ([Ember](https://ember-energy.org/tr/analizler/artan-sogutma-tuketimi-gunes-enerjisi-ve-esneklik-cozumleri-ile-karsilanabilir/rekor-sicakliklar-turkiyenin-elektrik-talebini-tum)). Yanlış tahminin bedeli tedarikçiye dengesizlik maliyeti olarak döner. |
 | **Doğru tahminin değeri artıyor** | Mayıs 2026'da üretimde yenilenebilir payı %73'e çıktı ve toptan fiyatlar 2011'den bu yana en düşük seviyeye indi ([Ember](https://ember-energy.org/tr/analizler/yenilenebilir-enerji-turkiyede-devlet-desteginde-750-milyon-dolar-tasarruf-sagladi/)). Güneşli öğle saatleri ucuzladıkça tüketimi o saatlere kaydırmanın değeri büyüyor. |
-| **Fatura şoku** | 2026'dan itibaren yıllık 4.000 kWh'i aşan mesken aboneleri devlet desteğinden çıkıp maliyet bazlı tarifeye geçti; bu, 43 milyon abonenin yaklaşık %6'sı ([Habertürk](https://www.haberturk.com/ozel-icerikler/guntay-simsek-1019/3859157-elektrikte-cok-tuketenler-icin-maliyet-bazli-fatura-donemi)). |
-| **Müşteri kaybı riski** | Türkiye'de 21 perakende elektrik şirketi var ve tüketici bulunduğu ilden bağımsız olarak istediği şirketle anlaşabiliyor ([Yeni Asır](https://www.yeniasir.com.tr/ekonomi/2026/07/09/elektrikte-serbest-tuketicilige-rekor-ilgi)). Ege'nin dört ilinde ticarethane tüketiminin %57–73'ü zaten serbest tüketicilere ait ([Analiz 3](#ön-analizler)). |
+| **Fatura şoku** | 2026'dan itibaren yıllık 4.000 kWh'i aşan mesken aboneleri devlet desteğinden çıkıp maliyet bazlı tarifeye geçti; bu, 43 milyon abonenin yaklaşık %6'sı ([Habertürk](https://www.haberturk.com/ozel-icerikler/guntay-simsek-1019/3859157-elektrikte-cok-tuketenler-icin-maliyet-bazli-fatura-donemi)). EPDK sınırı 2027 için 3.000 kWh'e (aylık ortalama 250 kWh) indirdi; yaklaşık 6,5 milyon mesken abonesi etkilenecek ve 2026 tüketimi de hesaba katılacak ([Bloomberg HT](https://www.bloomberght.com/epdk-son-kaynak-tedarik-tarifesinde-limiti-dusurdu-3792931)). |
+| **Müşteri kaybı riski** | Türkiye'de 21 perakende elektrik şirketi var ve tüketici bulunduğu ilden bağımsız olarak istediği şirketle anlaşabiliyor ([Yeni Asır](https://www.yeniasir.com.tr/ekonomi/2026/07/09/elektrikte-serbest-tuketicilige-rekor-ilgi)). İzmir dışındaki dört Ege ilinde (Manisa, Aydın, Denizli, Muğla) ticarethane tüketiminin %57–73'ü zaten serbest tüketicilere ait ([Analiz 3](#ön-analizler)). |
 
 ## Bir bakışta
 
@@ -60,6 +60,7 @@
 | Ön test | 2 gün önceki gerçek hava tahminiyle: yaklaşık dengesizlik maliyeti yazın −%13, sıcak hava dalgası günlerinde −%14 |
 | Meteorolojik katkı | Termal gecikme, derece-saatler, ısı birikimi, FAO-56 buharlaşma-terleme, kentsel ısı adası düzeltmesi, kıyı–iç kent ayrımı |
 | İş modeli (varsayım) | Abone sayısına göre fiyatlanan yıllık yazılım lisansı (SaaS); önce Aydem ve Gediz Perakende'de pilot |
+| Kaba kazanç tahmini (varsayım) | Dengesizlik maliyeti MWh başına 16,1 TL'den 14,5 TL'ye (2024 fiyatları); İzmir'de serbest tüketici olmayan abonelerin 2025 tüketimiyle (7,9 TWh) yalnız İzmir için yılda ≈13 milyon TL ([Analiz 8](analysis/08_kazanc_tahmini.py)) |
 
 <br>
 
@@ -143,6 +144,7 @@ python 04_izmir_aylik.py
 python 05_kentsel_isi_adasi.py
 python 06_sekil.py                 # Şekil 1, 01 ve 04'ün çıktısını kullanır
 python 07_tahminle_ontest.py       # 2 gün önceki gerçek tahminlerle ön test, ~5 dk
+python 08_kazanc_tahmini.py        # kaba kazanç tahmini, 07'nin çıktısını kullanır
 ```
 
 MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_isi_adasi.js) dosyasını [Google Earth Engine Code Editor](https://code.earthengine.google.com)'a yapıştırıp **Run**'a basın; **Tasks** sekmesinden `metrotom_isi_adasi` işini başlatın, CSV Google Drive'a iner.
@@ -159,6 +161,7 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`analysis/05_kentsel_isi_adasi.py`](analysis/05_kentsel_isi_adasi.py) | Kentsel ısı adası, denizellik, ızgara verisi düzeltmesi |
 | [`analysis/06_sekil.py`](analysis/06_sekil.py) | Şekil 1 |
 | [`analysis/07_tahminle_ontest.py`](analysis/07_tahminle_ontest.py) | Eğitim gerçekleşen havayla, test 2 gün önceki gerçek tahminlerle |
+| [`analysis/08_kazanc_tahmini.py`](analysis/08_kazanc_tahmini.py) | MWh başına dengesizlik tasarrufu × İzmir portföyü: kaba yıllık kazanç tahmini |
 | [`gee/kentsel_isi_adasi.js`](gee/kentsel_isi_adasi.js) | Google Earth Engine: MODIS ile kent ve kırsal gece/gündüz yüzey sıcaklığı |
 | [`data/`](data) | EPİAŞ, Open-Meteo (gerçekleşen ve 2 gün önceki tahmin) ve MODIS verileri |
 | [`results/`](results) | Analiz çıktıları (JSON, CSV) |

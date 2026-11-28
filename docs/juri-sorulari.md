@@ -15,10 +15,10 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 → Perakendeci enerjiyi önceden satın alıyor. Tahmin tutmazsa fark dengesizlik maliyeti olarak geri dönüyor. Hava, tüketimin en büyük dış etkeni; sıcak hava dalgası tam bu riski büyütüyor.
 
 **3. Fatura şoku gerçekten var mı?**
-→ Ege'nin dört ilinde (Manisa, Aydın, Denizli, Muğla) Nisan'dan Temmuz 2025'e mesken tüketimi günlük bazda %30 arttı [3]. İzmir'de Mayıs'tan Ağustos'a %88 [4]. 2026'dan itibaren yıllık 4.000 kWh'i aşan aboneler maliyet bazlı tarifeye geçti, bu da sıçramayı faturaya daha sert yansıtıyor.
+→ İzmir dışındaki dört ilde (Manisa, Aydın, Denizli, Muğla) Nisan'dan Temmuz 2025'e mesken tüketimi günlük bazda %30 arttı [3]. İzmir'de Mayıs'tan Ağustos'a %88 [4]. 2026'dan itibaren yıllık 4.000 kWh'i aşan aboneler maliyet bazlı tarifeye geçti; EPDK bu sınırı 2027 için 3.000 kWh'e indirdi, yaklaşık 6,5 milyon mesken abonesi etkilenecek. Sınır düştükçe fatura şoku yaşayan abone sayısı artıyor.
 
 **4. Müşteri kaybıyla ne ilgisi var?**
-→ Ege'nin dört ilinde ticarethane tüketiminin %57–73'ü zaten serbest tüketicilerde; meskende bu oran dört ilin toplamında %3'ün altında [3]. Rekabet ticarethanede yoğun, meskende yeni başlıyor. Yüksek fatura alan abone geçmeye en yatkın abone.
+→ İzmir dışındaki dört ilde ticarethane tüketiminin %57–73'ü zaten serbest tüketicilerde; meskende bu oran dört ilin toplamında %3'ün altında [3]. Rekabet ticarethanede yoğun, meskende yeni başlıyor. Yüksek fatura alan abone geçmeye en yatkın abone.
 
 **5. Neden sanayiye odaklanmıyorsunuz?**
 → Sanayi havaya az duyarlı: Nisan'dan Temmuz'a sadece %5 arttı [3]. Mesken (+%30), ticarethane (+%75) ve tarımsal sulama (~6 kat) havayla oynuyor. Bizim meteoroloji avantajımız bu segmentlerde işe yarıyor.
@@ -117,6 +117,9 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 
 **30. Bunu kim, neden satın alır?**
 → Önce Aydem ve Gediz Perakende'de pilot. Sonra piyasadaki tüm perakende tedarikçiler, çünkü hepsi aynı dengesizlik riskini taşıyor. Gelir modeli (varsayım): abone sayısına göre fiyatlanan yıllık yazılım lisansı.
+
+**30b. Şirkete ne kazandırır, rakam verebilir misiniz?**
+→ Kaba bir tahmin, varsayım olarak: gerçek hava tahminiyle yaptığımız testte yaklaşık dengesizlik maliyeti MWh başına 16,1 TL'den 14,5 TL'ye indi (2024 fiyatları). Bunu İzmir'de serbest tüketici olmayan abonelerin 2025 tüketimine (7,9 TWh) uygularsak yalnız İzmir için yılda yaklaşık 13 milyon TL [8]. Bölge bazlı hata Türkiye genelinden yüksek olacağı için temkinli bir tahmin olduğunu düşünüyoruz; çağrı ve müşteri kaybı kazancı buna dahil değil. Gerçek değeri pilotta ölçeceğiz.
 
 **31. Piyasada talep tahmini yapan çözümler zaten yok mu?**
 → Var. Bizim farkımız üç şey: (1) meteoroloji uzmanlığıyla kurulan girdiler (termal gecikme, ısı adası, kıyı etkisi, ET₀), (2) aynı tahmini hem tedarikçiye hem aboneye çevirmek, (3) hava ile müşteri kaybını birbirine bağlamak.

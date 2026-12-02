@@ -1,0 +1,94 @@
+# Kullanım senaryoları
+
+MetrOtoM'u kimin, hangi anda, nasıl kullanacağını altı senaryoda anlatıyoruz. İlk ikisi perakende şirketinin içinde, kalan dördü abone tarafında. Demo ekranları da bu senaryolardan çıkacak.
+
+Her senaryoda rakamlar ya ön analizlerimizden gelir (köşeli parantezde analiz numarası, ayrıntı `results/` klasöründe) ya da **varsayım** olarak işaretlenir. Bildirim metinleri örnektir.
+
+| # | Kullanıcı | Kanal | Ana çıktı |
+|---|---|---|---|
+| 1 | Enerji alım uzmanı | Perakende paneli | 48 saatlik portföy tahmini ve dengesizlik riski |
+| 2 | Müşteri ilişkileri ekibi | Perakende paneli | Fatura şoku ve müşteri kaybı risk listesi |
+| 3 | Tek zamanlı mesken abonesi | SMS / web bildirimi | Fatura tahmini, tüketimi azaltma önerisi, 3.000 kWh sınır uyarısı |
+| 4 | Üç zamanlı mesken abonesi | SMS / web bildirimi | Puanttan geceye kaydırma önerisi |
+| 5 | GES'li tarımsal sulama abonesi | SMS / web bildirimi | Pompayı güneşli saatlere alma önerisi |
+| 6 | Kent merkezindeki abone (arka planda) | Model düzeltmesi | Kentsel ısı adasına göre düzeltilmiş tahmin |
+
+---
+
+## 1. Enerji alım uzmanı: sıcak hava dalgası geliyor
+
+| | |
+|---|---|
+| **Kullanıcı** | Perakende şirketinde gün öncesi piyasada (GÖP) alım yapan uzman |
+| **Durum** | Pazartesi sabahı. Hava tahminleri Çarşamba için Ege'de sıcak hava dalgası gösteriyor. |
+| **Sistem ne yapar** | 48 saatlik portföy tahminini belirsizlik aralığıyla (%10–%90) gösterir. Sapma riskinin yüksek olduğu saatleri işaretler: *"Çarşamba 14:00–17:00 arası sapma riski yüksek. Hava girdisiz modele göre tahmin +X MWh; tahmini dengesizlik etkisi Y TL."* |
+| **Kullanıcı ne yapar** | Çarşamba için GÖP pozisyonunu günceller. Nihai karar her zaman insanda. |
+| **Gösterge** | Tahmin hatası (MAPE), dengesizlik maliyeti (TL/MWh) |
+| **Dayanak** | 2 gün önceki gerçek hava tahminiyle yaklaşık dengesizlik maliyeti yazın −%13,5, sıcak hava dalgası günlerinde −%14 [1b]. İzmir portföyü için kaba yıllık tasarruf ≈13 milyon TL (**varsayım**, 2024 fiyatları) [8]. |
+
+## 2. Müşteri ilişkileri ekibi: fatura gelmeden önce harekete geçmek
+
+| | |
+|---|---|
+| **Kullanıcı** | Müşteri ilişkileri ve çağrı merkezi yöneticisi |
+| **Durum** | Temmuz ortası. Sıcak iki hafta sürdü, faturalar henüz kesilmedi. |
+| **Sistem ne yapar** | Her abonenin ay sonu fatura tahminini geçmiş aylarla karşılaştırır. Faturası belirgin artacak ve serbest tüketici olabilecek aboneleri öncelik sırasıyla listeler. |
+| **Kullanıcı ne yapar** | Listedeki abonelere fatura gelmeden bilgilendirme ve gerekirse kampanya ya da tarife önerisi gönderir; çağrı merkezini olası yoğunluğa göre hazırlar. |
+| **Gösterge** | Fatura kaynaklı çağrı sayısı, geç ödeme oranı, başka tedarikçiye geçen abone sayısı |
+| **Dayanak** | İzmir'de mesken tüketimi Mayıs'tan Ağustos'a %88 arttı; zirve en sıcak aydan (Temmuz) bir ay sonra geliyor, yani faturanın sıcaktan haftalar sonra gelmesi uyarı için zaman bırakıyor [4]. İzmir dışındaki dört ilde ticarethane tüketiminin %57–73'ü zaten serbest tüketicilerde [3]. Çağrı ve müşteri kaybındaki azalma **henüz ölçülmedi**; pilotta ölçülecek. |
+
+## 3. Tek zamanlı mesken abonesi: sınıra yaklaşıyor
+
+| | |
+|---|---|
+| **Kullanıcı** | İzmir'de klima kullanan, tek zamanlı tarifedeki bir aile |
+| **Durum** | Ağustos. Yıl başından beri tüketimi yıllık 3.000 kWh sınırına yaklaşıyor. 2027'de bu sınırı aşan mesken aboneleri devlet destekli tarifeden çıkıyor. |
+| **Sistem ne yapar** | Hava tahminine göre bu ayın faturasını ve yıl sonu toplamını tahmin eder. Tek zamanlı tarifede birim fiyat her saatte aynı olduğu için saat kaydırma önermez; **miktarı azaltma** önerir. |
+| **Örnek bildirim** | *"Bu hafta sıcak hava dalgası bekleniyor; bu ayki faturanız normalin üzerinde gelecek. Bu gidişle yıllık 3.000 kWh sınırını Kasım'da aşabilirsiniz. Klimayı 24–26°C'de tutmak ve kullanılmayan odalarda kapatmak sınırın altında kalmanıza yardımcı olur."* |
+| **Kullanıcı ne yapar** | Sıcak dönemde tüketimini azaltır; isterse tarife önerisine bakar. |
+| **Gösterge** | Sınırı aşan abone sayısı, bildirim sonrası tüketim değişimi |
+| **Dayanak** | İzmir'de bir ay boyunca günlük ortalama sıcaklık 22°C'nin 1°C üzerinde kalınca mesken tüketimi yaklaşık %9 artıyor [4]. Bildirimin tüketimi ne kadar azaltacağı **henüz ölçülmedi** (H3). Klima ayar önerisi genel tasarruf önerisidir; etkisi pilotta ölçülecek. |
+
+## 4. Üç zamanlı mesken abonesi: puanttan geceye
+
+| | |
+|---|---|
+| **Kullanıcı** | Üç zamanlı tarifedeki bir hane |
+| **Durum** | Sıcak bir günün akşamı; çamaşır ve bulaşık makinesi genelde 18:00–21:00 arasında çalışıyor. |
+| **Sistem ne yapar** | Üç zamanlı tarifede en pahalı dilim puant (17:00–22:00), en ucuz dilim gece (22:00–06:00). Ertelenebilir yükleri geceye kaydırmayı önerir. |
+| **Örnek bildirim** | *"Bugün akşam saatleri (17:00–22:00) en pahalı dilim. Çamaşır ve bulaşık makinesini 22:00'den sonra çalıştırırsanız bu ay yaklaşık X TL tasarruf edersiniz."* |
+| **Kullanıcı ne yapar** | Makineleri zamanlayıcıyla geceye alır. |
+| **Gösterge** | Puant dilimdeki tüketim payı, abonenin faturasındaki değişim |
+| **Dayanak** | Tarife dilimleri. Kaydırma miktarı **henüz ölçülmedi** (H3). |
+
+## 5. GES'li tarımsal sulama abonesi: pompayı güneşe göre çalıştırmak
+
+| | |
+|---|---|
+| **Kullanıcı** | Manisa'da çatısında ya da tarlasında GES olan, elektrikli pompayla sulama yapan çiftçi |
+| **Durum** | Yaz. Önümüzdeki iki gün açık ve sıcak; bitkinin su ihtiyacı yüksek. |
+| **Sistem ne yapar** | Hava tahmininden FAO-56 yöntemiyle bitkinin günlük su ihtiyacını (ET₀) hesaplar ve GES üretiminin yüksek olacağı saatleri gösterir. Tarımsal sulama aboneleri saatlik mahsuplaşmaya tabi olduğu için pompayı güneşli saatlerde çalıştırmak faturaya doğrudan yansır. |
+| **Örnek bildirim** | *"Yarın bitkilerinizin su ihtiyacı yüksek. Paneliniz 10:00–16:00 arasında en yüksek üretimi yapacak; pompayı bu saatlerde çalıştırırsanız şebekeden çekeceğiniz elektrik azalır."* |
+| **Kullanıcı ne yapar** | Sulamayı güneşli saatlere planlar. |
+| **Gösterge** | Şebekeden çekilen elektrik, öz tüketim oranı |
+| **Dayanak** | İzmir dışındaki dört ilde tarımsal sulama tüketimi Nisan'dan Temmuz'a günlük bazda ~6 kat arttı [3]. Saatlik mahsuplaşma kuralı: meskende aylık mahsuplaşma korunurken ticarethane ve tarımsal sulamada saatlik. Tasarruf miktarı **henüz ölçülmedi**; sulama modülü yol haritasında Faz 3'te. |
+
+## 6. Kent merkezindeki abone: hava verisinin göremediği ısı
+
+| | |
+|---|---|
+| **Kullanıcı** | Doğrudan bir kullanıcı yok; modelin arka planındaki düzeltme. Konak'taki bir apartman ile Urla'daki bir müstakil ev örneği. |
+| **Durum** | Aynı hava tahmini iki abone için de aynı sıcaklığı gösteriyor. |
+| **Sistem ne yapar** | MODIS uydu verisiyle ölçülen kentsel ısı adası farkını abonenin konumuna göre ekler. Kent merkezindeki abone için gece soğutma ihtiyacını, dolayısıyla tüketim ve fatura tahminini yukarı düzeltir. |
+| **Kullanıcı ne yapar** | Kent merkezindeki abone, 3. ve 4. senaryodaki bildirimleri daha isabetli tahminlerle alır. |
+| **Gösterge** | Kent merkezi ve kırsal aboneler için ayrı ayrı tahmin hatası |
+| **Dayanak** | İzmir'de yazın kent geceleri kırsaldan ortalama 1,7°C daha sıcak; bu farkı hesaba katınca yaz gecesi soğutma ihtiyacı yaklaşık %38 artıyor [5]. Uydu yüzey sıcaklığını ölçer, hava sıcaklığını değil; abone düzeyindeki etkisi **henüz ölçülmedi**. |
+
+---
+
+## Senaryoların ortak varsayımları
+
+- Abone verisi pilotta **anonimleştirilmiş ve toplulaştırılmış** olarak kullanılır; bildirimler şirketin kendi SMS ve web kanalından gider.
+- Abonenin tarife türü (tek zamanlı, üç zamanlı) ve GES durumu şirketin kayıtlarından alınır.
+- Kaydırma tek zamanlı abonenin faturasını değiştirmez ama perakendecinin alım ve dengesizlik maliyetini düşürür. Bu kazancın bir kısmı kampanya veya puanla aboneyle paylaşılabilir (**varsayım**).
+- Bildirimlerin abone davranışını ne kadar değiştireceği (H3) henüz ölçülmedi; pilotta sınırlı bir abone grubunda ölçülecek.

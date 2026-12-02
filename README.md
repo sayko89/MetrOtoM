@@ -31,9 +31,9 @@
 **MetrOtoM**, meteorolojik tahminleri ve iklimsel parametreleri makine öğrenmesiyle birleştirip perakende abone portföyünün saatlik tüketimini 48 saat önceden, belirsizlik aralığıyla birlikte tahmin eder. Tek bir tahmin motorundan iki çıktı üretir:
 
 - **Perakende paneli:** Portföy tahmini, "yarın 14:00–17:00 arası sapma riski yüksek" türünde dengesizlik uyarısı ve tahmini TL etkisi; ay sonu fatura tahminine göre fatura şoku yaşayacak abonelerin müşteri kaybı risk listesi.
-- **Abone bildirimi:** "Bu ay faturanız sıcak hava nedeniyle normalin üzerinde gelecek" uyarısı, yıllık tüketim sınırına (2027'de 3.000 kWh) yaklaşma bildirimi ve klima ya da sulama pompası kullanımını güneşli, ucuz saatlere kaydırma önerisi.
+- **Abone bildirimi:** "Bu ay faturanız sıcak hava nedeniyle normalin üzerinde gelecek" uyarısı, yıllık tüketim sınırına (2027'de 3.000 kWh) yaklaşma bildirimi ve **abonenin tarifesine göre** tasarruf önerisi (aşağıdaki tablo).
 
-İki çıktı birbirini besler: aboneler tüketimlerini kaydırdıkça portföy talebi daha öngörülebilir olur, dengesizlik maliyeti ve müşteri kaybı birlikte azalır.
+İki çıktı birbirini besler: aboneler önerilere göre tüketimlerini azaltıp kaydırdıkça portföy talebi daha öngörülebilir olur, dengesizlik maliyeti ve müşteri kaybı birlikte azalır.
 
 > Bu repo bir **proje fikri ve ön analiz** çalışmasıdır. Tüm analizler başvuru aşamasında **açık verilerle** yapıldı; aboneye ait veri kullanılmadı. Sonuçlar **ön bulgudur**, sınırlılıkları [aşağıda](#varsayımlar-ve-sınırlar) yazılı.
 
@@ -44,7 +44,7 @@
 | | |
 |---|---|
 | **Hava, tüketimin en büyük dış etkeni** | İklim değişikliğiyle sıklaşan sıcak hava dalgaları soğutmanın toplam talepteki payını artırıyor ve günlük tüketim rekorlarına yol açıyor ([Ember](https://ember-energy.org/tr/analizler/artan-sogutma-tuketimi-gunes-enerjisi-ve-esneklik-cozumleri-ile-karsilanabilir/rekor-sicakliklar-turkiyenin-elektrik-talebini-tum)). Yanlış tahminin bedeli tedarikçiye dengesizlik maliyeti olarak döner. |
-| **Doğru tahminin değeri artıyor** | Mayıs 2026'da üretimde yenilenebilir payı %73'e çıktı ve toptan fiyatlar 2011'den bu yana en düşük seviyeye indi ([Ember](https://ember-energy.org/tr/analizler/yenilenebilir-enerji-turkiyede-devlet-desteginde-750-milyon-dolar-tasarruf-sagladi/)). Güneşli öğle saatleri ucuzladıkça tüketimi o saatlere kaydırmanın değeri büyüyor. |
+| **Doğru tahminin değeri artıyor** | Mayıs 2026'da üretimde yenilenebilir payı %73'e çıktı ve toptan fiyatlar aylık bazda tüm zamanların en düşük seviyesine indi ([Ember](https://ember-energy.org/tr/analizler/yenilenebilir-enerji-turkiyede-devlet-desteginde-750-milyon-dolar-tasarruf-sagladi/)). Fiyatlar saatten saate bu kadar oynarken tüketimi doğru tahmin etmek, perakendecinin alım maliyetini doğrudan etkiliyor. |
 | **Fatura şoku** | 2026'dan itibaren yıllık 4.000 kWh'i aşan mesken aboneleri devlet desteğinden çıkıp maliyet bazlı tarifeye geçti; bu, 43 milyon abonenin yaklaşık %6'sı ([Habertürk](https://www.haberturk.com/ozel-icerikler/guntay-simsek-1019/3859157-elektrikte-cok-tuketenler-icin-maliyet-bazli-fatura-donemi)). EPDK sınırı 2027 için 3.000 kWh'e (aylık ortalama 250 kWh) indirdi; yaklaşık 6,5 milyon mesken abonesi etkilenecek ve 2026 tüketimi de hesaba katılacak ([Bloomberg HT](https://www.bloomberght.com/epdk-son-kaynak-tedarik-tarifesinde-limiti-dusurdu-3792931)). |
 | **Müşteri kaybı riski** | Türkiye'de 21 perakende elektrik şirketi var ve tüketici bulunduğu ilden bağımsız olarak istediği şirketle anlaşabiliyor ([Yeni Asır](https://www.yeniasir.com.tr/ekonomi/2026/07/09/elektrikte-serbest-tuketicilige-rekor-ilgi)). İzmir dışındaki dört Ege ilinde (Manisa, Aydın, Denizli, Muğla) ticarethane tüketiminin %57–73'ü zaten serbest tüketicilere ait ([Analiz 3](#ön-analizler)). |
 
@@ -101,14 +101,23 @@ flowchart LR
     E --> F
     F --> G["48 saatlik olasılıksal<br>portföy tahmini"]
     G --> H["Perakende paneli<br>dengesizlik riski · TL etkisi<br>müşteri kaybı listesi"]
-    G --> I["Abone bildirimi<br>fatura tahmini · kaydırma önerisi"]
+    G --> I["Abone bildirimi<br>fatura tahmini · tarifeye göre öneri"]
     I -->|"tüketim değişimi"| F
 ```
 
 1. **Veri katmanı.** Geçmiş hava için ERA5, 48 saatlik tahmin için Open-Meteo; 2 m sıcaklık, bağıl nem, rüzgâr, bulutluluk, güneş radyasyonu ve yağış. Tüketim ve piyasa tarafında EPİAŞ'ın tüketim, PTF ve SMF verileri. Pilotta Aydem ve Gediz Perakende'nin anonimleştirilmiş akıllı sayaç verisi.
 2. **Meteorolojik öznitelikler.** Meteoroloji mühendislerimiz tüketimi fiziksel olarak açıklayan girdileri tasarlar: hissedilen sıcaklık, soğutma ve ısıtma derece-saatleri, termal gecikme (ön testte 1–2 saat), ardışık sıcak günler, çatı GES'ini etkileyen güneşlenme, tarımsal sulama için FAO-56 Penman-Monteith ET₀, kentsel ısı adası düzeltmesi ve kıyı–iç kent ayrımı.
 3. **Model.** XGBoost doğrusal olmayan ve ani hava etkilerini, LSTM zamana bağlı örüntüleri ve ısı birikimini öğrenir. Kuantil regresyonla %10–%90 belirsizlik aralığı üretilir. Modeller segment bazında eğitilir.
-4. **Karar katmanı.** Perakende paneli ve abone bildirimi. Nihai alım kararı insan onayıyla verilir.
+4. **Karar katmanı.** Perakende paneli ve abone bildirimi. Nihai alım kararı insan onayıyla verilir. Abone önerisi tarifeye göre değişir, çünkü saatin faturaya etkisi tarifeye bağlı:
+
+   | Abone | Öneri | Neden |
+   |---|---|---|
+   | Tek zamanlı mesken (çoğunluk) | Tüketimi **azaltma** önerileri ve yıllık sınıra (2027'de 3.000 kWh) yaklaşma uyarısı | Tek zamanlı tarifede birim fiyat her saatte aynı; saat kaydırmak faturayı değiştirmez |
+   | Üç zamanlı mesken | Puanttan (17–22) geceye (22–06) kaydırma | En pahalı dilim puant, en ucuz dilim gece |
+   | GES'li ticarethane ve tarımsal sulama | Klima ve pompa kullanımını mümkün olduğunca güneşli saatlere alma | Bu gruplarda lisanssız üretim saatlik mahsuplaşmaya tabi; meskende aylık mahsuplaşma korunuyor ([Para Dergi](https://paradergi.com.tr/sektorler/2026/07/01/lisanssiz-geste-saatlik-mahsuplasma-donemi)) |
+   | Herkes | Tüketim profiline göre uygun tarife önerisi | Örneğin gece tüketimi yüksek bir eve üç zamanlı tarife |
+
+   Tek zamanlı abonenin saati kaydırmak için kendi faturasında bir nedeni yok, ama perakendecinin var (alım ve dengesizlik maliyeti). Bu kazanç kampanya veya puanla aboneyle paylaşılabilir.
 5. **Geri besleme.** Bildirimden sonra tüketimdeki değişim modele geri beslenir; sistem hangi abonenin hangi öneriye yanıt verdiğini öğrenir.
 
 ---
@@ -120,7 +129,7 @@ flowchart LR
 - Dengesizlik maliyeti PTF ve SMF ile %3 marjlı basitleştirilmiş bir kuralla **yaklaşık** hesaplandı. TL değerleri tüm Türkiye tüketimini tek bir portföy varsayar; **oran** olarak yorumlanmalı.
 - Aylık analizler 12 gözleme dayanır.
 - MODIS **yüzey** sıcaklığını ölçer; gece hava sıcaklığına yakındır ama aynı değildir. Yalnız bulutsuz günleri ve sabit geçiş saatlerini (≈10:30 ve ≈22:30) görür. %38'lik rakam bu yaklaşıma dayanır.
-- Abone davranışının bildirimlere ne kadar yanıt vereceği (H3) henüz sınanmadı; pilot aşamada sınırlı bir abone grubunda ölçülecek.
+- Abone davranışının bildirimlere ne kadar yanıt vereceği (H3: sıcak dönemde tüketimin azalması, üç zamanlı tarifede puanttan geceye kayma) henüz sınanmadı; pilot aşamada sınırlı bir abone grubunda ölçülecek.
 - Tam projede doğrulama Aydem/Gediz'in bölge bazlı saatlik verisiyle tekrarlanacak.
 
 ---

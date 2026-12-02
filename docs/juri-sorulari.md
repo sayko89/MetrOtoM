@@ -80,8 +80,14 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 **20. Neden 48 saat?**
 → Perakendecinin gün öncesi piyasada pozisyon alabilmesi ve aboneye davranışını değiştirecek kadar önceden haber verebilmek için. Erken uyarı, ancak önlem alınacak zaman bırakırsa işe yarar.
 
-**21. Abone gerçekten tüketimini kaydırır mı?**
-→ Bunu henüz ölçmedik; formdaki H3 hipotezi bu. Pilotta sınırlı bir abone grubunda bildirimlerin etkisini ölçeceğiz. Kaydırma olmasa bile tahmin ve müşteri kaybı listesi tek başına değer üretiyor.
+**21. Abone gerçekten tüketimini değiştirir mi?**
+→ Bunu henüz ölçmedik; formdaki H3 hipotezi bu. Pilotta sınırlı bir abone grubunda bildirimlerin etkisini ölçeceğiz. Davranış değişmese bile tahmin ve müşteri kaybı listesi tek başına değer üretiyor.
+
+**21b. Normal (tek zamanlı) tarifede saat kaydırmak faturayı değiştirmiyor, öneriniz anlamsız değil mi?**
+→ Doğru, bu yüzden öneriyi tarifeye göre ayırıyoruz. Tek zamanlı abonede birim fiyat her saatte aynı; ona tüketimi azaltma önerisi ve yıllık sınıra (2027'de 3.000 kWh) yaklaşma uyarısı veriyoruz, en güçlü kaldıraç sınırı aşmamak. Üç zamanlı tarifede ucuz dilim öğle değil gece (22–06), pahalı dilim puant (17–22); bu aboneye puanttan geceye kaydırma öneriyoruz. Güneşli saatlere kaydırma yalnızca saatlik mahsuplaşmaya tabi GES'li ticarethane ve tarımsal sulama abonelerinde faturaya yansıyor; evlerdeki çatı GES'lerinde aylık mahsuplaşma sürdüğü için yansımıyor. Ayrıca profile göre uygun tarife öneriyoruz.
+
+**21c. Tek zamanlı abone kaydırmazsa perakendeci ne kazanır?**
+→ Kaydırma perakendecinin alım ve dengesizlik maliyetini düşürüyor ama tek zamanlı abonenin faturasını değiştirmiyor; yani çıkarlar örtüşmüyor. Bunu açıkça görüyoruz: perakendeci bu kazancın bir kısmını kampanya veya puanla aboneyle paylaşabilir. Kaydırma hiç olmasa bile tahmin ve müşteri kaybı listesi değer üretiyor.
 
 ---
 
@@ -146,4 +152,4 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 4. **"En büyük sınırlılığınız?"** → Bölge bazlı saatlik veriye erişim; pilotun ilk işi bu.
 5. **"En büyük değeriniz?"** → Sıcağı tahmin etmek değil, tahmini perakendecinin ve abonenin eylemine dönüştürmek.
 
-**Tek cümle:** *MetrOtoM, havayı 48 saat önceden okuyarak perakendeciye pozisyonunu, aboneye faturasını önceden gösterir; abone tüketimini kaydırdıkça dengesizlik maliyeti ve müşteri kaybı birlikte düşer.*
+**Tek cümle:** *MetrOtoM, havayı 48 saat önceden okuyarak perakendeciye pozisyonunu, aboneye faturasını önceden gösterir; abone tüketimini azaltıp kaydırdıkça dengesizlik maliyeti ve müşteri kaybı birlikte düşer.*

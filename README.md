@@ -21,6 +21,7 @@
   <a href="#nasıl-çalışır">Nasıl çalışır?</a> &nbsp;·&nbsp;
   <a href="#çalıştırma">Çalıştırma</a> &nbsp;·&nbsp;
   <a href="#repo-yapısı">Repo yapısı</a> &nbsp;·&nbsp;
+  <a href="docs/kullanim-senaryolari.md">Kullanım senaryoları</a> &nbsp;·&nbsp;
   <a href="docs/juri-sorulari.md">Jüri soruları</a>
 </p>
 
@@ -91,6 +92,8 @@ Bütün sayılar [`results/`](results) klasöründeki JSON ve CSV dosyalarından
 ---
 
 ## Nasıl çalışır?
+
+Kim, hangi anda, nasıl kullanır? → [Kullanım senaryoları](docs/kullanim-senaryolari.md)
 
 ```mermaid
 flowchart LR
@@ -175,6 +178,8 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`data/`](data) | EPİAŞ, Open-Meteo (gerçekleşen ve 2 gün önceki tahmin) ve MODIS verileri |
 | [`results/`](results) | Analiz çıktıları (JSON, CSV) |
 | [`figures/`](figures) | Grafikler |
+| [`docs/kullanim-senaryolari.md`](docs/kullanim-senaryolari.md) | Altı kullanım senaryosu: kim, hangi anda, ne yapar, hangi göstergeyle ölçülür |
+| [`docs/pilot-veri-talebi.md`](docs/pilot-veri-talebi.md) | Pilot için Aydem ve Gediz'den istenecek veriler ve mentörlere sorular |
 | [`docs/juri-sorulari.md`](docs/juri-sorulari.md) | Jüri soruları ve ölçülmüş rakamlarla cevaplarımız |
 | [`assets/`](assets) | README görselleri |
 

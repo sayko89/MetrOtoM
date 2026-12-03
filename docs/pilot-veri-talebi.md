@@ -19,6 +19,7 @@
 | Anonim akıllı sayaç örneği | Birkaç bin abone, saatlik tüketim, 1–2 yıl; anonim kimlik, ilçe, segment, tarife türü, GES var/yok | Abone düzeyi fatura tahmini, kentsel ısı adası düzeltmesinin abone düzeyinde testi | Abone verisi hiç yok |
 | Tarife türü dağılımı | Tek zamanlı / üç zamanlı abone sayısı, il ve ilçe bazında | Senaryo 3 ve 4'ün büyüklüğü | Kaç aboneye hangi önerinin gideceğini bilmiyoruz |
 | Sınıra yakın abone sayısı | Yıllık 3.000 kWh sınırına yakın (örneğin 2.400–3.000 kWh) ve sınırı aşan mesken abonesi sayısı, il bazında | Senaryo 3'ün hedef kitlesi | |
+| Mobil uygulama kullanımı | Uygulamayı aktif kullanan abone sayısı ve bildirim izni veren abone oranı, segment bazında | Bildirimin kaç aboneye ulaşacağını ve SMS ihtiyacını hesaplamak | Uygulama kullanıcı sayısını bilmiyoruz |
 | GES'li abone sayısı | Lisanssız GES'i olan abone sayısı ve kurulu güç, segment ve ilçe bazında | Senaryo 5'in büyüklüğü | |
 
 ## Öncelik 3: fatura şoku ve müşteri kaybı için
@@ -34,7 +35,7 @@
 
 1. Görevli tedarik portföyünde dengesizlik maliyeti nasıl hesaplanıyor ve ne kadarı tarifeye yansıyor? Tasarrufu hangi göstergeyle ölçmemizi istersiniz?
 2. Bugün talep tahmininde hangi hava verisini kullanıyorsunuz, tahmin kaç saat önceden yapılıyor? MetrOtoM'un çıktısı mevcut sürece nasıl girmeli?
-3. Abonelere bildirim göndermek için hangi kanallar var (SMS, uygulama, e-posta) ve izin süreci nasıl işliyor?
+3. Mevcut mobil uygulamaya bildirim göndermek için bir API veya entegrasyon yolu var mı? Bildirim izinleri ve uygulamayı kullanmayan aboneler için SMS süreci nasıl işliyor?
 4. Kaydırma yapan aboneye kampanya veya puan vermek düzenleme açısından mümkün mü?
 5. Pilot için hangi il veya ilçe uygun olur? Bizim önerimiz: İzmir kent merkezi (ısı adası) ve Manisa (tarımsal sulama).
 

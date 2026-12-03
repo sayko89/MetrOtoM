@@ -31,8 +31,8 @@
 
 **MetrOtoM**, meteorolojik tahminleri ve iklimsel parametreleri makine öğrenmesiyle birleştirip perakende abone portföyünün saatlik tüketimini 48 saat önceden, belirsizlik aralığıyla birlikte tahmin eder. Tek bir tahmin motorundan iki çıktı üretir:
 
-- **Perakende paneli:** Portföy tahmini, "yarın 14:00–17:00 arası sapma riski yüksek" türünde dengesizlik uyarısı ve tahmini TL etkisi; ay sonu fatura tahminine göre fatura şoku yaşayacak abonelerin müşteri kaybı risk listesi.
-- **Abone bildirimi:** "Bu ay faturanız sıcak hava nedeniyle normalin üzerinde gelecek" uyarısı, yıllık tüketim sınırına (2027'de 3.000 kWh) yaklaşma bildirimi ve **abonenin tarifesine göre** tasarruf önerisi (aşağıdaki tablo).
+- **Perakende çıktısı** (API ile şirketin mevcut iç sistemlerine): Portföy tahmini, "yarın 14:00–17:00 arası sapma riski yüksek" türünde dengesizlik uyarısı ve tahmini TL etkisi; ay sonu fatura tahminine göre fatura şoku yaşayacak abonelerin müşteri kaybı risk listesi.
+- **Abone bildirimi** (Aydem ve Gediz Perakende'nin mevcut mobil uygulamalarına API ile; uygulamayı kullanmayanlar için SMS yedek kanal): "Bu ay faturanız sıcak hava nedeniyle normalin üzerinde gelecek" uyarısı, yıllık tüketim sınırına (2027'de 3.000 kWh) yaklaşma bildirimi ve **abonenin tarifesine göre** tasarruf önerisi (aşağıdaki tablo).
 
 İki çıktı birbirini besler: aboneler önerilere göre tüketimlerini azaltıp kaydırdıkça portföy talebi daha öngörülebilir olur, dengesizlik maliyeti ve müşteri kaybı birlikte azalır.
 
@@ -59,7 +59,8 @@
 | Veri | Hava: ERA5 ve Open-Meteo · Uydu: MODIS (kentsel ısı adası) · Piyasa: EPİAŞ (tüketim, PTF, SMF) · Pilotta: anonim akıllı sayaç verisi |
 | Model | XGBoost + LSTM hibrit, kuantil regresyonla belirsizlik aralığı, segment bazlı |
 | Ön test | 2 gün önceki gerçek hava tahminiyle: yaklaşık dengesizlik maliyeti yazın −%13, sıcak hava dalgası günlerinde −%14 |
-| Meteorolojik katkı | Termal gecikme, derece-saatler, ısı birikimi, FAO-56 buharlaşma-terleme, kentsel ısı adası düzeltmesi, kıyı–iç kent ayrımı |
+| Meteorolojik katkı | Termal gecikme, derece-saatler, ısı birikimi, saatlere ölçeklenmiş FAO-56 ET₀ (MODIS ET ile desteklenen), MODIS LST ile kentsel ısı adası düzeltmesi, kıyı–iç kent ayrımı, GES panel sıcaklığı |
+| Kanal | Sıfırdan arayüz yok: REST API ile şirketin iç sistemlerine ve mevcut mobil uygulamalarına entegrasyon; SMS yedek kanal |
 | İş modeli (varsayım) | Abone sayısına göre fiyatlanan yıllık yazılım lisansı (SaaS); önce Aydem ve Gediz Perakende'de pilot |
 | Kaba kazanç tahmini (varsayım) | Dengesizlik maliyeti MWh başına 16,1 TL'den 14,5 TL'ye (2024 fiyatları); İzmir'de serbest tüketici olmayan abonelerin 2025 tüketimiyle (7,9 TWh) yalnız İzmir için yılda ≈13 milyon TL ([Analiz 8](analysis/08_kazanc_tahmini.py)) |
 
@@ -103,15 +104,16 @@ flowchart LR
     D --> F
     E --> F
     F --> G["48 saatlik olasılıksal<br>portföy tahmini"]
-    G --> H["Perakende paneli<br>dengesizlik riski · TL etkisi<br>müşteri kaybı listesi"]
-    G --> I["Abone bildirimi<br>fatura tahmini · tarifeye göre öneri"]
+    G --> J["REST API"]
+    J --> H["Şirketin iç sistemleri<br>dengesizlik riski · TL etkisi<br>müşteri kaybı listesi"]
+    J --> I["Mevcut mobil uygulama<br>fatura tahmini · tarifeye göre öneri<br>SMS yedek kanal"]
     I -->|"tüketim değişimi"| F
 ```
 
 1. **Veri katmanı.** Geçmiş hava için ERA5, 48 saatlik tahmin için Open-Meteo; 2 m sıcaklık, bağıl nem, rüzgâr, bulutluluk, güneş radyasyonu ve yağış. Tüketim ve piyasa tarafında EPİAŞ'ın tüketim, PTF ve SMF verileri. Pilotta Aydem ve Gediz Perakende'nin anonimleştirilmiş akıllı sayaç verisi.
-2. **Meteorolojik öznitelikler.** Meteoroloji mühendislerimiz tüketimi fiziksel olarak açıklayan girdileri tasarlar: hissedilen sıcaklık, soğutma ve ısıtma derece-saatleri, termal gecikme (ön testte 1–2 saat), ardışık sıcak günler, çatı GES'ini etkileyen güneşlenme, tarımsal sulama için FAO-56 Penman-Monteith ET₀, kentsel ısı adası düzeltmesi ve kıyı–iç kent ayrımı.
+2. **Meteorolojik öznitelikler.** Meteoroloji mühendislerimiz hissedilen sıcaklık, soğutma ve ısıtma derece-saatleri, sıcaklık gecikmesi (ön testte 1–2 saat) ve ısı birikimi değişkenlerini oluşturur. MODIS uydu verilerinden elde edilen yüzey sıcaklığı (LST) ve arazi örtüsü analizleriyle kentsel ısı adası etkisi mekânsal ve dönemsel düzeltme katsayıları olarak eklenir; kıyı ve iç kesim farkları denizellik değişkeniyle yansıtılır. Tarımsal sulama talebi FAO-56 Penman-Monteith ET₀ ile hesaplanır: günlük değerler saatlik güneş radyasyonu ve sıcaklık eğrileriyle saatlere ölçeklendirilir ve MODIS ET verileriyle desteklenir. Çatı GES üretimi için güneş radyasyonu ve panel sıcaklığı, takvim etkileri (tatil, hafta sonu, Ramazan, turizm sezonu) ile birlikte modele girer.
 3. **Model.** XGBoost doğrusal olmayan ve ani hava etkilerini, LSTM zamana bağlı örüntüleri ve ısı birikimini öğrenir. Kuantil regresyonla %10–%90 belirsizlik aralığı üretilir. Modeller segment bazında eğitilir.
-4. **Karar katmanı.** Perakende paneli ve abone bildirimi. Nihai alım kararı insan onayıyla verilir. Abone önerisi tarifeye göre değişir, çünkü saatin faturaya etkisi tarifeye bağlı:
+4. **Karar katmanı.** Sıfırdan bir arayüz geliştirmiyoruz: tahminler ve bildirimler REST API üzerinden şirketin mevcut iç sistemlerine ve Aydem/Gediz Perakende'nin App Store, Google Play ve AppGallery'de yayında olan mobil uygulamalarına aktarılır. Nihai alım kararı insan onayıyla verilir. Abone önerisi tarifeye göre değişir, çünkü saatin faturaya etkisi tarifeye bağlı:
 
    | Abone | Öneri | Neden |
    |---|---|---|

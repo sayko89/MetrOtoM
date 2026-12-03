@@ -34,15 +34,18 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 → Prototip açık verilerle çalışıyor; ön testi de böyle yaptık. Pilot aşamada Aydem ve Gediz Perakende'nin anonimleştirilmiş akıllı sayaç verisiyle model yeniden eğitilecek. 2026'dan itibaren takılan sayaçlar akıllı, yani bu veri giderek artıyor.
 
 **8. Bu sistem şu anda çalışıyor mu?**
-→ Tahmin motoru çalışıyor ve geriye dönük test edildi; kodu ve sonuçları açık repoda. Perakende paneli ve abone bildirimi şu an tasarım aşamasında, mentörlük sürecinde prototipini çıkaracağız.
+→ Tahmin motoru çalışıyor ve geriye dönük test edildi; kodu ve sonuçları açık repoda. Ayrı bir arayüz yapmıyoruz: tahminler ve bildirimler API ile şirketin iç sistemlerine ve Aydem/Gediz Perakende'nin mevcut mobil uygulamalarına aktarılacak. API ve bildirim akışının prototipini mentörlük sürecinde çıkaracağız.
 
 **9. KVKK?**
-→ Yalnızca anonimleştirilmiş ve toplulaştırılmış veri işlenir. Abone bildirimi şirketin kendi kanalından gider; biz kişisel veriyi şirket dışına çıkarmıyoruz.
+→ Yalnızca anonimleştirilmiş ve toplulaştırılmış veri işlenir. Abone bildirimi şirketin kendi mobil uygulamasından (uygulamayı kullanmayanlara SMS ile) gider; biz kişisel veriyi şirket dışına çıkarmıyoruz.
 
 **10. Bölge bazlı saatlik veri yokken nasıl Ege için konuşuyorsunuz?**
 → Saatlik testi Türkiye geneliyle yaptık, çünkü bölge bazlı saatlik veri açık değil. Ege için il bazlı aylık veriyi kullandık [3, 4]. Bölge bazlı saatlik doğrulama pilotun ilk işi.
 
 ---
+
+**10b. Neden kendi uygulamanızı ya da web panelinizi yapmıyorsunuz?**
+→ Abone zaten şirketin mobil uygulamasını kullanıyor; ikinci bir uygulama indirmesini beklemek gerçekçi değil. Aydem ve Gediz Perakende'nin uygulamaları App Store, Google Play ve AppGallery'de yayında. Biz tahmin ve öneriyi API ile bu uygulamaya ve şirketin iç sistemlerine veriyoruz; uygulamayı kullanmayan aboneye SMS gidiyor. Böylece hem kurulum maliyeti hem benimseme riski düşüyor.
 
 ## 3. Model ve yapay zekâ
 

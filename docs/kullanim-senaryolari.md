@@ -1,16 +1,16 @@
 # Kullanım senaryoları
 
-MetrOtoM'u kimin, hangi anda, nasıl kullanacağını altı senaryoda anlatıyoruz. İlk ikisi perakende şirketinin içinde, kalan dördü abone tarafında. Demo ekranları da bu senaryolardan çıkacak.
+MetrOtoM'u kimin, hangi anda, nasıl kullanacağını altı senaryoda anlatıyoruz. İlk ikisi perakende şirketinin içinde, kalan dördü abone tarafında. Ayrı bir arayüz geliştirmiyoruz: çıktılar REST API ile şirketin iç sistemlerine ve Aydem/Gediz Perakende'nin mevcut mobil uygulamalarına aktarılır; demo bildirim akışı da bu senaryolardan çıkacak.
 
 Her senaryoda rakamlar ya ön analizlerimizden gelir (köşeli parantezde analiz numarası, ayrıntı `results/` klasöründe) ya da **varsayım** olarak işaretlenir. Bildirim metinleri örnektir.
 
 | # | Kullanıcı | Kanal | Ana çıktı |
 |---|---|---|---|
-| 1 | Enerji alım uzmanı | Perakende paneli | 48 saatlik portföy tahmini ve dengesizlik riski |
-| 2 | Müşteri ilişkileri ekibi | Perakende paneli | Fatura şoku ve müşteri kaybı risk listesi |
-| 3 | Tek zamanlı mesken abonesi | SMS / web bildirimi | Fatura tahmini, tüketimi azaltma önerisi, 3.000 kWh sınır uyarısı |
-| 4 | Üç zamanlı mesken abonesi | SMS / web bildirimi | Puanttan geceye kaydırma önerisi |
-| 5 | GES'li tarımsal sulama abonesi | SMS / web bildirimi | Pompayı güneşli saatlere alma önerisi |
+| 1 | Enerji alım uzmanı | Şirketin iç sistemleri (API) | 48 saatlik portföy tahmini ve dengesizlik riski |
+| 2 | Müşteri ilişkileri ekibi | Şirketin iç sistemleri (API) | Fatura şoku ve müşteri kaybı risk listesi |
+| 3 | Tek zamanlı mesken abonesi | Mevcut mobil uygulama (SMS yedek) | Fatura tahmini, tüketimi azaltma önerisi, 3.000 kWh sınır uyarısı |
+| 4 | Üç zamanlı mesken abonesi | Mevcut mobil uygulama (SMS yedek) | Puanttan geceye kaydırma önerisi |
+| 5 | GES'li tarımsal sulama abonesi | Mevcut mobil uygulama (SMS yedek) | Pompayı güneşli saatlere alma önerisi |
 | 6 | Kent merkezindeki abone (arka planda) | Model düzeltmesi | Kentsel ısı adasına göre düzeltilmiş tahmin |
 
 ---
@@ -21,7 +21,7 @@ Her senaryoda rakamlar ya ön analizlerimizden gelir (köşeli parantezde analiz
 |---|---|
 | **Kullanıcı** | Perakende şirketinde gün öncesi piyasada (GÖP) alım yapan uzman |
 | **Durum** | Pazartesi sabahı. Hava tahminleri Çarşamba için Ege'de sıcak hava dalgası gösteriyor. |
-| **Sistem ne yapar** | 48 saatlik portföy tahminini belirsizlik aralığıyla (%10–%90) gösterir. Sapma riskinin yüksek olduğu saatleri işaretler: *"Çarşamba 14:00–17:00 arası sapma riski yüksek. Hava girdisiz modele göre tahmin +X MWh; tahmini dengesizlik etkisi Y TL."* |
+| **Sistem ne yapar** | API üzerinden şirketin iç sistemlerine 48 saatlik portföy tahminini belirsizlik aralığıyla (%10–%90) gösterir. Sapma riskinin yüksek olduğu saatleri işaretler: *"Çarşamba 14:00–17:00 arası sapma riski yüksek. Hava girdisiz modele göre tahmin +X MWh; tahmini dengesizlik etkisi Y TL."* |
 | **Kullanıcı ne yapar** | Çarşamba için GÖP pozisyonunu günceller. Nihai karar her zaman insanda. |
 | **Gösterge** | Tahmin hatası (MAPE), dengesizlik maliyeti (TL/MWh) |
 | **Dayanak** | 2 gün önceki gerçek hava tahminiyle yaklaşık dengesizlik maliyeti yazın −%13,5, sıcak hava dalgası günlerinde −%14 [1b]. İzmir portföyü için kaba yıllık tasarruf ≈13 milyon TL (**varsayım**, 2024 fiyatları) [8]. |
@@ -71,7 +71,7 @@ Her senaryoda rakamlar ya ön analizlerimizden gelir (köşeli parantezde analiz
 | **Örnek bildirim** | *"Yarın bitkilerinizin su ihtiyacı yüksek. Paneliniz 10:00–16:00 arasında en yüksek üretimi yapacak; pompayı bu saatlerde çalıştırırsanız şebekeden çekeceğiniz elektrik azalır."* |
 | **Kullanıcı ne yapar** | Sulamayı güneşli saatlere planlar. |
 | **Gösterge** | Şebekeden çekilen elektrik, öz tüketim oranı |
-| **Dayanak** | İzmir dışındaki dört ilde tarımsal sulama tüketimi Nisan'dan Temmuz'a günlük bazda ~6 kat arttı [3]. Saatlik mahsuplaşma kuralı: meskende aylık mahsuplaşma korunurken ticarethane ve tarımsal sulamada saatlik. Tasarruf miktarı **henüz ölçülmedi**; sulama modülü yol haritasında Faz 3'te. |
+| **Dayanak** | İzmir dışındaki dört ilde tarımsal sulama tüketimi Nisan'dan Temmuz'a günlük bazda ~6 kat arttı [3]. Saatlik mahsuplaşma kuralı: meskende aylık mahsuplaşma korunurken ticarethane ve tarımsal sulamada saatlik. Tasarruf miktarı **henüz ölçülmedi**; tarımsal sulama segmenti pilot aşamasında (Faz 2) kapsama alınacak. |
 
 ## 6. Kent merkezindeki abone: hava verisinin göremediği ısı
 
@@ -88,7 +88,7 @@ Her senaryoda rakamlar ya ön analizlerimizden gelir (köşeli parantezde analiz
 
 ## Senaryoların ortak varsayımları
 
-- Abone verisi pilotta **anonimleştirilmiş ve toplulaştırılmış** olarak kullanılır; bildirimler şirketin kendi SMS ve web kanalından gider.
+- Abone verisi pilotta **anonimleştirilmiş ve toplulaştırılmış** olarak kullanılır; bildirimler şirketin mevcut mobil uygulamasından API ile gider; uygulamayı kullanmayanlara SMS yedek kanaldır.
 - Abonenin tarife türü (tek zamanlı, üç zamanlı) ve GES durumu şirketin kayıtlarından alınır.
 - Kaydırma tek zamanlı abonenin faturasını değiştirmez ama perakendecinin alım ve dengesizlik maliyetini düşürür. Bu kazancın bir kısmı kampanya veya puanla aboneyle paylaşılabilir (**varsayım**).
 - Bildirimlerin abone davranışını ne kadar değiştireceği (H3) henüz ölçülmedi; pilotta sınırlı bir abone grubunda ölçülecek.

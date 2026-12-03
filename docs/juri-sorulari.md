@@ -136,13 +136,10 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 **32. Aydem ve Gediz zaten yapay zekâ kullanıyor.**
 → Evet, örneğin çağrı merkezinde ayda yaklaşık 100 bin çağrıyı ses analiziyle inceliyorlar. MetrOtoM onu tamamlıyor: fatura kaynaklı çağrıyı fatura gelmeden önlemeye çalışıyor.
 
-**33. ENERCAST ile ilişkisi ne?**
-→ ENERCAST, ADM ve GDZ Elektrik'in yarışmasında 4. olan şebeke (trafo) erken uyarı projemizdi. MetrOtoM ayrı bir proje: hedefi şebeke değil, perakende tarafı ve abone. O deneyimden meteorolojiyi enerjiye bağlama becerisini ve oradaki eksikliğimizden ders aldık: bu kez ölçülmüş sonuçla geliyoruz.
-
-**34. Neden siz?**
+**33. Neden siz?**
 → Üç meteoroloji mühendisi ve bir yazılım mühendisiyiz. Havanın tüketimi nasıl etkilediğini fiziksel olarak açıklayabilen ve bunu çalışan bir sisteme dökebilen bir ekibiz. Başvuru aşamasında altı analizi açık verilerle yaptık; kodu herkese açık.
 
-**35. 12 aylık veriyle bu sonuçlara güvenilir mi?**
+**34. 12 aylık veriyle bu sonuçlara güvenilir mi?**
 → Aylık analizler ön bulgu; bunu açıkça söylüyoruz. Saatlik test ise binlerce saat üzerinde (Mart–Aralık 2024, 7.344 saat) ve iki ayrı hava kaynağıyla tutarlı.
 
 ---

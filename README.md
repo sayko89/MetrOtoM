@@ -159,6 +159,7 @@ python 05_kentsel_isi_adasi.py
 python 06_sekil.py                 # Şekil 1, 01 ve 04'ün çıktısını kullanır
 python 07_tahminle_ontest.py       # 2 gün önceki gerçek tahminlerle ön test, ~5 dk
 python 08_kazanc_tahmini.py        # kaba kazanç tahmini, 07'nin çıktısını kullanır
+python 09_simulasyon.py            # sunum simülasyonları: sıcak hafta ve 3.000 kWh (figures/sunum/)
 ```
 
 MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_isi_adasi.js) dosyasını [Google Earth Engine Code Editor](https://code.earthengine.google.com)'a yapıştırıp **Run**'a basın; **Tasks** sekmesinden `metrotom_isi_adasi` işini başlatın, CSV Google Drive'a iner.
@@ -176,6 +177,7 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`analysis/06_sekil.py`](analysis/06_sekil.py) | Şekil 1 |
 | [`analysis/07_tahminle_ontest.py`](analysis/07_tahminle_ontest.py) | Eğitim gerçekleşen havayla, test 2 gün önceki gerçek tahminlerle |
 | [`analysis/08_kazanc_tahmini.py`](analysis/08_kazanc_tahmini.py) | MWh başına dengesizlik tasarrufu × İzmir portföyü: kaba yıllık kazanç tahmini |
+| [`analysis/09_simulasyon.py`](analysis/09_simulasyon.py) | Sunum simülasyonları: 15–21 Temmuz 2024 sıcak hafta (maliyet −%35, tek hafta) ve varsayımsal hanelerle 3.000 kWh sınırı |
 | [`gee/kentsel_isi_adasi.js`](gee/kentsel_isi_adasi.js) | Google Earth Engine: MODIS ile kent ve kırsal gece/gündüz yüzey sıcaklığı |
 | [`data/`](data) | EPİAŞ, Open-Meteo (gerçekleşen ve 2 gün önceki tahmin) ve MODIS verileri |
 | [`results/`](results) | Analiz çıktıları (JSON, CSV) |

@@ -1,0 +1,61 @@
+{
+ "sicak_hafta_15_21_temmuz_2024": {
+  "maks_hissedilen_C": 36.8,
+  "MAPE_hava_girdisiz_%": 5.37,
+  "MAPE_metrotom_2gun_once_tahmin_%": 3.11,
+  "dengesizlik_hava_girdisiz_mn_TL": 81.4,
+  "dengesizlik_metrotom_mn_TL": 52.9,
+  "maliyet_degisim_%": -35.0,
+  "not": "Türkiye geneli tüketim; tek bir hafta seçilmiştir. Tüm test dönemi ortalaması için Analiz 7'ye bakınız."
+ },
+ "fatura_simulasyonu": {
+  "izmir_mesken_aylik_pay_%": [
+   9.1,
+   8.7,
+   8.2,
+   7.7,
+   6.5,
+   7.6,
+   10.1,
+   12.2,
+   8.6,
+   6.7,
+   6.9,
+   7.6
+  ],
+  "Hane A · 2.700 kWh/yıl": {
+   "aylik_kWh": [
+    246.0,
+    235.0,
+    221.0,
+    208.0,
+    176.0,
+    206.0,
+    274.0,
+    331.0,
+    232.0,
+    181.0,
+    185.0,
+    206.0
+   ],
+   "sinir_asim_ayi": null
+  },
+  "Hane B · 3.300 kWh/yıl": {
+   "aylik_kWh": [
+    300.0,
+    287.0,
+    270.0,
+    254.0,
+    215.0,
+    251.0,
+    335.0,
+    404.0,
+    284.0,
+    221.0,
+    227.0,
+    252.0
+   ],
+   "sinir_asim_ayi": "Kasım"
+  }
+ }
+}

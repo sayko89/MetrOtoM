@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://sayko89.github.io/MetrOtoM/"><b>Canlı demo</b></a> &nbsp;·&nbsp;
-  <a href="docs/MetrOtoM-sunum.pdf">Sunum (PDF)</a> &nbsp;·&nbsp;
+  <a href="#sunum">Sunum</a> &nbsp;·&nbsp;
   <a href="#ön-analizler"><b>Bulgular</b></a> &nbsp;·&nbsp;
   <a href="#nasıl-çalışır">Nasıl çalışır?</a> &nbsp;·&nbsp;
   <a href="#çalıştırma">Çalıştırma</a> &nbsp;·&nbsp;
@@ -49,6 +49,39 @@
 - Model: [`canli/egit.py`](canli/egit.py) — takvim + hava öznitelikli XGBoost (gecikmeli tüketim yok, çünkü canlı EPİAŞ verisi sayfada yok). Ekim–Aralık 2024 dışarıda tutulduğunda MAPE %5,1. Ağaçlar [`docs/canli/model.json`](docs/canli/model.json) olarak tarayıcıda çalışır.
 - Hava etkisi = aynı saatler için gerçek tahminle ve o ayın normal havasıyla (2024–2025 ortalaması) yapılan tahminin farkı.
 - Seviye 2024 Türkiye geneli tüketimine göredir; pilotta Aydem ve Gediz verisiyle şirkete özel kurulur.
+
+<p align="center"><a href="https://sayko89.github.io/MetrOtoM/"><img src="assets/ekran/01_giris.png" alt="Canlı demo giriş: Kim için? seçicisi ve veri sekmeleri" width="100%"></a></p>
+
+### Perakende şirketi
+
+Portföy yöneticisinin 15 Temmuz 2024 senaryosu ve aynı günün 48 saatlik grafiği. Gri çizgi gerçekleşen tüketim, kesikli mavi hava girdisiz tahmin, turuncu MetrOtoM; turuncu bantlar riskli saatler. 48 saatte yanlış tahmin bedeli 31,1 → 19,1 mn TL (−%39).
+
+<p align="center"><img src="assets/ekran/02_portfoy_senaryo.png" alt="Portföy yöneticisi kullanım senaryosu" width="100%"></p>
+<p align="center"><img src="assets/ekran/03_perakende_15temmuz.png" alt="15 Temmuz 2024: 48 saatlik tüketim, hava girdisiz tahmin ve MetrOtoM" width="100%"></p>
+
+### Abone
+
+Telefon bildirimi canlı tahminle oluşur. İzmirli ev abonesi (yılda 3.300 kWh) bu gidişle 3.000 kWh sınırını Kasım'da aşar; %10 tasarrufla 2.970 kWh'de kalır. Manisalı bağ üreticisi için yarının su ihtiyacı (FAO-56 ET₀) canlı hesaplanır; sulama elektriği ile ET₀ arasında aylık r = 0,87.
+
+<p align="center"><img src="assets/ekran/04_abone.png" alt="Abone ekranı: telefon bildirimi ve İzmirli ev abonesi senaryosu" width="100%"></p>
+<p align="center"><img src="assets/ekran/05_ciftci_sulama.png" alt="Manisalı bağ üreticisi: sulama elektriği ve ET₀, canlı su ihtiyacı" width="100%"></p>
+
+### Yatırımcı
+
+Pazar, gelir-gider, başabaş ve 1,35 mn TL ile 12 ayda üç ölçülebilir hedef.
+
+<p align="center"><img src="assets/ekran/06_yatirimci.png" alt="Yatırımcı ekranı: pazar, gelir-gider tablosu, kilometre taşları" width="100%"></p>
+
+Her ekranda ayrıca dayanaklı ek kullanım senaryoları var (toplam 12); her kart "Veriyle gösterildi", "Pilotta ölçülecek" ya da "Plan, varsayım" diye etiketli. Ekran görüntülerindeki canlı kısımlar örnek bir günün tahminidir.
+
+## Sunum
+
+Kamp sunumu, 13 slayt, 4 dakika: [docs/MetrOtoM-sunum.pdf](docs/MetrOtoM-sunum.pdf). Son slayttaki QR kod canlı demoyu açar.
+
+<p align="center">
+  <img src="assets/ekran/sunum_kapak.png" alt="Sunum kapağı" width="49%">
+  <img src="assets/ekran/sunum_talep.png" alt="Talep slaytı: 12 ayda üç hedef ve QR kod" width="49%">
+</p>
 
 ## Neden?
 
@@ -203,7 +236,7 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`docs/kullanim-senaryolari.md`](docs/kullanim-senaryolari.md) | Altı kullanım senaryosu: kim, hangi anda, ne yapar, hangi göstergeyle ölçülür |
 | [`docs/pilot-veri-talebi.md`](docs/pilot-veri-talebi.md) | Pilot için Aydem ve Gediz'den istenecek veriler ve mentörlere sorular |
 | [`docs/juri-sorulari.md`](docs/juri-sorulari.md) | Jüri soruları ve ölçülmüş rakamlarla cevaplarımız |
-| [`assets/`](assets) | README görselleri |
+| [`assets/`](assets) | README görselleri; [`assets/ekran/`](assets/ekran) canlı demo ve sunum ekran görüntüleri |
 
 ## Veri kaynakları
 

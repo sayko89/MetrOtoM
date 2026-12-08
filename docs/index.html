@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MetrOtoM Canlı Tahmin</title>
-<meta name="claude:search" content="MetrOtoM tahmin demosu: hava tahmininden elektrik tüketim riskine. Önümüzdeki 48 saatin hava tahminini çekip Türkiye elektrik tüketimine etkisini canlı hesaplar; ayrıca 2024 verisiyle geçmişte doğrulama sekmesi vardır; perakende şirketinin risk ekranını ve abonenin telefonuna giden uyarıyı yan yana gösterir. Enerji talep tahmini, dengesizlik maliyeti panosu.">
+<meta name="claude:search" content="MetrOtoM tahmin demosu: hava tahmininden elektrik tüketim riskine. Önümüzdeki 48 saatin hava tahminini çekip elektrik tüketimine etkisini canlı hesaplar. Perakende şirketi, abone (ev ve tarımsal sulama) ve yatırımcı için ayrı ekranlar ve kullanım senaryoları içerir; 2024 verisiyle geçmişte doğrulama sekmesi vardır; perakende şirketinin risk ekranını ve abonenin telefonuna giden uyarıyı yan yana gösterir. Enerji talep tahmini, dengesizlik maliyeti panosu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: net, sakin bir ürün demosu; jüri ilk bakışta amacı anlamalı
@@ -32,23 +32,60 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
 .step i{flex:none;width:30px;height:30px;border-radius:50%;background:#EB6834;color:#0E1B2C;font:700 16px/30px Rubik;text-align:center;font-style:normal}
 .step b{display:block;font-size:16px}.step small{color:#A9B4C6;font-size:14px;line-height:1.4;display:block}
 @media(max-width:700px){.steps{grid-template-columns:1fr}}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tabs button{min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid #2A3B55;background:transparent;color:#F1F3F7;font-size:16px;font-weight:600}
+.sel{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin-top:10px}
+.sel label{display:block;font-size:14px;color:#A9B4C6;margin-bottom:6px}
+.who,.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.who button,.tabs button{min-height:46px;padding:10px 18px;border-radius:12px;border:1.5px solid #2A3B55;background:transparent;color:#F1F3F7;font-size:16px;font-weight:600}
+.who button[aria-pressed=true]{background:#F1F3F7;border-color:#F1F3F7;color:#0E1B2C}
 .tabs button[aria-pressed=true]{background:#EB6834;border-color:#EB6834;color:#0E1B2C}
+.who button small{display:block;font-weight:400;font-size:13px;opacity:.75}
 .live{display:inline-flex;align-items:center;gap:8px}.live i{width:9px;height:9px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
 </style>
 <header class="band hero"><div class="wrap">
 <div class="brand"><b>MetrOtoM</b><span>Sıcaktan Önce Haber</span></div>
 <h1>Hava değişmeden 48 saat önce, elektrik şirketine riski, aboneye uyarıyı gönderiyoruz</h1>
-<p class="lead">Bu sayfa her açıldığında 7 şehrin güncel hava tahminini çeker, modelimizle Türkiye elektrik tüketimine etkisini hesaplar ve sonucu iki tarafa nasıl göstereceğimizi canlı gösterir.</p>
+<p class="lead">Bu sayfa her açıldığında 7 şehrin güncel hava tahminini çeker ve modelimizle elektrik tüketimine etkisini hesaplar. Kendinize uygun ekranı seçin: her ekranda gerçek veriye dayanan bir kullanım senaryosu var.</p>
 <div class="steps">
 <div class="step"><i>1</i><div><b>Hava tahmini gelir</b><small>Open-Meteo, 7 şehir, 48 saat ileri</small></div></div>
-<div class="step"><i>2</i><div><b>Tüketim tahmini düzelir</b><small>Termal gecikme, ısı birikimi, hissedilen sıcaklık</small></div></div>
-<div class="step"><i>3</i><div><b>İki tarafa sonuç</b><small>Şirkete riskli saatler ve TL etkisi, aboneye uyarı</small></div></div>
+<div class="step"><i>2</i><div><b>Tüketim tahmini düzelir</b><small>Termal gecikme, ısı birikimi, sulama ihtiyacı</small></div></div>
+<div class="step"><i>3</i><div><b>Herkese kendi sonucu</b><small>Şirkete riskli saatler, aboneye uyarı, çiftçiye sulama saati</small></div></div>
 </div>
-<div class="tabs" id="tabs"><button aria-pressed="true" data-m="canli"><span class="live"><i></i>Canlı: önümüzdeki 48 saat</span></button><button aria-pressed="false" data-m="gecmis">Geçmişte doğrula: 2024</button></div>
+<div class="sel">
+<div><label>Kim için?</label><div class="who" id="who">
+<button data-v="perakende" aria-pressed="true">Perakende şirketi<small>Tahmin ve portföy ekibi</small></button>
+<button data-v="abone" aria-pressed="false">Abone<small>Ev ve tarımsal sulama</small></button>
+<button data-v="yatirimci" aria-pressed="false">Yatırımcı<small>Pazar, gelir, hedefler</small></button>
+</div></div>
+<div id="modeBox"><label>Veri</label><div class="tabs" id="tabs"><button aria-pressed="true" data-m="canli"><span class="live"><i></i>Canlı: önümüzdeki 48 saat</span></button><button aria-pressed="false" data-m="gecmis">Geçmişte doğrula: 2024</button></div></div>
+</div>
 </div></header>
+<style>
+.story{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px clamp(16px,2.4vw,28px)}
+.story .who2{display:flex;gap:14px;align-items:center}
+.av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 20px Rubik;color:#fff}
+.story h2{font-size:22px}.story .sub{font-size:15px;color:var(--mute)}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.tl div{border-top:3px solid var(--line);padding-top:10px}.tl div.hot{border-color:var(--or)}
+.tl>div>b{display:block;font-size:13px;letter-spacing:.02em;color:var(--blInk)}.tl>div.hot>b{color:var(--orInk)}
+.tl p{font-size:15px;margin-top:4px}
+@media(max-width:760px){.tl{grid-template-columns:1fr}}
+.src{font-size:13px;color:var(--mute);margin-top:14px}
+.src a{color:var(--blInk)}
+.view[hidden]{display:none}
+</style>
+<div class="view" id="v-perakende">
+<section class="band" style="padding-bottom:0"><div class="wrap">
+<div class="story">
+<div class="who2"><div class="av" style="background:#2A78D6">PY</div><div><h2>Kullanım senaryosu: portföy yöneticisi, 15 Temmuz 2024</h2><p class="sub">Örnek kişi; olaylar ve rakamlar 2024’ün gerçek verisinden. Görevi, şirketin ertesi gün ne kadar elektrik alacağını belirlemek.</p></div></div>
+<div class="tl">
+<div><b>13 TEMMUZ · 2 GÜN ÖNCE</b><p>MetrOtoM uyarısı gelir: Pazartesi 08:00–24:00 tüketim, hava etkisiyle takvim tahmininin <b>%10–21 üstünde</b>. O gün İzmir’de 38°C bekleniyor.</p></div>
+<div><b>14 TEMMUZ · GÜN ÖNCESİ PİYASASI</b><p>Yönetici ertesi gün için alım teklifini yukarı çeker; açığı en pahalı saatte dengeleme piyasasından kapatmak zorunda kalmaz.</p></div>
+<div class="hot"><b>15 TEMMUZ · SONUÇ</b><p>Yanlış tahmin bedeli (Türkiye geneli ölçekte) <b>20,8 mn TL’den 9,1 mn TL’ye</b> iner: −%56. Haftanın tamamında −%35.</p></div>
+</div>
+<p class="src">Dayanak: EPİAŞ 2024 saatlik tüketim, PTF ve SMF; Open-Meteo’nun 2 gün önceki tahminleri; Analiz 7 ve 9. Aşağıdaki “Geçmişte doğrula” sekmesinde 15 Temmuz’u seçerek aynı günü saat saat görebilirsiniz.</p>
+</div>
+</div></section>
 <style>
 .ctrl{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end}
 .ctrl label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
@@ -82,7 +119,7 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
 .risk{margin-top:14px;font-size:15px}
 .risk b{color:var(--orInk)}
 </style>
-<section class="band" style="padding-top:16px"><div class="wrap main">
+<section class="band" style="padding-top:16px"><div class="wrap">
 <div class="panel">
 <div class="ptitle"><h2>Perakende şirketinin ekranı</h2><span class="tag" id="stamp">API ile mevcut sisteme</span></div>
 <p class="mute" id="status" style="font-size:15px;margin-top:8px"></p>
@@ -95,6 +132,46 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
 <div class="fig" id="fig"><svg id="svg" role="img" aria-label="48 saatlik tüketim grafiği"></svg><div class="tip" id="tip"></div></div>
 <p class="risk" id="riskTxt"></p>
 </div>
+</div></section>
+<style>
+.week{display:grid;gap:8px;margin-top:14px}
+.wr{display:grid;grid-template-columns:88px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
+.wr .bars{display:grid;gap:3px}
+.wr .bars div{height:10px;border-radius:0 5px 5px 0}
+.wr .n{text-align:right;font-weight:700;white-space:nowrap}
+.wr.sel{font-weight:700}
+.wr .up{color:var(--mute)}.wr .dn{color:var(--orInk)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.notes h3{font-size:17px;margin-bottom:6px}.notes p{font-size:15px;color:var(--mute)}
+@media(max-width:800px){.notes{grid-template-columns:1fr}}
+footer{font-size:14px;color:var(--mute)}footer a{color:var(--blInk)}
+</style>
+<section class="band" style="padding-top:0" id="weekSec"><div class="wrap">
+<div class="panel">
+<div class="ptitle"><h2 id="wTitle">Haftanın tamamı: her gün yanlış tahmin bedeli</h2><span class="tag" id="wTot"></span></div>
+<p class="mute" style="font-size:15px;margin-top:6px">Her gün değil, toplamda kazandırıyoruz: bazı günlerde hava girdisiz model de iyi tahmin ediyor. Mavi çubuk hava girdisiz, turuncu MetrOtoM.</p>
+<div class="week" id="week"></div>
+</div>
+</div></section>
+
+</div>
+<div class="view" id="v-abone" hidden>
+<style>
+.ab{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.ab{grid-template-columns:1fr}}
+.mbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:16px;position:relative}
+.mbars div{background:#9FB0C4;border-radius:4px 4px 0 0;position:relative}
+.mbars div.pk{background:var(--or)}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;font-size:clamp(10px,2.6vw,12px);color:var(--mute);text-align:center;margin-top:4px}
+.cum{display:grid;gap:10px;margin-top:16px}
+.cum .r{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.cum .tr{height:14px;border-radius:7px;background:var(--line);position:relative;overflow:visible}
+.cum .tr div{height:100%;border-radius:7px}
+.cum .tr i{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.cum .n{text-align:right;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.cum .r{grid-template-columns:1fr 80px}.cum .tr{grid-column:1/-1;order:3}}
+</style>
+<section class="band" style="padding-bottom:0"><div class="wrap ab">
 <style>
 .phoneWrap{display:grid;gap:12px;justify-items:center}
 .phoneWrap h2{font-size:22px;justify-self:start}
@@ -123,37 +200,119 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
 </div></div>
 <p class="pnote">Bildirim, şirketin mevcut mobil uygulamasından gider; yeni uygulama yok. Fatura satırları 3.300 kWh/yıl tüketen örnek bir İzmir hanesi içindir.</p>
 </div>
-</div></section>
 
-<style>
-.week{display:grid;gap:8px;margin-top:14px}
-.wr{display:grid;grid-template-columns:88px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px}
-.wr .bars{display:grid;gap:3px}
-.wr .bars div{height:10px;border-radius:0 5px 5px 0}
-.wr .n{text-align:right;font-weight:700;white-space:nowrap}
-.wr.sel{font-weight:700}
-.wr .up{color:var(--mute)}.wr .dn{color:var(--orInk)}
-.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
-.notes h3{font-size:17px;margin-bottom:6px}.notes p{font-size:15px;color:var(--mute)}
-@media(max-width:800px){.notes{grid-template-columns:1fr}}
-footer{font-size:14px;color:var(--mute)}footer a{color:var(--blInk)}
-</style>
-<section class="band" style="padding-top:0" id="weekSec"><div class="wrap">
-<div class="panel">
-<div class="ptitle"><h2 id="wTitle">Haftanın tamamı: her gün yanlış tahmin bedeli</h2><span class="tag" id="wTot"></span></div>
-<p class="mute" style="font-size:15px;margin-top:6px">Her gün değil, toplamda kazandırıyoruz: bazı günlerde hava girdisiz model de iyi tahmin ediyor. Mavi çubuk hava girdisiz, turuncu MetrOtoM.</p>
-<div class="week" id="week"></div>
+<div style="display:grid;gap:20px">
+<div class="story">
+<div class="who2"><div class="av" style="background:#EB6834">EA</div><div><h2>Kullanım senaryosu: İzmirli ev abonesi</h2><p class="sub">Örnek hane, yılda 3.300 kWh. Aylık dağılım İzmir’in 2025 mesken tüketim profilinden.</p></div></div>
+<div class="mbars" id="mbars" aria-label="Aylık tüketim"></div>
+<div class="mlab"><span>Oca</span><span>Şub</span><span>Mar</span><span>Nis</span><span>May</span><span>Haz</span><span>Tem</span><span>Ağu</span><span>Eyl</span><span>Eki</span><span>Kas</span><span>Ara</span></div>
+<div class="tl">
+<div><b>MART · ERKEN UYARI</b><p>Uygulama yıl sonu tahminini gösterir: “Bu gidişle <b>Kasım’da</b> 3.000 kWh sınırını aşarsınız; fazlası maliyet bazlı tarifeden faturalanır.”</p></div>
+<div><b>TEMMUZ–AĞUSTOS · SICAK GÜNLER</b><p>Her sıcak dalgadan bir gün önce bildirim: klimayı 26°C’de tutun, çamaşır ve bulaşığı 22:00’den sonra. Yılın en yüksek iki ayı bunlar.</p></div>
+<div class="hot"><b>ARALIK · SONUÇ</b><p>Yıl boyunca <b>%10</b> tasarrufla hane <b>2.970 kWh</b>’de kalır ve sınırın altında yılı kapatır.</p></div>
+</div>
+<div class="cum" id="cum"></div>
+<p class="src">Dayanak: İzmir 2025 mesken aylık tüketimi (EPİAŞ il bazlı), Analiz 9 fatura simülasyonu; 2027’den itibaren maliyet bazlı tarife sınırı 3.000 kWh, yaklaşık 6,5 mn mesken abonesi etkileniyor (<a href="https://www.bloomberght.com/epdk-son-kaynak-tedarik-tarifesinde-limiti-dusurdu-3792931">Bloomberg HT</a>).</p>
+</div>
 </div>
 </div></section>
-
+<style>
+.cf{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+@media(max-width:900px){.cf{grid-template-columns:1fr}}
+.et{background:#14361F;color:#EAF6EC;border-radius:20px;padding:22px 24px}
+.et .lbl2{font-size:13px;font-weight:700;letter-spacing:.04em;color:#9BD9A8}
+.et .big2{font:800 clamp(40px,6vw,56px)/1 Rubik;margin-top:8px}
+.et p{font-size:15px;margin-top:8px;color:#CFE8D4}
+.et .msg{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14.5px;color:#fff}
+.sz{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:16px}
+.sz div{display:grid;grid-template-columns:1fr 1fr;gap:2px;align-items:end;height:100%}
+.sz span{border-radius:3px 3px 0 0;display:block}
+</style>
+<section class="band"><div class="wrap cf">
+<div class="story">
+<div class="who2"><div class="av" style="background:#2F8F5B">ÇF</div><div><h2>Kullanım senaryosu: Manisalı bağ üreticisi</h2><p class="sub">Örnek kişi, 10 dekar bağ ve kuyu pompası. Sulama elektriği meteorolojiyle en doğrudan bağlantılı segment.</p></div></div>
+<div class="sz" id="sz" aria-label="Aylık sulama elektriği ve buharlaşma"></div>
+<div class="mlab"><span>Oca</span><span>Şub</span><span>Mar</span><span>Nis</span><span>May</span><span>Haz</span><span>Tem</span><span>Ağu</span><span>Eyl</span><span>Eki</span><span>Kas</span><span>Ara</span></div>
+<div class="legend"><span><i style="border-color:#2F8F5B;border-top-width:8px"></i>Sulama elektriği (İzmir, 2025)</span><span><i style="border-color:#2A78D6;border-top-width:8px"></i>Bitki su ihtiyacı ET₀ (FAO-56)</span></div>
+<p style="font-size:15px;margin-top:6px">İkisi birlikte yükselip iniyor: aylık korelasyon <b>r = 0,87</b>. Yani sulama yükünü hava tahmininden önceden hesaplayabiliyoruz.</p>
+<div class="tl">
+<div><b>ÇİFTÇİ İÇİN</b><p>Yarının su ihtiyacı ve en ucuz sulama saati telefonuna gelir: “Yarın bağınız için ~63 m³ su; pompayı 22:00–06:00 arasında çalıştırın.” (Temmuz ortalaması: ET₀ 7,4 mm/gün × Kc 0,85 × 10 dekar)</p></div>
+<div><b>PERAKENDE ŞİRKETİ İÇİN</b><p>Temmuz’da Manisa’nın elektriğinin <b>%28’i sulamaya</b> gidiyor; günlük sulama tüketimi Nisan’dan Temmuz’a <b>8,5 kat</b> artıyor. Bu yük 48 saat önceden görünür.</p></div>
+<div class="hot"><b>FARKIMIZ</b><p>ET₀ hesabı meteoroloji mühendisliği bilgisidir: sıcaklık, nem, rüzgâr ve güneşten bitkinin buharlaştırdığı suyu bulur. Genel tahmin yazılımları bunu yapmaz.</p></div>
+</div>
+<p class="src">Dayanak: EPİAŞ il bazlı aylık tüketim, tarımsal sulama (İzmir 2025, Manisa Nisan ve Temmuz 2025); Open-Meteo 2025 saatlik hava; FAO-56 Penman-Monteith (<a href="https://www.fao.org/4/x0490e/x0490e00.htm">FAO Irrigation and Drainage Paper 56</a>); bağ için orta dönem bitki katsayısı Kc = 0,85. Hesap: <a href="https://github.com/sayko89/MetrOtoM/blob/main/canli/sulama.py">canli/sulama.py</a>.</p>
+</div>
+<div class="et" id="et">
+<p class="lbl2">CANLI · MANİSA · YARIN</p>
+<div class="big2" id="etV">–</div>
+<p id="etT">Bitki su ihtiyacı (ET₀), mm/gün</p>
+<p id="etN"></p>
+<div class="msg" id="etM">Hava tahmini bekleniyor…</div>
+</div>
+</div></section>
+</div>
+<div class="view" id="v-yatirimci" hidden>
+<style>
+.ykp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:800px){.ykp{grid-template-columns:1fr 1fr}}
+.yk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.yk .v{font:800 clamp(26px,3.2vw,36px)/1.05 Rubik;white-space:nowrap}.yk .l{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+.y2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+@media(max-width:900px){.y2{grid-template-columns:1fr}}
+table.ft{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.ft th{text-align:right;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+.ft th:first-child,.ft td:first-child{text-align:left}
+.ft td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.ft tr.t td{font-weight:700}.ft tr.n td{background:light-dark(#FDE9DF,#3A2418);font-weight:700}
+.ms{display:grid;gap:12px;margin-top:12px}
+.ms div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start;border-left:4px solid var(--bl);padding-left:12px}
+.ms div.hot{border-color:var(--or)}
+.ms b{font-size:13px;color:var(--blInk)}.ms div.hot b{color:var(--orInk)}
+.ms p{font-size:15px}
+</style>
+<section class="band"><div class="wrap">
+<div class="ykp">
+<div class="yk"><div class="v">52,6 mn TL</div><div class="l">toplam pazar: 52,6 mn abone × 1 TL/yıl lisans; 21 görevli perakende şirketi</div></div>
+<div class="yk"><div class="v">4,7 mn TL</div><div class="l">ilk hedef: Aydem + Gediz, 5 il, ~4,7 mn abone</div></div>
+<div class="yk"><div class="v">−%10 / −%14</div><div class="l">ön testte yanlış tahmin bedeli: 10 ay / sıcak günler</div></div>
+<div class="yk"><div class="v">≈ 3 kat</div><div class="l">müşterinin tasarrufu lisans bedelinin üstünde: yalnız İzmir ≈13 mn TL/yıl</div></div>
+</div>
+<div class="y2">
+<div class="story">
+<h2>Gelir, gider ve başabaş</h2>
+<table class="ft stack"><thead><tr><th>mn TL</th><th>1. yıl</th><th>2. yıl</th><th>3. yıl</th></tr></thead><tbody>
+<tr><td>Gelir (temel senaryo)</td><td>0</td><td>4,70</td><td>9,70</td></tr>
+<tr><td>Ekip</td><td>0,67</td><td>2,16</td><td>3,60</td></tr>
+<tr><td>Bulut, veri</td><td>0,20</td><td>0,30</td><td>0,50</td></tr>
+<tr><td>Pilot, satış, pazarlama</td><td>0,27</td><td>0,30</td><td>0,50</td></tr>
+<tr><td>Şirketleşme, genel</td><td>0,20</td><td>0,24</td><td>0,30</td></tr>
+<tr class="t"><td>Toplam gider</td><td>1,34</td><td>3,00</td><td>4,90</td></tr>
+<tr class="n"><td>Net nakit akışı</td><td>−1,34</td><td>+1,70</td><td>+4,80</td></tr>
+</tbody></table>
+<p style="font-size:15px;margin-top:12px"><b>Pist 12 ay:</b> 1,35 mn TL ÷ ayda ~112 bin TL. <b>Başabaş 2. yıl:</b> gelir 4,7 &gt; gider 3,0 mn TL. Kötümser senaryoda (yalnız Gediz) 2. yıl gelir gideri tam karşılar.</p>
+<p class="src">Varsayımlar: abone başına 1 TL/yıl lisans; 2. yıldan kişi başı ~45 bin TL/ay işveren maliyeti (2026 asgari ücretin işverene maliyeti 40.874,63 TL); teknopark SGK ve gelir vergisi teşvikleri bu maliyeti düşürür. Lisans yıllık peşin faturalanır.</p>
+</div>
+<div class="story">
+<h2>1,35 mn TL ile 12 ayda üç ölçülebilir hedef</h2>
+<div class="ms">
+<div><b>AY 0–2</b><p><b>Veri akışı:</b> Aydem/Gediz’in anonim sayaç verisi geliyor, tahmin her gün otomatik API’den çıkıyor. Bu sayfadaki canlı akış bunun ilk hâli.</p></div>
+<div><b>AY 3–8</b><p><b>Yaz dahil pilot:</b> yanlış tahmin bedelinde en az %10, sıcak günlerde %14 düşüş; abone uyarısının etkisi kontrol grubuyla ölçülür.</p></div>
+<div class="hot"><b>AY 9–12</b><p><b>İlk ücretli lisans:</b> Aydem + Gediz sözleşmesi (≈4,7 mn TL/yıl) ve bir yeni şirketle niyet mektubu.</p></div>
+</div>
+<p style="font-size:15px;margin-top:14px">Finansman: TÜBİTAK BİGG tohum öncesi yatırım (hisse karşılığı); kullanım ekip %50, pilot %20, bulut %15, şirketleşme %15. Alternatif: EGİAD Melekleri, Ege Teknopark kuluçka.</p>
+<p class="src">Kaynaklar: EPDK Temmuz 2026 sektör raporu (52,6 mn tüketici); Capital 500 (Aydem ~1,73 mn, Gediz ~3 mn müşteri); <a href="https://tubitak.gov.tr/sites/default/files/2026-09/1812-2026-2_Cagri_Duyurusu_v2.pdf">TÜBİTAK 1812-2026-2 çağrısı</a>; ön test kodu ve sonuçları bu repoda (Analiz 7, 8, 9).</p>
+</div>
+</div>
+</div></section>
+</div>
 <section class="band" style="padding-top:0"><div class="wrap">
 <div class="notes">
-<div><h3>Canlı sekme nasıl çalışıyor</h3><p>Sayfa açılınca Open-Meteo’dan İzmir, Manisa, Aydın, Denizli, Bodrum, İstanbul ve Ankara’nın tahmini çekilir. Model aynı saatleri bir kez gerçek tahminle, bir kez o ayın normal havasıyla hesaplar; aradaki fark hava etkisidir.</p></div>
+<div><h3>Canlı sekme nasıl çalışıyor</h3><p>Sayfa açılınca Open-Meteo’dan İzmir, Manisa, Aydın, Denizli, Bodrum, İstanbul ve Ankara’nın tahmini çekilir. Model aynı saatleri bir kez gerçek tahminle, bir kez o ayın normal havasıyla hesaplar; aradaki fark hava etkisidir. Manisa için yarının ET₀ değeri aynı tahminden FAO-56 ile hesaplanır.</p></div>
 <div><h3>Model ve sınırları</h3><p id="mInfo">EPİAŞ 2024 saatlik Türkiye geneli tüketimle eğitilmiş XGBoost; görmediği Ekim–Aralık 2024’te ortalama hata %5,1. Seviye 2024’e göredir; pilotta Aydem ve Gediz verisiyle şirkete özel kurulur. Geçmiş sekmesi 2 gün önceki gerçek tahminlerle yapılan ön testtir.</p></div>
 <div><h3>“Yanlış tahmin bedeli” nasıl hesaplandı</h3><p>Dengesizlik maliyetinin yaklaşık kuralı: eksik alınan enerji max(PTF, SMF)×1,03, fazla alınan min(PTF, SMF)×0,97 ile kapatılır. Canlı sekmede, hava etkisini hesaba katmayan bir tahminin sapması 2024 ortalaması 264 TL/MWh ile çarpılır. Ölçek Türkiye geneli olduğu için tutarlar büyüktür.</p></div>
 <div><h3>Riskli saat ne demek</h3><p>Hava etkisinin tüketimi takvime göre beklenenden %3’ten fazla yukarı ya da aşağı ittiği saat. Tahmin ekibi bu saatlerde pozisyonunu gözden geçirir.</p></div>
 </div>
-<footer style="margin-top:26px">Kod ve analizler: <a href="https://github.com/sayko89/MetrOtoM">github.com/sayko89/MetrOtoM</a> (Analiz 7, 9 ve canlı model: canli/egit.py) · MetrOtoM, Samsun Üniversitesi · Yenilikçi Fikirler Kampı 2026</footer>
+<footer style="margin-top:26px">Kod ve analizler: <a href="https://github.com/sayko89/MetrOtoM">github.com/sayko89/MetrOtoM</a> (Analiz 7, 9; canlı model canli/egit.py; sulama canli/sulama.py) · MetrOtoM, Samsun Üniversitesi · Yenilikçi Fikirler Kampı 2026</footer>
 </div></section>
 <script>
 {
@@ -166,7 +325,8 @@ const W={istanbul:.45,ankara:.2,izmir:.15,manisa:.05,aydin:.05,denizli:.05,bodru
 const TATIL=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'],BIRIM=264;
 const GN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],GNU=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const AYS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-let mode='canli',sc='sicak',di=0,M=null,LIVE=null,R=[];
+let mode='canli',view='perakende',sc='sicak',di=0,M=null,LIVE=null,R=[];
+const SUL=[19106,18227,20282,19600,47185,71233,110361,106585,57638,43863,22078,21240],ET=[31,42,100,105,174,236,240,209,151,70,50,29],ETN=[0.7,1.2,2.4,3.3,5.2,7.0,7.4,6.3,4.6,2.0,1.2,0.6];
 const $=id=>document.getElementById(id);
 const nf=(x,d=1)=>x.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pd=s=>{const [a,b]=s.split('T');const [y,m,d]=a.split('-').map(Number);const h=b?+b.slice(0,2):0;return {y,m,d,h,dt:new Date(y,m-1,d,h)}};
@@ -189,6 +349,20 @@ function feats(times,wx){// wx[city]={t,rh,ws,rad,cc} diziler
   const cal={hour:t.h,dow:(d.getDay()+6)%7,doy,month:t.m,holiday:TATIL.includes(md)?2:0};
   return M.features.map(k=>k in cal?cal[k]:f[k][i])});
 }
+function et0(t,rh,ws,rad,lat,doy){// FAO-56 günlük, saatlik diziden
+ const tx=Math.max(...t),tn=Math.min(...t),tm=(tx+tn)/2,rhm=rh.reduce((a,b)=>a+b,0)/rh.length,u2=ws.reduce((a,b)=>a+b,0)/ws.length/3.6*4.87/Math.log(67.8*10-5.42),rs=rad.reduce((a,b)=>a+b,0)*0.0036;
+ const z=50,P=101.3*((293-0.0065*z)/293)**5.26,g=0.000665*P,es=T=>0.6108*Math.exp(17.27*T/(T+237.3)),es_=(es(tx)+es(tn))/2,ea=es_*rhm/100,D=4098*es(tm)/(tm+237.3)**2;
+ const ph=lat*Math.PI/180,dr=1+0.033*Math.cos(2*Math.PI*doy/365),dl=0.409*Math.sin(2*Math.PI*doy/365-1.39),w=Math.acos(-Math.tan(ph)*Math.tan(dl));
+ const Ra=24*60/Math.PI*0.082*dr*(w*Math.sin(ph)*Math.sin(dl)+Math.cos(ph)*Math.cos(dl)*Math.sin(w)),Rso=(0.75+2e-5*z)*Ra;
+ const Rnl=4.903e-9*(((tx+273.16)**4+(tn+273.16)**4)/2)*(0.34-0.14*Math.sqrt(ea))*(1.35*Math.min(1,Math.max(0.3,rs/Rso))-0.35),Rn=0.77*rs-Rnl;
+ return Math.max(0,(0.408*D*Rn+g*900/(tm+273)*u2*(es_-ea))/(D+g*(1+0.34*u2)));
+}
+function statik(){
+ const mx=Math.max(...HANE);$('mbars').innerHTML=HANE.map((k,i)=>`<div class="${i===6||i===7?'pk':''}" style="height:${k/mx*100}%" title="${AYS[i]}: ${k} kWh"></div>`).join('');
+ const sc_=3400,row=(l,v,c)=>`<div class="r"><span>${l}</span><div class="tr"><div style="width:${v/sc_*100}%;background:${c}"></div><i style="left:${3000/sc_*100}%"></i></div><span class="n">${nf(v,0)} kWh</span></div>`;
+ $('cum').innerHTML=row('Bu gidişle yıl sonu',3300,'#EB6834')+row('%10 tasarrufla',2970,'#2F8F5B')+'<p class="src" style="margin-top:0">Siyah çizgi: 3.000 kWh sınırı.</p>';
+ const ms=Math.max(...SUL),me=Math.max(...ET);$('sz').innerHTML=SUL.map((v,i)=>`<div title="${AYS[i]}: sulama ${nf(v,0)} MWh, ET₀ ${ET[i]} mm"><span style="height:${v/ms*100}%;background:#2F8F5B"></span><span style="height:${ET[i]/me*100}%;background:#2A78D6"></span></div>`).join('');
+}
 async function loadLive(){
  $('status').textContent='Hava tahmini çekiliyor…';
  try{
@@ -201,6 +375,9 @@ async function loadLive(){
   const B=feats(times,wx).map(pred),A=feats(times,nx).map(pred);
   const now=new Date();let i0=times.findIndex(t=>t.dt>=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()));if(i0<0)i0=72;
   LIVE={at:now,rows:times.slice(i0,i0+48).map((t,j)=>{const i=i0+j;return {t,A:A[i],B:B[i],y:null,iz:wx.izmir.t[i],izN:nx.izmir.t[i],cA:Math.abs(B[i]-A[i])*BIRIM,cB:0}})};
+  const yi=times.map((t,i)=>i).filter(i=>times[i].dt.getDate()===new Date(now.getTime()+864e5).getDate()&&times[i].dt>now);
+  if(yi.length>=20){const m=wx.manisa,pick=a=>yi.map(i=>a[i]),t1=times[yi[0]],doy=Math.floor((new Date(t1.y,t1.m-1,t1.d)-new Date(t1.y,0,1))/864e5)+1;
+   LIVE.et={v:et0(pick(m.t),pick(m.rh),pick(m.ws),pick(m.rad),38.63,doy),n:ETN[t1.m-1],t:t1}}
   render();
  }catch(e){$('status').innerHTML='Canlı tahmin şu an alınamadı (internet bağlantısı ya da hava servisi). <b>Geçmişte doğrula</b> sekmesi çalışır durumda.';LIVE=null;render()}
 }
@@ -248,9 +425,18 @@ function phone(t0,yarin,ayIdx,ytd,izN){
  $('notif').outerHTML=`<div class="notif" id="notif"><div class="nh"><i></i>Elektrik uygulaması<span>şimdi</span></div><b>${msg[0]}</b>${msg[1]}${sinir}</div>`;
  $('bK').textContent=HANE[ayIdx]+' kWh';$('bS').textContent=nf(ytd,0)+' / 3.000';$('bM').style.width=Math.min(100,ytd/30)+'%';
 }
+function etRender(){
+ if(!LIVE||!LIVE.et){$('etM').textContent=LIVE===null?'Canlı tahmin alınamadı.':'Hava tahmini bekleniyor…';return}
+ const e=LIVE.et,su=e.v*0.85*10;$('etV').textContent=nf(e.v)+' mm';$('etT').textContent=`Bitki su ihtiyacı (ET₀), ${e.t.d} ${AYS[e.t.m-1]} ${GNU[e.t.dt.getDay()]}`;
+ $('etN').textContent=`Bu ayın normali: ${nf(e.n)} mm/gün (2025)`;
+ $('etM').innerHTML=e.v<1.5?`Bu mevsimde bitkinin su ihtiyacı düşük: 10 dekar bağ için yaklaşık ${nf(su,0)} m³. Sulamaya gerek olmayabilir; yazın bu değer 7 mm’yi aşar ve uyarı her gün gelir.`:`Yarın 10 dekar bağ için yaklaşık <b>${nf(su,0)} m³</b> su gerekir. Pompayı 22:00–06:00 arasında çalıştırın; gece tarifesi daha ucuz.`;
+}
 function render(){
+ $('who').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+ ['perakende','abone','yatirimci'].forEach(v=>$('v-'+v).hidden=v!==view);$('modeBox').hidden=view==='yatirimci';
+ etRender();
  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
- const g=mode==='gecmis';$('ctrlSec').hidden=!g;$('weekSec').hidden=!g;
+ const g=mode==='gecmis';$('ctrlSec').hidden=!g;$('weekSec').hidden=!g;$('et').style.opacity=g?.55:1;
  $('legend').innerHTML=(g?'<span><i style="border-color:var(--gr)"></i>Gerçekleşen tüketim</span><span><i style="border-color:var(--bl);border-top-style:dashed"></i>Hava girdisiz tahmin</span>':'<span><i style="border-color:var(--bl);border-top-style:dashed"></i>Normal hava olsaydı</span>')+'<span><i style="border-color:var(--or)"></i>MetrOtoM tahmini</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.18)"></i>Riskli saat</span>';
  if(g){btns();R=rowsGecmis();$('stamp').textContent='2024 · geriye dönük';$('status').textContent='O gün 2 gün önceden yayımlanmış gerçek hava tahminiyle yapılan ön test; gri çizgi gerçekleşen tüketim.'}
  else{if(!LIVE){R=[];$('svg').innerHTML='';['kRisk','kA','kB'].forEach(k=>$(k).textContent='–');$('riskTxt').textContent='';return}
@@ -275,11 +461,12 @@ function render(){
   $('week').innerHTML=days.map((d,i)=>{const p=pd(d.g),c=(d.b/d.a-1)*100;return `<div class="wr${i===di?' sel':''}"><span>${GN[p.dt.getDay()]} ${p.d} ${AYS[p.m-1].slice(0,3)}</span><div class="bars"><div style="width:${d.a/mx*100}%;background:#2A78D6"></div><div style="width:${d.b/mx*100}%;background:#EB6834"></div></div><span class="n ${c<0?'dn':'up'}">${sgn(c)}</span></div>`}).join('')}
  draw();
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;if(mode==='canli'&&!LIVE)loadLive();else render();try{history.replaceState(null,'',mode==='gecmis'?'#gecmis':'#canli')}catch(_){}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;if(mode==='canli'&&!LIVE)loadLive();else render()});
+$('who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;render();try{history.replaceState(null,'','#'+view)}catch(_){}});
 $('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sc=b.dataset.k;di=sc==='sicak'?0:4;render()});
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;di=+b.dataset.i;render()});
 document.addEventListener('keydown',e=>{if(mode!=='gecmis')return;if(e.key==='ArrowRight'&&di<6){di++;render()}if(e.key==='ArrowLeft'&&di>0){di--;render()}});
 const ro=new ResizeObserver(draw);ro.observe($('svg'));
-if(location.hash==='#gecmis'){mode='gecmis';render()}else{render();loadLive()}
+statik();const hv=location.hash.slice(1);if(['perakende','abone','yatirimci'].includes(hv))view=hv;if(hv==='gecmis')mode='gecmis';render();loadLive();
 }
 </script></body></html>

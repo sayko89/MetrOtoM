@@ -10,13 +10,15 @@
 <p align="center">
   <img alt="Yenilikçi Fikirler Kampı 2026" src="https://img.shields.io/badge/Yenilik%C3%A7i%20Fikirler%20Kamp%C4%B1-2026-EB6834?style=flat-square&labelColor=0E1B2C">
   <img alt="Tema: Yapay Zekâ ve Otonom Enerji Sistemleri" src="https://img.shields.io/badge/tema-Yapay%20Zek%C3%A2%20ve%20Otonom%20Enerji-2A78D6?style=flat-square&labelColor=0E1B2C">
-  <img alt="Durum: proje fikri + ön analiz" src="https://img.shields.io/badge/durum-proje%20fikri%20%2B%20%C3%B6n%20analiz-9FB7D6?style=flat-square&labelColor=0E1B2C">
+  <img alt="Durum: ön analiz + canlı demo" src="https://img.shields.io/badge/durum-%C3%B6n%20analiz%20%2B%20canl%C4%B1%20demo-9FB7D6?style=flat-square&labelColor=0E1B2C">
   <img alt="Veri: açık veri" src="https://img.shields.io/badge/veri-EP%C4%B0A%C5%9E%20%C2%B7%20Open--Meteo%20%C2%B7%20MODIS-9FB7D6?style=flat-square&labelColor=0E1B2C">
   <img alt="Python 3.13" src="https://img.shields.io/badge/python-3.13-9FB7D6?style=flat-square&labelColor=0E1B2C">
   <img alt="Lisans: MIT" src="https://img.shields.io/badge/lisans-MIT-9FB7D6?style=flat-square&labelColor=0E1B2C">
 </p>
 
 <p align="center">
+  <a href="https://sayko89.github.io/MetrOtoM/"><b>Canlı demo</b></a> &nbsp;·&nbsp;
+  <a href="docs/MetrOtoM-sunum.pdf">Sunum (PDF)</a> &nbsp;·&nbsp;
   <a href="#ön-analizler"><b>Bulgular</b></a> &nbsp;·&nbsp;
   <a href="#nasıl-çalışır">Nasıl çalışır?</a> &nbsp;·&nbsp;
   <a href="#çalıştırma">Çalıştırma</a> &nbsp;·&nbsp;
@@ -42,7 +44,7 @@
 
 ## Canlı demo
 
-**[sayko89.github.io/MetrOtoM](https://sayko89.github.io/MetrOtoM/)** — sayfa her açıldığında 7 şehrin güncel Open-Meteo tahminini çeker, tarayıcıda modelimizle önümüzdeki 48 saatin hava kaynaklı tüketim riskini hesaplar; perakende şirketinin ekranını ve abonenin telefonuna gidecek uyarıyı yan yana gösterir. "Geçmişte doğrula" sekmesi 2024 ön testini (Analiz 7) gün gün tekrar oynatır.
+**[sayko89.github.io/MetrOtoM](https://sayko89.github.io/MetrOtoM/)** — sayfa her açıldığında 7 şehrin güncel Open-Meteo tahminini çeker, tarayıcıda modelimizle önümüzdeki 48 saatin hava kaynaklı tüketim riskini hesaplar. "Kim için?" seçicisiyle üç ekran: **perakende şirketi** (48 saatlik risk grafiği, portföy yöneticisinin 15 Temmuz 2024 senaryosu), **abone** (telefon bildirimi, İzmirli ev abonesinin 3.000 kWh senaryosu, Manisalı bağ üreticisi için canlı FAO-56 ET₀), **yatırımcı** (pazar, gelir-gider, başabaş, 12 aylık hedefler). "Geçmişte doğrula" sekmesi 2024 ön testini (Analiz 7) gün gün tekrar oynatır.
 
 - Model: [`canli/egit.py`](canli/egit.py) — takvim + hava öznitelikli XGBoost (gecikmeli tüketim yok, çünkü canlı EPİAŞ verisi sayfada yok). Ekim–Aralık 2024 dışarıda tutulduğunda MAPE %5,1. Ağaçlar [`docs/canli/model.json`](docs/canli/model.json) olarak tarayıcıda çalışır.
 - Hava etkisi = aynı saatler için gerçek tahminle ve o ayın normal havasıyla (2024–2025 ortalaması) yapılan tahminin farkı.
@@ -89,6 +91,7 @@
 | 4 | **Aylık hava–tüketim ilişkisi** — İzmir 2025, 12 ay · [`04`](analysis/04_izmir_aylik.py) | Derece-günler ticarethanedeki aylık değişimin %92'sini, meskendekinin %82'sini açıklıyor. Mesken zirvesi en sıcak aydan (Temmuz) bir ay sonra (Ağustos) | Fatura sıcaktan haftalar sonra geliyor: erken uyarı penceresi |
 | 5 | **Kentsel ısı adası** — MODIS 1 km yüzey sıcaklığı, 5 şehir, 2024–2025 · [`05`](analysis/05_kentsel_isi_adasi.py), [`gee`](gee/kentsel_isi_adasi.js) | Gece kent–kırsal farkı İzmir'de yazın 1,7°C. Izgara hava verisi İzmir'de yaz gecesi soğutma ihtiyacını yaklaşık %38 düşük gösteriyor | Abone konumuna göre ısı adası düzeltme katsayısı |
 | 6 | **Denizellik** — MODIS, kıyı ve iç kentler · [`05`](analysis/05_kentsel_isi_adasi.py) | İç kentlerde ısı adası yazın en güçlü; kıyıdaki Bodrum'da yazın en zayıf (0,7°C), kışın en güçlü (1,1°C) | Kıyı ve iç kentler için ayrı mevsimsel katsayı |
+| 10 | **Sulama ve ET₀** — EPİAŞ il bazlı tarımsal sulama (İzmir 2025 aylık, Manisa Nisan/Temmuz), Open-Meteo 2025, FAO-56 Penman-Monteith · [`sulama`](canli/sulama.py) | İzmir'de aylık sulama elektriği ile ET₀ arasında r = 0,87. Temmuz'da Manisa elektriğinin %27,8'i sulama; günlük sulama tüketimi Nisan → Temmuz 8,5 kat | Sulama yükü hava tahmininden 48 saat önceden hesaplanabilir |
 
 Bütün sayılar [`results/`](results) klasöründeki JSON ve CSV dosyalarından gelir.
 
@@ -168,6 +171,9 @@ python 06_sekil.py                 # Şekil 1, 01 ve 04'ün çıktısını kulla
 python 07_tahminle_ontest.py       # 2 gün önceki gerçek tahminlerle ön test, ~5 dk
 python 08_kazanc_tahmini.py        # kaba kazanç tahmini, 07'nin çıktısını kullanır
 python 09_simulasyon.py            # sunum simülasyonları: sıcak hafta ve 3.000 kWh (figures/sunum/)
+cd ..
+python canli/egit.py               # canlı demo modeli → docs/canli/model.json (~5 sn)
+python canli/sulama.py             # sulama–ET₀ ilişkisi → results/10_sulama_et0.json
 ```
 
 MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_isi_adasi.js) dosyasını [Google Earth Engine Code Editor](https://code.earthengine.google.com)'a yapıştırıp **Run**'a basın; **Tasks** sekmesinden `metrotom_isi_adasi` işini başlatın, CSV Google Drive'a iner.
@@ -186,6 +192,10 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`analysis/07_tahminle_ontest.py`](analysis/07_tahminle_ontest.py) | Eğitim gerçekleşen havayla, test 2 gün önceki gerçek tahminlerle |
 | [`analysis/08_kazanc_tahmini.py`](analysis/08_kazanc_tahmini.py) | MWh başına dengesizlik tasarrufu × İzmir portföyü: kaba yıllık kazanç tahmini |
 | [`analysis/09_simulasyon.py`](analysis/09_simulasyon.py) | Sunum simülasyonları: 15–21 Temmuz 2024 sıcak hafta (maliyet −%35, tek hafta) ve varsayımsal hanelerle 3.000 kWh sınırı |
+| [`canli/egit.py`](canli/egit.py) | Canlı demo modeli: takvim + hava öznitelikli XGBoost, ağaçları tarayıcı için JSON'a aktarır |
+| [`canli/sulama.py`](canli/sulama.py) | FAO-56 ET₀ ile sulama elektriği ilişkisi (Analiz 10) |
+| [`docs/index.html`](docs/index.html) | Canlı demo sitesi (GitHub Pages): perakende, abone ve yatırımcı ekranları |
+| [`docs/MetrOtoM-sunum.pdf`](docs/MetrOtoM-sunum.pdf) | Kamp sunumu, 13 slayt |
 | [`gee/kentsel_isi_adasi.js`](gee/kentsel_isi_adasi.js) | Google Earth Engine: MODIS ile kent ve kırsal gece/gündüz yüzey sıcaklığı |
 | [`data/`](data) | EPİAŞ, Open-Meteo (gerçekleşen ve 2 gün önceki tahmin) ve MODIS verileri |
 | [`results/`](results) | Analiz çıktıları (JSON, CSV) |

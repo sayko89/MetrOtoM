@@ -137,10 +137,22 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 → Evet, örneğin çağrı merkezinde ayda yaklaşık 100 bin çağrıyı ses analiziyle inceliyorlar. MetrOtoM onu tamamlıyor: fatura kaynaklı çağrıyı fatura gelmeden önlemeye çalışıyor.
 
 **33. Neden siz?**
-→ Üç meteoroloji mühendisi ve bir yazılım mühendisiyiz. Havanın tüketimi nasıl etkilediğini fiziksel olarak açıklayabilen ve bunu çalışan bir sisteme dökebilen bir ekibiz. Başvuru aşamasında altı analizi açık verilerle yaptık; kodu herkese açık.
+→ Üç meteoroloji mühendisliği ve bir yazılım mühendisliği öğrencisiyiz. Havanın tüketimi nasıl etkilediğini fiziksel olarak açıklayabilen ve bunu çalışan bir sisteme dökebilen bir ekibiz. Ön test analizlerini açık verilerle yaptık ve herkese açık yayımladık; çalışan bir canlı demomuz var: [sayko89.github.io/MetrOtoM](https://sayko89.github.io/MetrOtoM/).
 
 **34. 12 aylık veriyle bu sonuçlara güvenilir mi?**
 → Aylık analizler ön bulgu; bunu açıkça söylüyoruz. Saatlik test ise binlerce saat üzerinde (Mart–Aralık 2024, 7.344 saat) ve iki ayrı hava kaynağıyla tutarlı.
+
+**35. Bunu şu an çalışırken görebilir miyiz?**
+→ Evet: [sayko89.github.io/MetrOtoM](https://sayko89.github.io/MetrOtoM/). Sayfa güncel hava tahminini çekip önümüzdeki 48 saatin hava kaynaklı tüketim riskini tarayıcıda hesaplıyor. Canlı modelde güncel tüketim verisi olmadığı için gecikmeli tüketim yok; görmediği Ekim–Aralık 2024'te ortalama hatası %5,1. "Geçmişte doğrula" sekmesi gerçekleşen tüketimle karşılaştırmayı gösteriyor.
+
+**36. Ne zaman kâra geçersiniz?**
+→ Temel senaryoda 2. yıl: gelir 4,7, gider 3,0 mn TL. 1. yıl gideri (1,34 mn TL) BİGG ile karşılanıyor; ayda ~112 bin TL harcamayla 12 ay pist.
+
+**37. Yatırım sizi hangi ölçülebilir hedefe götürecek?**
+→ 2. ayda veri akışı; 8. ayda yaz dahil pilotta yanlış tahmin bedelinde en az %10 düşüş; 12. ayda Aydem + Gediz ile ilk ücretli lisans.
+
+**38. Kodunuz açıksa neyi satıyorsunuz?**
+→ Açık olan, şeffaflık için ön test analizleri. Satılan ürün ayrı: şirket verisiyle eğitilen model, bölgeye özel öznitelik kütüphanesi, API ve işletme hizmeti.
 
 ---
 

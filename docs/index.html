@@ -429,7 +429,7 @@ function etRender(){
  if(!LIVE||!LIVE.et){$('etM').textContent=LIVE===null?'Canlı tahmin alınamadı.':'Hava tahmini bekleniyor…';return}
  const e=LIVE.et,su=e.v*0.85*10;$('etV').textContent=nf(e.v)+' mm';$('etT').textContent=`Bitki su ihtiyacı (ET₀), ${e.t.d} ${AYS[e.t.m-1]} ${GNU[e.t.dt.getDay()]}`;
  $('etN').textContent=`Bu ayın normali: ${nf(e.n)} mm/gün (2025)`;
- $('etM').innerHTML=e.v<1.5?`Bu mevsimde bitkinin su ihtiyacı düşük: 10 dekar bağ için yaklaşık ${nf(su,0)} m³. Sulamaya gerek olmayabilir; yazın bu değer 7 mm’yi aşar ve uyarı her gün gelir.`:`Yarın 10 dekar bağ için yaklaşık <b>${nf(su,0)} m³</b> su gerekir. Pompayı 22:00–06:00 arasında çalıştırın; gece tarifesi daha ucuz.`;
+ $('etM').innerHTML=e.v<1.5?`Bu mevsimde bitkinin su ihtiyacı düşük: 10 dekar bağ için yaklaşık ${nf(su,0)} m³. Sulamaya gerek olmayabilir; yazın bu değer 7 mm’yi aşar ve uyarı her gün gelir.`:`Yarın 10 dekar bağ için yaklaşık <b>${nf(su,0)} m³</b> su gerekir. Pompayı 22:00–06:00 arasında çalıştırın; gece tarifesi daha ucuz (çatı GES’iniz varsa güneşli öğle saatleri).`;
 }
 function render(){
  $('who').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));

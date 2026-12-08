@@ -2,6 +2,8 @@
 
 MetrOtoM'u kimin, hangi anda, nasıl kullanacağını altı senaryoda anlatıyoruz. İlk ikisi perakende şirketinin içinde, kalan dördü abone tarafında. Ayrı bir arayüz geliştirmiyoruz: çıktılar REST API ile şirketin iç sistemlerine ve Aydem/Gediz Perakende'nin mevcut mobil uygulamalarına aktarılır; demo bildirim akışı da bu senaryolardan çıkacak.
 
+Bu senaryoların üçü canlı demoda ekran olarak çalışıyor: [sayko89.github.io/MetrOtoM](https://sayko89.github.io/MetrOtoM/) → "Kim için?" (perakende şirketi: senaryo 1; abone: senaryo 3 ve 5'in şebekeden beslenen bir bağ üreticisi için uyarlaması). Şebekeden beslenen pompada öneri gece tarifesidir; çatı GES'i olan abonede (senaryo 5) güneşli saatlerdir.
+
 Her senaryoda rakamlar ya ön analizlerimizden gelir (köşeli parantezde analiz numarası, ayrıntı `results/` klasöründe) ya da **varsayım** olarak işaretlenir. Bildirim metinleri örnektir.
 
 | # | Kullanıcı | Kanal | Ana çıktı |

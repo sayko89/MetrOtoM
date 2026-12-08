@@ -40,6 +40,14 @@
 
 ---
 
+## Canlı demo
+
+**[sayko89.github.io/MetrOtoM](https://sayko89.github.io/MetrOtoM/)** — sayfa her açıldığında 7 şehrin güncel Open-Meteo tahminini çeker, tarayıcıda modelimizle önümüzdeki 48 saatin hava kaynaklı tüketim riskini hesaplar; perakende şirketinin ekranını ve abonenin telefonuna gidecek uyarıyı yan yana gösterir. "Geçmişte doğrula" sekmesi 2024 ön testini (Analiz 7) gün gün tekrar oynatır.
+
+- Model: [`canli/egit.py`](canli/egit.py) — takvim + hava öznitelikli XGBoost (gecikmeli tüketim yok, çünkü canlı EPİAŞ verisi sayfada yok). Ekim–Aralık 2024 dışarıda tutulduğunda MAPE %5,1. Ağaçlar [`docs/canli/model.json`](docs/canli/model.json) olarak tarayıcıda çalışır.
+- Hava etkisi = aynı saatler için gerçek tahminle ve o ayın normal havasıyla (2024–2025 ortalaması) yapılan tahminin farkı.
+- Seviye 2024 Türkiye geneli tüketimine göredir; pilotta Aydem ve Gediz verisiyle şirkete özel kurulur.
+
 ## Neden?
 
 | | |

@@ -83,6 +83,19 @@ Kamp sunumu, 13 slayt, 4 dakika: [docs/MetrOtoM-sunum.pdf](docs/MetrOtoM-sunum.p
   <img src="assets/ekran/sunum_talep.png" alt="Talep slaytı: 12 ayda üç hedef ve QR kod" width="49%">
 </p>
 
+## Hakem görüşü ve yaptıklarımız
+
+9 Aralık 2026'da gelen hakem değerlendirmesi üç güçlü ve üç geliştirilmesi gereken yön belirledi. Her biri için ne yaptığımız:
+
+| Hakem görüşü | Yaptığımız |
+|---|---|
+| **Güçlü:** fiziksel öznitelik mühendisliği | Katkısını ölçtük [Analiz 11]. Dürüst sonuç: kazancın çoğu sıcaklığın kendisinden; termal gecikme tüm dönemde ~2,4 puan ekliyor. Isı adası ve FAO-56 ulusal modelde yok, değerleri bölgesel ve segment düzeyinde (sulama r = 0,87) [Analiz 10]. |
+| **Güçlü:** açık ve tekrarlanabilir kanıt | Güven aralığı ekledik: −%10,1 [−%15,3; −%4,9] [Analiz 12]. |
+| **Güçlü:** alım ve abone bildirimi aynı tahminden | API sözleşmesi iki tarafı tek tahminden besliyor [`docs/api`](docs/api). |
+| **Geliştirilecek:** ulusal veri ile bölgesel portföy farkı | Ege'nin mevsimsel duyarlılığı Türkiye'den yüksek (+%48'e karşı +%37) [Analiz 13]. Canlı pilottan önce 4 haftalık geriye dönük test, önceden sabitlenmiş protokolle [`pilot-veri-talebi.md`](docs/pilot-veri-talebi.md). |
+| **Geliştirilecek:** bildirim etkisi ve bildirim yorgunluğu | Literatüre dayalı altı ilke (yalnız risk günleri, haftada en fazla 2, hedefleme) ve kontrol gruplu ölçüm [`bildirim-tasarimi.md`](docs/bildirim-tasarimi.md). |
+| **Geliştirilecek:** coğrafi uzaklık ve kurumsal entegrasyon | API sözleşmesi ve örnek çıktı hazır; uzaktan entegrasyon, haftalık rapor, pilot başında ve yaz öncesi saha ziyareti [`docs/api`](docs/api). |
+
 ## Neden?
 
 | | |
@@ -125,6 +138,9 @@ Kamp sunumu, 13 slayt, 4 dakika: [docs/MetrOtoM-sunum.pdf](docs/MetrOtoM-sunum.p
 | 5 | **Kentsel ısı adası** — MODIS 1 km yüzey sıcaklığı, 5 şehir, 2024–2025 · [`05`](analysis/05_kentsel_isi_adasi.py), [`gee`](gee/kentsel_isi_adasi.js) | Gece kent–kırsal farkı İzmir'de yazın 1,7°C. Izgara hava verisi İzmir'de yaz gecesi soğutma ihtiyacını yaklaşık %38 düşük gösteriyor | Abone konumuna göre ısı adası düzeltme katsayısı |
 | 6 | **Denizellik** — MODIS, kıyı ve iç kentler · [`05`](analysis/05_kentsel_isi_adasi.py) | İç kentlerde ısı adası yazın en güçlü; kıyıdaki Bodrum'da yazın en zayıf (0,7°C), kışın en güçlü (1,1°C) | Kıyı ve iç kentler için ayrı mevsimsel katsayı |
 | 10 | **Sulama ve ET₀** — EPİAŞ il bazlı tarımsal sulama (İzmir 2025 aylık, Manisa Nisan/Temmuz), Open-Meteo 2025, FAO-56 Penman-Monteith · [`sulama`](canli/sulama.py) | İzmir'de aylık sulama elektriği ile ET₀ arasında r = 0,87. Temmuz'da Manisa elektriğinin %27,8'i sulama; günlük sulama tüketimi Nisan → Temmuz 8,5 kat | Sulama yükü hava tahmininden 48 saat önceden hesaplanabilir |
+| 11 | **Öznitelik katkısı** — Analiz 7 protokolü, öznitelik grupları kademeli eklenir · [`11`](analysis/11_oznitelik_katkisi.py) | Kazancın çoğu sıcaklığın kendisinden (−%8,2); termal gecikme ve ısı birikimi tüm dönemde ~2,4 puan ekliyor. Sıcak günlerde sade model (sıcaklık + konfor) −%22,7, tam model −%14,3 | Model sadeleştirmesi, geriye dönük testte önceden belirlenmiş protokolle |
+| 12 | **Güven aralığı** — günlük blok bootstrap, 2.000 tekrar · [`12`](analysis/12_guven_araligi.py) | Mart–Aralık −%10,1, %95 GA [−%15,3; −%4,9]; sıcak günler −%14,3 [−%24,7; −%1,6], 25 gün | Kazanç şans eseri değil; sıcak gün tahmini geniş aralıklı |
+| 13 | **Bölgesel duyarlılık** — EPİAŞ il bazlı aylık (2025) ve Türkiye saatlik (2024) · [`13`](analysis/13_bolgesel_duyarlilik.py) | Nisan → Temmuz günlük tüketim: Türkiye +%37, Ege'nin 5 ili +%48 (Manisa +%68, Muğla +%65); İzmir'de Ağustos Nisan'ın 1,54 katı, Türkiye'de 1,36 | Ege'de hava etkisi daha güçlü; kazanç pilotta segment bazında ölçülecek |
 
 Bütün sayılar [`results/`](results) klasöründeki JSON ve CSV dosyalarından gelir.
 
@@ -207,6 +223,10 @@ python 09_simulasyon.py            # sunum simülasyonları: sıcak hafta ve 3.0
 cd ..
 python canli/egit.py               # canlı demo modeli → docs/canli/model.json (~5 sn)
 python canli/sulama.py             # sulama–ET₀ ilişkisi → results/10_sulama_et0.json
+cd analysis
+python 11_oznitelik_katkisi.py     # öznitelik grubu katkısı, ~7 dk
+python 12_guven_araligi.py         # bootstrap güven aralığı, 11'in çıktısını kullanır
+python 13_bolgesel_duyarlilik.py   # Ege ile Türkiye mevsimsel duyarlılık
 ```
 
 MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_isi_adasi.js) dosyasını [Google Earth Engine Code Editor](https://code.earthengine.google.com)'a yapıştırıp **Run**'a basın; **Tasks** sekmesinden `metrotom_isi_adasi` işini başlatın, CSV Google Drive'a iner.
@@ -224,6 +244,7 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`analysis/06_sekil.py`](analysis/06_sekil.py) | Şekil 1 |
 | [`analysis/07_tahminle_ontest.py`](analysis/07_tahminle_ontest.py) | Eğitim gerçekleşen havayla, test 2 gün önceki gerçek tahminlerle |
 | [`analysis/08_kazanc_tahmini.py`](analysis/08_kazanc_tahmini.py) | MWh başına dengesizlik tasarrufu × İzmir portföyü: kaba yıllık kazanç tahmini |
+| [`analysis/11_oznitelik_katkisi.py`](analysis/11_oznitelik_katkisi.py), [`12`](analysis/12_guven_araligi.py), [`13`](analysis/13_bolgesel_duyarlilik.py) | Hakem görüşüne cevap: öznitelik katkısı, güven aralığı, bölgesel duyarlılık |
 | [`analysis/09_simulasyon.py`](analysis/09_simulasyon.py) | Sunum simülasyonları: 15–21 Temmuz 2024 sıcak hafta (maliyet −%35, tek hafta) ve varsayımsal hanelerle 3.000 kWh sınırı |
 | [`canli/egit.py`](canli/egit.py) | Canlı demo modeli: takvim + hava öznitelikli XGBoost, ağaçları tarayıcı için JSON'a aktarır |
 | [`canli/sulama.py`](canli/sulama.py) | FAO-56 ET₀ ile sulama elektriği ilişkisi (Analiz 10) |
@@ -234,7 +255,9 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`results/`](results) | Analiz çıktıları (JSON, CSV) |
 | [`figures/`](figures) | Grafikler |
 | [`docs/kullanim-senaryolari.md`](docs/kullanim-senaryolari.md) | Altı kullanım senaryosu: kim, hangi anda, ne yapar, hangi göstergeyle ölçülür |
-| [`docs/pilot-veri-talebi.md`](docs/pilot-veri-talebi.md) | Pilot için Aydem ve Gediz'den istenecek veriler ve mentörlere sorular |
+| [`docs/pilot-veri-talebi.md`](docs/pilot-veri-talebi.md) | Pilot için Aydem ve Gediz'den istenecek veriler, önce 4 haftalık geriye dönük test protokolü, mentörlere sorular |
+| [`docs/bildirim-tasarimi.md`](docs/bildirim-tasarimi.md) | Abone bildirimi: literatür, bildirim yorgunluğuna karşı altı ilke, kontrol gruplu ölçüm |
+| [`docs/api/`](docs/api) | API sözleşmesi (OpenAPI) ve örnek çıktı: uzaktan entegrasyon |
 | [`docs/juri-sorulari.md`](docs/juri-sorulari.md) | Jüri soruları ve ölçülmüş rakamlarla cevaplarımız |
 | [`assets/`](assets) | README görselleri; [`assets/ekran/`](assets/ekran) canlı demo ve sunum ekran görüntüleri |
 

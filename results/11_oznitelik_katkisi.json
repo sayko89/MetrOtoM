@@ -1,0 +1,68 @@
+{
+ "gruplar": {
+  "G1_sicaklik": 8,
+  "G2_konfor": 31,
+  "G3_termal_gecikme": 22,
+  "G4_gunes_bulut": 15
+ },
+ "tum_test_mar_ara": {
+  "A_takvim": {
+   "MAPE": 4.66,
+   "dengesizlik_degisim_%": 0.0
+  },
+  "A+G1": {
+   "MAPE": 4.41,
+   "dengesizlik_degisim_%": -8.2
+  },
+  "A+G1+G2": {
+   "MAPE": 4.46,
+   "dengesizlik_degisim_%": -8.5
+  },
+  "A+G1+G2+G3": {
+   "MAPE": 4.44,
+   "dengesizlik_degisim_%": -10.7
+  },
+  "B_tahmin": {
+   "MAPE": 4.48,
+   "dengesizlik_degisim_%": -10.1
+  },
+  "tam-G3": {
+   "MAPE": 4.5,
+   "dengesizlik_degisim_%": -7.9
+  },
+  "tam-G2": {
+   "MAPE": 4.47,
+   "dengesizlik_degisim_%": -10.6
+  }
+ },
+ "sicak_hava_dalgasi_gunleri": {
+  "A_takvim": {
+   "MAPE": 4.89,
+   "dengesizlik_degisim_%": 0.0
+  },
+  "A+G1": {
+   "MAPE": 4.31,
+   "dengesizlik_degisim_%": -20.9
+  },
+  "A+G1+G2": {
+   "MAPE": 4.18,
+   "dengesizlik_degisim_%": -22.7
+  },
+  "A+G1+G2+G3": {
+   "MAPE": 4.23,
+   "dengesizlik_degisim_%": -18.9
+  },
+  "B_tahmin": {
+   "MAPE": 4.53,
+   "dengesizlik_degisim_%": -14.3
+  },
+  "tam-G3": {
+   "MAPE": 4.38,
+   "dengesizlik_degisim_%": -19.6
+  },
+  "tam-G2": {
+   "MAPE": 4.65,
+   "dengesizlik_degisim_%": -13.7
+  }
+ }
+}

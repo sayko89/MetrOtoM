@@ -1,0 +1,114 @@
+{
+ "tum_test_mar_ara": {
+  "B_tahmin": {
+   "nokta_%": -10.1,
+   "ga95_%": [
+    -15.3,
+    -4.9
+   ],
+   "sifirdan_kucuk_olasilik": 1.0,
+   "gun": 306
+  },
+  "A+G1": {
+   "nokta_%": -8.2,
+   "ga95_%": [
+    -12.3,
+    -4.5
+   ],
+   "sifirdan_kucuk_olasilik": 1.0,
+   "gun": 306
+  },
+  "A+G1+G2": {
+   "nokta_%": -8.5,
+   "ga95_%": [
+    -12.9,
+    -4.2
+   ],
+   "sifirdan_kucuk_olasilik": 1.0,
+   "gun": 306
+  },
+  "A+G1+G2+G3": {
+   "nokta_%": -10.7,
+   "ga95_%": [
+    -16.2,
+    -5.5
+   ],
+   "sifirdan_kucuk_olasilik": 1.0,
+   "gun": 306
+  },
+  "tam-G3": {
+   "nokta_%": -7.9,
+   "ga95_%": [
+    -12.5,
+    -3.5
+   ],
+   "sifirdan_kucuk_olasilik": 1.0,
+   "gun": 306
+  },
+  "termal_gecikme_katkisi(tam-G3 → tam)": {
+   "nokta_%": -2.4,
+   "ga95_%": [
+    -5.3,
+    0.6
+   ],
+   "sifirdan_kucuk_olasilik": 0.948,
+   "gun": 306
+  }
+ },
+ "sicak_hava_dalgasi_gunleri": {
+  "B_tahmin": {
+   "nokta_%": -14.3,
+   "ga95_%": [
+    -24.7,
+    -1.6
+   ],
+   "sifirdan_kucuk_olasilik": 0.987,
+   "gun": 25
+  },
+  "A+G1": {
+   "nokta_%": -20.9,
+   "ga95_%": [
+    -28.1,
+    -12.0
+   ],
+   "sifirdan_kucuk_olasilik": 1.0,
+   "gun": 25
+  },
+  "A+G1+G2": {
+   "nokta_%": -22.7,
+   "ga95_%": [
+    -32.1,
+    -11.8
+   ],
+   "sifirdan_kucuk_olasilik": 1.0,
+   "gun": 25
+  },
+  "A+G1+G2+G3": {
+   "nokta_%": -18.9,
+   "ga95_%": [
+    -29.3,
+    -6.9
+   ],
+   "sifirdan_kucuk_olasilik": 0.999,
+   "gun": 25
+  },
+  "tam-G3": {
+   "nokta_%": -19.6,
+   "ga95_%": [
+    -29.4,
+    -7.3
+   ],
+   "sifirdan_kucuk_olasilik": 0.998,
+   "gun": 25
+  },
+  "termal_gecikme_katkisi(tam-G3 → tam)": {
+   "nokta_%": 6.6,
+   "ga95_%": [
+    0.1,
+    14.0
+   ],
+   "sifirdan_kucuk_olasilik": 0.024,
+   "gun": 25
+  }
+ }
+}

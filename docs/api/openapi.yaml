@@ -1,0 +1,137 @@
+openapi: 3.0.3
+info:
+  title: MetrOtoM API
+  version: 0.1.0-taslak
+  description: |
+    MetrOtoM'un perakende elektrik şirketinin sistemlerine bağlanma sözleşmesi (taslak).
+    Entegrasyon uzaktan yapılır: şirket bu uçlardan tahmini çeker ya da webhook ile risk bildirimi alır;
+    aboneye bildirimi şirket kendi mobil uygulamasından gönderir. Kişisel veri MetrOtoM'a gelmez:
+    abone kimlikleri şirket tarafında anonimleştirilir (KVKK).
+    Örnek çıktı: ornek-tahmin.json. Canlı demo aynı hesabı tarayıcıda yapar: https://sayko89.github.io/MetrOtoM/
+servers:
+  - url: https://api.metrotom.example/v1
+    description: Örnek adres (pilotta şirkete özel ortam kurulur)
+security:
+  - apiAnahtari: []
+paths:
+  /portfoy/tahmin:
+    get:
+      summary: 48 saatlik portföy tüketim tahmini ve hava etkisi
+      parameters:
+        - {name: bolge, in: query, required: true, schema: {type: string, example: izmir}, description: İl ya da dağıtım bölgesi}
+        - {name: segment, in: query, schema: {type: string, enum: [toplam, mesken, ticarethane, tarimsal_sulama, sanayi], default: toplam}}
+        - {name: ufuk, in: query, schema: {type: integer, minimum: 1, maximum: 72, default: 48}, description: Saat}
+      responses:
+        "200":
+          description: Saatlik tahmin
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/PortfoyTahmini"}
+  /portfoy/riskli-saatler:
+    get:
+      summary: Hava etkisinin tüketimi ±%3'ten fazla oynattığı ardışık saat aralıkları
+      parameters:
+        - {name: bolge, in: query, required: true, schema: {type: string}}
+      responses:
+        "200":
+          description: Risk aralıkları
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/RiskAraligi"}}
+  /abone/bildirim-adaylari:
+    post:
+      summary: Anonim abone listesinden bildirim adaylarını ve önerilen metni üretir
+      description: Haftada en fazla 2 bildirim kuralı ve abonenin sıklık tercihi uygulanır (bkz. docs/bildirim-tasarimi.md).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: array, items: {$ref: "#/components/schemas/AnonimAbone"}}
+      responses:
+        "200":
+          description: Bildirim önerileri
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/BildirimOnerisi"}}
+  /sulama/et0:
+    get:
+      summary: FAO-56 bitki su ihtiyacı (ET₀) tahmini, gün gün
+      parameters:
+        - {name: ilce, in: query, required: true, schema: {type: string, example: manisa-merkez}}
+      responses:
+        "200":
+          description: Günlük ET₀ (mm) ve ayın normali
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    tarih: {type: string, format: date}
+                    et0_mm: {type: number}
+                    normal_mm: {type: number}
+webhooks:
+  riskOlustu:
+    post:
+      summary: Yeni bir risk aralığı oluştuğunda şirketin adresine gönderilir
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/RiskAraligi"}
+      responses:
+        "200": {description: Alındı}
+components:
+  securitySchemes:
+    apiAnahtari: {type: apiKey, in: header, name: X-API-Key}
+  schemas:
+    PortfoyTahmini:
+      type: object
+      properties:
+        olusturma: {type: string, format: date-time}
+        bolge: {type: string}
+        segment: {type: string}
+        hava_kaynagi: {type: string, example: Open-Meteo}
+        model_surumu: {type: string}
+        saatler:
+          type: array
+          items:
+            type: object
+            properties:
+              zaman: {type: string, format: date-time}
+              tahmin_mwh: {type: number, description: MetrOtoM tahmini (gerçek hava tahminiyle)}
+              normal_hava_mwh: {type: number, description: Aynı saat, o ayın normal havasıyla}
+              hava_etkisi_yuzde: {type: number}
+              alt_p10_mwh: {type: number, description: Topluluk tahminiyle %10 alt sınır (pilotta)}
+              ust_p90_mwh: {type: number, description: Topluluk tahminiyle %90 üst sınır (pilotta)}
+              riskli: {type: boolean}
+    RiskAraligi:
+      type: object
+      properties:
+        bolge: {type: string}
+        baslangic: {type: string, format: date-time}
+        bitis: {type: string, format: date-time}
+        yon: {type: string, enum: [yuksek, dusuk]}
+        en_buyuk_sapma_yuzde: {type: number}
+        tahmini_dengesizlik_riski_tl: {type: number}
+    AnonimAbone:
+      type: object
+      required: [anonim_id, ilce, segment, tarife]
+      properties:
+        anonim_id: {type: string}
+        ilce: {type: string}
+        segment: {type: string, enum: [mesken, ticarethane, tarimsal_sulama]}
+        tarife: {type: string, enum: [tek_zamanli, uc_zamanli]}
+        ges: {type: boolean}
+        yil_basindan_kwh: {type: number}
+        son_bildirim: {type: string, format: date-time}
+        siklik_tercihi: {type: string, enum: [kapali, az, normal], default: normal}
+    BildirimOnerisi:
+      type: object
+      properties:
+        anonim_id: {type: string}
+        gonderim_zamani: {type: string, format: date-time}
+        baslik: {type: string}
+        metin: {type: string}
+        gerekce: {type: string, enum: [sicak_dalga, soguk_dalga, sinir_yaklasiyor, sulama_ihtiyaci]}
+        kontrol_grubu: {type: boolean, description: true ise gönderilmez, deney için kaydedilir}

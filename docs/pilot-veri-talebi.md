@@ -4,6 +4,22 @@
 
 **Kişisel verilerin korunması:** Kişiyi tanımlayan hiçbir bilgi (ad, adres, abone numarası, TC kimlik no) istemiyoruz. Abone düzeyindeki veri anonim bir kimlikle, ilçe düzeyinde konumla ve KVKK'ya uygun bir veri paylaşım sözleşmesiyle alınır. Toplulaştırılmış veri yeterli olan yerde abone düzeyi veri istemiyoruz. Gizlilik sözleşmesi (NDA) imzalamaya hazırız.
 
+## Önce geriye dönük test: 4 haftada, canlı entegrasyon olmadan
+
+Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarımsal sulama ve turizmin yük ağırlığı altında aynı kazanç korunur mu? Bunu canlı pilottan önce, şirket için risksiz bir adımla cevaplamayı öneriyoruz.
+
+**Neden kazancın korunmasını, hatta artmasını bekliyoruz:** Ege'nin hava duyarlılığı Türkiye genelinden güçlü. Nisan'dan Temmuz'a günlük tüketim Türkiye'de %37, Ege'nin beş ilinde %48 artıyor (Manisa %68, Muğla %65). İzmir'de Ağustos zirvesi Nisan'ın 1,54 katı, Türkiye'de 1,36 katı. Bu artışı sürükleyen segmentler tarımsal sulama (~6 kat) ve ticarethane (%63) [Analiz 13]. Ama bu bir beklenti; ölçülmedi.
+
+**Protokol (veriyi görmeden önce sabitlenir):**
+
+1. Veri: Öncelik 1 tablosundaki portföy saatlik tüketimi ve gerçekleşen dengesizlik maliyeti, 2024–2025; Open-Meteo'nun 2 gün önceki tahminleri.
+2. Modeller: hava girdisiz model (A), tam model ve sade model (sıcaklık + hissedilen sıcaklık + derece-saat). İkincisi Analiz 11'de sıcak günlerde daha iyi çıktı; hangisinin kullanılacağına veriyi görmeden önce karar vermemek için ikisi de raporlanır.
+3. Değerlendirme: Analiz 7 ile aynı haftalık yeniden eğitim, 48 saat önceden; gerçek dengesizlik maliyetiyle. Günlük blok bootstrap ile %95 güven aralığı [Analiz 12].
+4. Kırılım: toplam portföy, mesken, ticarethane, tarımsal sulama; sıcak hava dalgası günleri ayrı.
+5. Başarı ölçütü: tüm dönemde dengesizlik maliyetinde en az %10 düşüş ve güven aralığının sıfırı içermemesi. Tutmazsa canlı pilot öncesi model bölge verisiyle yeniden kurulur.
+
+Şirketten istenen yalnız geçmiş veri; sistem entegrasyonu, abone bildirimi ve saha çalışması bu adımda yok. Sonuç canlı pilotun başlayıp başlamayacağına karar vermek için kullanılır.
+
 ## Öncelik 1: tahmin motorunu bölge düzeyinde doğrulamak için
 
 | Veri | Ayrıntı ve dönem | Ne için | Hangi sınırlılığı kapatır |

@@ -1,0 +1,82 @@
+{
+ "kaynak": "Kullanıcının bilgisayarındaki tarayıcıdan Open-Meteo Archive (ERA5-Land) ve Ensemble API, 9 Aralık 2026",
+ "et0_capraz_kontrol": {
+  "aciklama": "Bizim FAO-56 ET0 (saatlik Open-Meteo'dan günlük) ile Open-Meteo'nun kendi et0_fao_evapotranspiration değeri, İzmir 2025 aylık toplam (mm)",
+  "biz": [
+   31,
+   42,
+   100,
+   105,
+   174,
+   236,
+   240,
+   209,
+   151,
+   70,
+   50,
+   29
+  ],
+  "open_meteo": [
+   40,
+   48.3,
+   106.4,
+   111.1,
+   177.4,
+   236.8,
+   240.7,
+   211.7,
+   158.9,
+   78.9,
+   60.6,
+   39.1
+  ],
+  "korelasyon_r": 1.0,
+  "fark_%_aylik": [
+   -22.5,
+   -13.0,
+   -6.0,
+   -5.5,
+   -1.9,
+   -0.3,
+   -0.3,
+   -1.3,
+   -5.0,
+   -11.3,
+   -17.5,
+   -25.8
+  ],
+  "yillik_fark_%": -4.8,
+  "yorum": "Sulama sezonunda (Mayıs–Ağustos) fark %2'nin altında; kışın bizim değer düşük (günlük ortalama nem ve rüzgârla hesap). Sulama kararı yazın verildiği için etkisi küçük."
+ },
+ "toprak_nemi": {
+  "aciklama": "İzmir 2025 aylık sulama elektriğini açıklamada toprak neminin katkısı, bir ayı dışarıda bırak doğrusal regresyon",
+  "r_sulama": {
+   "ET0": 0.874,
+   "toprak_nemi_0_7cm": -0.705,
+   "toprak_nemi_7_28cm": -0.772,
+   "ET0_eksi_yagis": 0.842
+  },
+  "LOO_R2": {
+   "ET0": 0.646,
+   "ET0+toprak_nemi_0_7": 0.646,
+   "ET0+toprak_nemi_7_28": 0.599,
+   "ET0_eksi_yagis": 0.562
+  },
+  "karar": "Eklenmedi: toprak nemi ET0'nin üstüne açıklama gücü katmıyor (12 aylık veri; pilotta günlük sulama verisiyle yeniden test edilecek)."
+ },
+ "topluluk_tahmini": {
+  "aciklama": "ECMWF IFS 51 üyeli topluluk, İzmir sıcaklığı, 9 Aralık 2026 koşusu; üyeler arası standart sapma, gün gün",
+  "std_C_gun0_3": [
+   0.48,
+   0.61,
+   0.52,
+   0.76
+  ],
+  "gercek_2gun_once_tahmin_hatasi_std_C": {
+   "tum_2024": 1.49,
+   "aralik_2024": 1.18,
+   "kasim_2024": 1.62
+  },
+  "karar": "Eklenmedi: ham topluluğun 2. gün yayılımı (~0,5–0,6°C) gerçek 2 gün önceki tahmin hatasının (~1,2–1,5°C) yarısı kadar; ham topluluk aralığı gerçeği olduğundan kesin gösterir. Kalibrasyon için geçmiş topluluk tahminleri gerekir. Sitedeki %80 bant bunun yerine ölçülmüş hatalardan kurulu (Analiz 14)."
+ }
+}

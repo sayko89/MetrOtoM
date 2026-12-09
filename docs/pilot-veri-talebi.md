@@ -26,6 +26,7 @@ Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarı
 |---|---|---|---|
 | Portföy saatlik tüketimi | Görevli tedarik portföyü, il veya dağıtım bölgesi bazında, saatlik, 2024–2026 | Modeli Ege portföyünde eğitmek ve test etmek | Saatlik testimiz Türkiye geneli tüketimle yapıldı |
 | Gün öncesi pozisyon ve gerçekleşen dengesizlik | Saatlik GÖP alım miktarı ve dengesizlik maliyeti (TL), aynı dönem, toplulaştırılmış | Tasarrufu gerçek dengesizlik maliyetiyle ölçmek | Maliyeti PTF/SMF ile yaklaşık bir kuralla hesapladık |
+| Uzlaştırma türü | Portföyün saatlik ölçülen (OSOS/akıllı sayaç) ve profille uzlaştırılan kısımları, segment bazında hacim | Saatlik dengesizlik kazancının hangi hacme uygulanacağını bilmek | Profilli abonede saatlik sapma dengesizliğe doğrudan yansımıyor [Analiz 19] |
 | Segment kırılımı | Yukarıdaki tüketimin mesken, ticarethane, tarımsal sulama, sanayi kırılımı | Segment bazlı modeller | İl bazlı segment verisi yalnızca aylık |
 
 ## Öncelik 2: abone tarafı senaryoları için
@@ -56,6 +57,7 @@ Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarı
 3. Mevcut mobil uygulamaya bildirim göndermek için bir API veya entegrasyon yolu var mı? Bildirim izinleri ve uygulamayı kullanmayan aboneler için SMS süreci nasıl işliyor?
 4. Kaydırma yapan aboneye kampanya veya puan vermek düzenleme açısından mümkün mü?
 5. Pilot için hangi il veya ilçe uygun olur? Bizim önerimiz: İzmir kent merkezi (ısı adası) ve Manisa (tarımsal sulama).
+6. Portföyünüzün yüzde kaçı saatlik ölçümle, yüzde kaçı profille uzlaştırılıyor? Profilli abonede dengesizliği asıl ay toplamındaki hata mı belirliyor? (Analiz 19: GDZ ve ADM profil katsayıları sıcaklıkla ilişkisiz.)
 
 ## Veriyi aldığımızda ilk işler
 

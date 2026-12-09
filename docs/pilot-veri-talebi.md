@@ -13,10 +13,11 @@ Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarı
 **Protokol (veriyi görmeden önce sabitlenir):**
 
 1. Veri: Öncelik 1 tablosundaki portföy saatlik tüketimi ve gerçekleşen dengesizlik maliyeti, 2024–2025; Open-Meteo'nun 2 gün önceki tahminleri.
-2. Modeller: hava girdisiz model (A), tam model ve sade model (sıcaklık + hissedilen sıcaklık + derece-saat). İkincisi Analiz 11'de sıcak günlerde daha iyi çıktı; hangisinin kullanılacağına veriyi görmeden önce karar vermemek için ikisi de raporlanır.
-3. Değerlendirme: Analiz 7 ile aynı haftalık yeniden eğitim, 48 saat önceden; gerçek dengesizlik maliyetiyle. Günlük blok bootstrap ile %95 güven aralığı [Analiz 12].
-4. Kırılım: toplam portföy, mesken, ticarethane, tarımsal sulama; sıcak hava dalgası günleri ayrı.
-5. Başarı ölçütü: tüm dönemde dengesizlik maliyetinde en az %10 düşüş ve güven aralığının sıfırı içermemesi. Tutmazsa canlı pilot öncesi model bölge verisiyle yeniden kurulur.
+2. **Ana karşılaştırma: şirketin bugünkü tahmini.** "Ekibimiz zaten hava verisi kullanıyor" sorusunun cevabı budur; hava girdisiz model (A) yalnız ikincil referanstır. MetrOtoM'un tam modeli ve sade modeli (yalnız sıcaklık; Analiz 11 ve 31'de sıcak günlerde tam modelden iyi) ikisi de raporlanır; hangisinin kullanılacağına veriyi görmeden karar verilmez.
+3. Değerlendirme: saatlik; gerçek tüketim, **o anda bilinen net pozisyon** (gün öncesi ve gün içi alım/satım sonrası) ve **döneme uygun uzlaştırma kuralları** (PTF/SMF, tolerans, profil/saatlik uzlaştırma) ile. **Açık ve fazla pozisyon ayrı raporlanır.** Haftalık yeniden eğitim; günlük blok bootstrap ile %95 güven aralığı [Analiz 12].
+4. **Tek yayın anı:** her gün sabit bir saatte (örneğin 10:00, gün öncesi teklif kapanışından önce) yayımlanan tahmin kullanılır; hata **1–24 saat** ve **25–48 saat** önden ayrı raporlanır. (Ön testte her saat 2 gün önceki model koşusunun hava tahminini kullandı; bu, tek yayın anındaki 48 saatlik ufku birebir temsil etmez.)
+5. Kırılım: toplam portföy, mesken, ticarethane, tarımsal sulama; sıcak hava dalgası günleri ayrı.
+6. Başarı ölçütü: şirketin mevcut tahminine göre tüm dönemde dengesizlik maliyetinde en az %10 düşüş ve güven aralığının sıfırı içermemesi. Tutmazsa canlı pilot öncesi model bölge verisiyle yeniden kurulur.
 
 Şirketten istenen yalnız geçmiş veri; sistem entegrasyonu, abone bildirimi ve saha çalışması bu adımda yok. Sonuç canlı pilotun başlayıp başlamayacağına karar vermek için kullanılır.
 
@@ -26,6 +27,7 @@ Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarı
 |---|---|---|---|
 | Portföy saatlik tüketimi | Görevli tedarik portföyü, il veya dağıtım bölgesi bazında, saatlik, 2024–2026 | Modeli Ege portföyünde eğitmek ve test etmek | Saatlik testimiz Türkiye geneli tüketimle yapıldı |
 | Gün öncesi pozisyon ve gerçekleşen dengesizlik | Saatlik GÖP alım miktarı ve dengesizlik maliyeti (TL), aynı dönem, toplulaştırılmış | Tasarrufu gerçek dengesizlik maliyetiyle ölçmek | Maliyeti PTF/SMF ile yaklaşık bir kuralla hesapladık |
+| Şirketin mevcut tahmini | Aynı dönem için şirketin gün öncesi kullandığı saatlik tüketim tahmini ve yayın saati | Ana karşılaştırma: MetrOtoM'un şirketin bugünkü tahminine katkısı | Ön testte karşılaştırma hava girdisiz modelle yapıldı |
 | Uzlaştırma türü | Portföyün saatlik ölçülen (OSOS/akıllı sayaç) ve profille uzlaştırılan kısımları, segment bazında hacim | Saatlik dengesizlik kazancının hangi hacme uygulanacağını bilmek | Profilli abonede saatlik sapma dengesizliğe doğrudan yansımıyor [Analiz 19] |
 | Segment kırılımı | Yukarıdaki tüketimin mesken, ticarethane, tarımsal sulama, sanayi kırılımı | Segment bazlı modeller | İl bazlı segment verisi yalnızca aylık |
 
@@ -48,7 +50,9 @@ Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarı
 | Sayaç okuma takvimi | Mesken sayaçlarının okunduğu günlerin dağılımı | Mesken zirvesinin neden en sıcak aydan bir ay sonra geldiğini doğrulamak | "Sayaç okuma dönemi" açıklaması şu an bir hipotez |
 | Fatura kaynaklı çağrılar | Aylık çağrı sayısı, konu kodu "yüksek fatura" olanlar, il bazında, 2024–2026 | Fatura şoku ile hava arasındaki ilişkiyi ölçmek | Çağrı etkisini hiç ölçmedik |
 | Geç ödeme oranı | Aylık, segment bazında | Sıcak aylardan sonra tahsilat etkisi | |
-| Tedarikçi değiştiren abone sayısı | Aylık, segment ve il bazında | Müşteri kaybı risk skorunu eğitmek ve test etmek | Müşteri kaybı verisi yok |
+| Tedarikçi değiştiren abone sayısı | Aylık, segment ve il bazında; mümkünse anonim abone düzeyinde geçiş etiketi | İleride müşteri kaybı tahmini için gerçek etiket ve doğrulama. İlk sürümde liste yalnız "beklenen yüksek fatura riski"dir; tedarikçi değiştirme tahmini yapılmaz | Müşteri kaybı verisi yok |
+
+**Bildirimin etkisi nasıl ölçülür:** rastgele kontrol grubu (bildirim almayan aboneler). Göstergeler: 1.000 abone başına fatura itirazı ve yüksek fatura şikâyeti; sayaç verisi olan grupta bildirim günü ve sonrasındaki kWh değişimi (puant 17–22 ayrı).
 
 ## Mentörlere soracağımız sorular
 

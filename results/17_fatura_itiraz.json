@@ -58,7 +58,8 @@
   "2025_itiraz_ile_sicaklik_ayni_ay": 0.61,
   "2024_oca_eyl_itiraz_ile_onceki_ay_sicaklik": 0.83,
   "2024_oca_eyl_itiraz_ile_ayni_ay_sicaklik": 0.57,
-  "not": "12 ve 9 aylık küçük örneklem; ilişki nedensellik kanıtı değil. Ekim 2024'teki tanım kırılması nedeniyle 2024 Ocak–Eylül ayrı alındı."
+  "not": "12 ve 9 aylık küçük örneklem; ilişki nedensellik kanıtı değil. Ekim 2024'teki tanım kırılması nedeniyle 2024 Ocak–Eylül ayrı alındı.",
+  "2025_gediz_itiraz_ile_izmir_manisa_mesken_ayni_ay": 0.92
  },
  "sikayet_K2_binde_2025": {
   "aylik": [
@@ -173,8 +174,10 @@
    ]
   },
   "korelasyon": {
+   "2025_itiraz_ile_uc_il_mesken_tuketimi_ayni_ay": 0.89,
+   "2025_itiraz_ile_uc_il_mesken_tuketimi_onceki_ay": 0.23,
    "2025_itiraz_ile_sicaklik_ayni_ay": 0.27,
-   "uc_il_mesken_tuketimi": "Bekliyor: elimizdeki EPİAŞ il verisinde Aydın, Denizli, Muğla için 2025'in yalnız 4. ve 7. ayları var; 12 ay EPİAŞ Şeffaflık hesabıyla çekilecek."
+   "not": "Mesken tüketimi hem yazın (soğutma) hem kışın (ısınma) yükseliyor; itiraz da öyle. Sıcaklıkla doğrusal ilişki bu yüzden zayıf, tüketimle güçlü."
   },
   "sikayet_K2_binde_2025": {
    "aylik": [

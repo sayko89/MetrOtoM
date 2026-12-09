@@ -1,0 +1,27 @@
+{
+ "yontem": "bir ayı dışarıda bırak (±7 gün tampon); eğitim gerçekleşen hava, tahmin 2 gün önceki gerçek hava tahmini",
+ "mape_tahminle_mar_ara_%": 4.55,
+ "yuzdelik_10_90_capraz_kapsama_%": 76.9,
+ "secilen_bant": "yüzdelik 7,5–92,5 (hedef %80)",
+ "capraz_kapsama_ortalama_%": 82.1,
+ "capraz_kapsama_aylik_%": {
+  "3": 84.8,
+  "4": 57.6,
+  "5": 89.4,
+  "6": 46.1,
+  "7": 75.9,
+  "8": 81.5,
+  "9": 96.1,
+  "10": 96.8,
+  "11": 100.0,
+  "12": 92.9
+ },
+ "site_bandi": {
+  "alt": -0.0682,
+  "ust": 0.0732
+ },
+ "karsilastirma_genisleyen_pencere": {
+  "mape_%": 5.11
+ },
+ "saat": 7344
+}

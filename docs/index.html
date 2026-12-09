@@ -78,7 +78,7 @@ body{background:var(--bg)}[id]{scroll-margin-top:84px}
 <section class="quick"><div class="wrap">
 <button class="qt" data-go="perakende" data-mode="canli"><span class="ic" style="background:var(--ye)">⚡</span><span>Yarın risk var mı?<small>Şirket ekranı, canlı</small></span></button>
 <button class="qt" data-go="perakende" data-mode="gecmis" data-sc="sicak25" data-di="3" data-to="ctrlSec"><span class="ic" style="background:var(--mg)">◎</span><span>Tek gün, iki karar<small>25 Temmuz 2025, gerçek veri</small></span></button>
-<button class="qt" data-go="abone"><span class="ic" style="background:var(--org)">₺</span><span>Faturam ne gelir?<small>Abone uyarısı, 3.000 kWh</small></span></button>
+<button class="qt" data-go="abone"><span class="ic" style="background:var(--org)">₺</span><span>Tüketim ve tarife uyarısı<small>Abone, 3.000 kWh sınırı</small></span></button>
 <button class="qt" data-go="abone" data-to="sulama"><span class="ic" style="background:var(--te)">💧</span><span>Sulama saati<small>Manisa bağ üreticisi</small></span></button>
 <button class="qt" data-to="kanit"><span class="ic" style="background:var(--pu)">✓</span><span>Kanıtlar<small>Analiz 24–30 özeti</small></span></button>
 <button class="qt" data-go="yatirimci"><span class="ic" style="background:var(--co)">↗</span><span>Yatırımcı<small>Pazar ve gelir aralığı</small></span></button>
@@ -155,7 +155,7 @@ body{background:var(--bg)}[id]{scroll-margin-top:84px}
 <section class="band" style="padding-top:16px"><div class="wrap">
 <div class="panel">
 <div class="ptitle"><h2>Perakende şirketinin ekranı</h2><span class="tag" id="stamp">API ile mevcut sisteme</span></div>
-<p class="mute" id="status" style="font-size:15px;margin-top:8px"></p>
+<p id="liveNote" style="font-size:14px;margin-top:8px;padding:6px 12px;border-radius:8px;background:#FFF4E5;color:#7A4A12">Canlı model güncel tüketim verisi olmadan çalışır: geçmiş testteki modelden farklı olarak gecikmeli tüketim girdileri yok, yalnız takvim ve hava tahmini.</p><p class="mute" id="status" style="font-size:15px;margin-top:8px"></p>
 <div class="kpis">
 <div class="kpi"><div class="v" id="kRisk">–</div><div class="l">riskli saat: hava etkisi tüketimi ±%3’ten fazla oynatıyor</div></div>
 <div class="kpi"><div class="v" id="kA">–</div><div class="l" id="kAl">yanlış tahmin bedeli, hava girdisiz model (48 saat)</div></div>
@@ -236,14 +236,17 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--blInk)}
 .bill .row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
 .meter{height:8px;border-radius:5px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}.meter div{height:100%;background:#EB6834;border-radius:5px}
 .pnote{font-size:13px;color:var(--mute);max-width:300px}
+.tsel{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#E9EEF5;margin:4px 0 12px}.tsel button{border:0;background:none;padding:6px 14px;border-radius:999px;font:600 14px Inter,sans-serif;color:#1D5BA8;cursor:pointer}.tsel button.on{background:#0E1B2C;color:#fff}
+.sktt{margin:10px 10px 0;padding:10px 12px;border-radius:14px;background:rgba(255,244,229,.96);color:#3A2A12;font-size:12.5px;line-height:1.4}.sktt b{color:#B9461A}.sktt details{margin-top:6px}.sktt summary{cursor:pointer;font-weight:600;color:#1D5BA8}
 </style>
 <div class="phoneWrap">
 <h2>Abonenin telefonu</h2>
+<div class="tsel" role="group" aria-label="Abonenin tarifesi"><button type="button" data-tz="tek" class="on">Tek zamanlı</button><button type="button" data-tz="uc">Üç zamanlı</button></div>
 <div class="phone"><div class="screen">
 <div class="sbar"><span id="pTime">09:00</span><span>Elektrik uygulaması</span></div>
 <div class="clock"><b id="pClock">09:00</b><small id="pDate"></small></div>
 <div class="notif" id="notif"></div>
-<div class="bill"><div class="row"><span>Bu ay tahmini tüketim</span><b id="bK"></b></div><div class="row"><span>Yıl başından beri</span><b id="bS"></b></div><div class="meter"><div id="bM"></div></div></div>
+<div class="bill"><div class="row"><span>Tarife</span><b id="tzLbl">Tek zamanlı</b></div><div class="row"><span>Bu ay tahmini tüketim</span><b id="bK"></b></div><div class="row"><span>Yıl başından beri</span><b id="bS"></b></div><div class="meter"><div id="bM"></div></div></div>
 </div></div>
 <p class="pnote">Bildirim, şirketin mevcut mobil uygulamasından gider; yeni uygulama yok. Aynı tahmin, Gediz’in sitesindeki Tasarruf Asistanı gibi mevcut araçlara da eklenebilir. Fatura satırları 3.300 kWh/yıl tüketen örnek bir İzmir hanesi içindir.</p>
 </div>
@@ -254,7 +257,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--blInk)}
 <div class="mbars" id="mbars" aria-label="Aylık tüketim"></div>
 <div class="mlab"><span>Oca</span><span>Şub</span><span>Mar</span><span>Nis</span><span>May</span><span>Haz</span><span>Tem</span><span>Ağu</span><span>Eyl</span><span>Eki</span><span>Kas</span><span>Ara</span></div>
 <div class="tl">
-<div><b>MART · ERKEN UYARI</b><p>Uygulama yıl sonu tahminini gösterir: “Bu gidişle <b>Kasım’da</b> 3.000 kWh sınırını aşarsınız; fazlası maliyet bazlı tarifeden faturalanır.”</p></div>
+<div><b>MART · ERKEN UYARI</b><p>Uygulama yıl sonu tahminini gösterir: “Yıllık tüketiminiz 3.000 kWh sınırına yaklaşıyor. Mevcut gidişata göre <b>Kasım’da</b> sınıra ulaşabilirsiniz.” Detayda: ikili anlaşma yoksa 1 Şubat’tan itibaren tüketimin tamamı yüksek tüketimli son kaynak tarifesinden.</p></div>
 <div><b>TEMMUZ–AĞUSTOS · SICAK GÜNLER</b><p>Her sıcak dalgadan bir gün önce bildirim: klimayı 26°C’de tutun, çamaşır ve bulaşığı 22:00’den sonra. Yılın en yüksek iki ayı bunlar.</p></div>
 <div class="hot"><b>ARALIK · SONUÇ</b><p>Yıl boyunca <b>%10</b> tasarrufla hane <b>2.970 kWh</b>’de kalır ve sınırın altında yılı kapatır.</p></div>
 </div>
@@ -488,7 +491,7 @@ async function loadLive(){
    const N=M.normal[c];nx[c]={};for(const v of ['t','rh','ws','rad','cc'])nx[c][v]=times.map(t=>N[v][t.m-1][t.h])});
   const B=feats(times,wx).map(pred),A=feats(times,nx).map(pred);
   const now=new Date();let i0=times.findIndex(t=>t.dt>=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()));if(i0<0)i0=72;
-  LIVE={at:now,rows:times.slice(i0,i0+48).map((t,j)=>{const i=i0+j;return {t,A:A[i],B:B[i],y:null,iz:wx.izmir.t[i],izN:nx.izmir.t[i],cA:Math.abs(B[i]-A[i])*BIRIM,cB:0}})};
+  LIVE={at:now,rows:times.slice(i0,i0+48).map((t,j)=>{const i=i0+j;return {t,A:A[i],B:B[i],y:null,iz:wx.izmir.t[i],izN:nx.izmir.t[i],cA:null,cB:null}})};
   const yi=times.map((t,i)=>i).filter(i=>times[i].dt.getDate()===new Date(now.getTime()+864e5).getDate()&&times[i].dt>now);
   if(yi.length>=20){const m=wx.manisa,pick=a=>yi.map(i=>a[i]),t1=times[yi[0]],doy=Math.floor((new Date(t1.y,t1.m-1,t1.d)-new Date(t1.y,0,1))/864e5)+1;
    const pv=panel(pick(m.rad),pick(m.t),t1.m,10),top=yi.map((i,j)=>[times[i].h,pv[j]]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(a=>a[0]).sort((a,b)=>a-b);
@@ -525,20 +528,26 @@ function draw(){
   tip.style.opacity=1;const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw-4,Math.max(4,x(i)+12-(x(i)>W/2?tw+24:0)))+'px';tip.style.top='8px'};
  const hit=$('hit');hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;cr.setAttribute('opacity',0)});
 }
+let TZ='tek',PH=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.tsel button');if(!b)return;TZ=b.dataset.tz;document.querySelectorAll('.tsel button').forEach(x=>x.classList.toggle('on',x===b));if(PH)phone(...PH)});
 function phone(t0,yarin,ayIdx,ytd,izN){
+ PH=[t0,yarin,ayIdx,ytd,izN];document.querySelectorAll('.sktt').forEach(e=>e.remove());
  const tmax=Math.max(...yarin.map(r=>r.iz)),tmin=Math.min(...yarin.map(r=>r.iz)),mean=yarin.reduce((a,r)=>a+r.iz,0)/yarin.length;
  const nmean=izN!=null?yarin.reduce((a,r)=>a+r.izN,0)/yarin.length:null;
  let kind=tmax>=32?'hot':tmin<=5?'cold':nmean!=null&&mean-nmean>=3?'warm':nmean!=null&&mean-nmean<=-3?'cool':'ok';
  const ex=kind==='hot'?tmax:tmin,near=yarin.filter(r=>kind==='hot'?r.iz>=tmax-2:r.iz<=tmin+2),h1=near[0].t.h,h2=near[near.length-1].t.h+1;
- const msg={hot:[`Yarın çok sıcak: ${nf(tmax,0)}°C`,`Yarın ${hh(h1)}–${hh(h2)} arası İzmir’de ${nf(tmax,0)}°C bekleniyor; klima faturanızı artırabilir. Öneri: özellikle 18:00–22:00 arası klimayı 26°C’de tutun, çamaşır ve bulaşığı 22:00’den sonra çalıştırın (üç zamanlı tarifede 17–22 en pahalı, gece en ucuz dilim).`],
-  cold:[`Yarın soğuk: ${nf(tmin,0)}°C`,`Yarın ${hh(h1)}–${hh(h2)} arası sıcaklık ${nf(tmin,0)}°C’ye iniyor; elektrikli ısıtıcı faturanızı artırabilir. Öneri: ısıtıcıyı yalnız kullandığınız odada çalıştırın, çamaşırı 22:00’den sonra yıkayın.`],
+ const msg={hot:[`Yarın çok sıcak: ${nf(tmax,0)}°C`,`Yarın ${hh(h1)}–${hh(h2)} arası İzmir’de ${nf(tmax,0)}°C bekleniyor; klima tüketiminizi artırabilir. `+(TZ==='uc'?`Öneri: çamaşır, bulaşık ve ütüyü 22:00’den sonraya kaydırın; 17:00–22:00 tarifenizin en pahalı (puant) dilimi, gece en ucuzu.`:`Öneri: klimayı 26°C’de tutun, kullanmadığınız odalarda kapatın; tek zamanlı tarifede her saat aynı fiyat, tasarruf miktardan gelir.`)],
+  cold:[`Yarın soğuk: ${nf(tmin,0)}°C`,`Yarın ${hh(h1)}–${hh(h2)} arası sıcaklık ${nf(tmin,0)}°C’ye iniyor; elektrikli ısıtıcı tüketiminizi artırabilir. `+(TZ==='uc'?`Öneri: çamaşır ve bulaşığı 22:00’den sonra çalıştırın; 17:00–22:00 tarifenizin en pahalı dilimi.`:`Öneri: ısıtıcıyı yalnız kullandığınız odada, kapı ve pencereler kapalıyken çalıştırın.`)],
   warm:[`Yarın mevsim normallerinin üstünde`,`İzmir’de yarın ortalama ${nf(mean,0)}°C, normalden ${nf(mean-nmean,0)}°C sıcak. Tüketiminiz olağan seyrinde; fatura riski düşük.`],
-  cool:[`Yarın mevsim normallerinin altında`,`İzmir’de yarın ortalama ${nf(mean,0)}°C, normalden ${nf(nmean-mean,0)}°C soğuk. Isıtıcı kullanıyorsanız gece 22:00 sonrası tarifeyi tercih edin.`],
+  cool:[`Yarın mevsim normallerinin altında`,`İzmir’de yarın ortalama ${nf(mean,0)}°C, normalden ${nf(nmean-mean,0)}°C soğuk. `+(TZ==='uc'?`Ertelenebilir işleri (çamaşır, bulaşık) 22:00 sonrasına kaydırın.`:`Isıtıcı kullanıyorsanız yalnız kullandığınız odayı ısıtın.`)],
   ok:[`Yarın hava mevsim normallerinde`,`İzmir’de yarın ${nf(tmin,0)}–${nf(tmax,0)}°C bekleniyor. Tüketiminizde olağan dışı bir artış beklemiyoruz.`]}[kind];
- const sinir=ytd<=3000?'':(ytd-HANE[ayIdx]<3000?'<br><b style="display:inline;color:#B9461A">Bu ay yıllık 3.000 kWh sınırını aşıyorsunuz.</b>':'<br><b style="display:inline;color:#B9461A">Bu yıl 3.000 kWh sınırını aştınız; fazlası maliyet bazlı tarifeden faturalanıyor.</b>');
+ let c=ytd,ul=-1;const ulasti=ytd>=3000;
+ if(ulasti){ul=ayIdx;while(ul>0&&c-HANE[ul]>=3000){c-=HANE[ul];ul--}}else{for(let k=ayIdx+1;k<12;k++){c+=HANE[k];if(c>=3000){ul=k;break}}}
+ const tarih=ul<0?'':`1 ${AYS[(ul+3)%12]}`;
+ const sinir=ul<0?'':`<div class="sktt"><b>${ulasti?`Yıllık tüketiminiz 3.000 kWh sınırına ${AYS[ul]} ayında ulaştı.`:`Yıllık tüketiminiz 3.000 kWh sınırına yaklaşıyor. Mevcut gidişata göre ${AYS[ul]} ayında sınıra ulaşabilirsiniz.`}</b><details><summary>Tarife ve geçiş tarihi</summary>Tedarikçinizle ikili anlaşmanız yoksa, sınıra ulaşılan ayı izleyen üçüncü ayın ilk günü, yani <b>${tarih}</b> itibarıyla tüketiminizin tamamı yüksek tüketimli son kaynak tedarik tarifesinden (piyasa maliyetine bağlı) faturalanır; yalnız aşan kısım değil. Kaynak: EPDK, 2027 mesken limiti 3.000 kWh.</details></div>`;
  $('pClock').textContent=$('pTime').textContent=mode==='canli'?String(LIVE.at.getHours()).padStart(2,'0')+':'+String(LIVE.at.getMinutes()).padStart(2,'0'):'08:30';
  $('pDate').textContent=`${t0.d} ${AYS[t0.dt.getMonth()]} ${GNU[t0.dt.getDay()]}`;
- $('notif').outerHTML=`<div class="notif" id="notif"><div class="nh"><i></i>Elektrik uygulaması<span>şimdi</span></div><b>${msg[0]}</b>${msg[1]}${sinir}</div>`;
+ $('notif').outerHTML=`<div class="notif" id="notif"><div class="nh"><i></i>Elektrik uygulaması<span>şimdi</span></div><b>${msg[0]}</b>${msg[1]}</div>${sinir}`;$('tzLbl').textContent=TZ==='uc'?'Üç zamanlı':'Tek zamanlı';
  $('bK').textContent=HANE[ayIdx]+' kWh';$('bS').textContent=nf(ytd,0)+' / 3.000';$('bM').style.width=Math.min(100,ytd/30)+'%';
 }
 function etRender(){
@@ -560,13 +569,14 @@ function render(){
   R=LIVE.rows;const a=LIVE.at;$('stamp').textContent=`Canlı · ${a.getDate()} ${AYS[a.getMonth()]} ${String(a.getHours()).padStart(2,'0')}:${String(a.getMinutes()).padStart(2,'0')}`;
   const tot=R.reduce((s,r)=>s+r.B-r.A,0)/R.reduce((s,r)=>s+r.A,0)*100;
   $('status').innerHTML=(Math.abs(tot)<0.5?'Önümüzdeki 48 saatte hava mevsim normallerine yakın; Türkiye tüketimine toplam etkisi %0,5’in altında.':`Önümüzdeki 48 saatte hava, Türkiye tüketimini normale göre <b>${sgn(tot)}</b> ${tot>=0?'yukarı':'aşağı'} itiyor.`)+` Turuncu bant %80 tahmin aralığı: modelin görmediği aylarda 2 gün önceki gerçek tahminlerle test edildi, gerçek tüketimin ortalama %${nf(BANT_KAP,0)}’sini kapsadı (bayram ayları daha zayıf). Kaynak: Open-Meteo güncel tahmini.`}
+ $('liveNote').style.display=g?'none':'';
  R.forEach(r=>{r.risk=Math.abs(r.B-r.A)/r.A>0.03;r.dir=r.B>r.A?1:-1});
  const nR=R.filter(r=>r.risk).length;$('kRisk').textContent=nR+' / 48';
  if(g){const sA=R.reduce((a,r)=>a+r.cA,0),sB=R.reduce((a,r)=>a+r.cB,0),ch=(sB/sA-1)*100;
   $('kA').textContent=nf(sA/1e6)+' mn TL';$('kAl').textContent='yanlış tahmin bedeli, hava girdisiz model (48 saat)';$('kB').textContent=nf(sB/1e6)+' mn TL';$('kBl').textContent=`MetrOtoM ile (${sgn(ch)})`;document.querySelector('.kpi:last-child').classList.toggle('good',ch<=0)}
- else{const mwh=R.reduce((a,r)=>a+Math.abs(r.B-r.A),0);
-  $('kA').textContent=nf(mwh/1000)+' GWh';$('kAl').textContent='havayı hesaba katmayan bir tahminin 48 saatteki toplam sapması';
-  $('kB').textContent='≈ '+nf(mwh*BIRIM/1e6)+' mn TL';$('kBl').textContent='önlenebilecek dengesizlik riski (2024 ortalama fiyatıyla)';document.querySelector('.kpi:last-child').classList.add('good')}
+ else{const net=R.reduce((a,r)=>a+r.B-r.A,0),pk=R.reduce((m,r)=>Math.abs(r.B-r.A)>Math.abs(m.B-m.A)?r:m,R[0]),pd=pk.B-pk.A;
+  $('kA').textContent=(net>=0?'+':'−')+nf(Math.abs(net),0)+' MWh';$('kAl').textContent='normal hava senaryosuna göre, önümüzdeki 48 saat (Türkiye)';
+  $('kB').textContent=(pd>=0?'+':'−')+nf(Math.abs(pd),0)+' MWh';$('kBl').textContent=`en büyük saatlik fark: ${GN[pk.t.dt.getDay()]} ${hh(pk.t.h)}. TL kıyası yalnız gerçekleşen tüketimin bilindiği “Geçmişte doğrula”da.`;document.querySelector('.kpi:last-child').classList.remove('good')}
  const rg=ranges(R).sort((a,b)=>(b.e-b.s)-(a.e-a.s)).slice(0,3).sort((a,b)=>a.s-b.s);
  $('riskTxt').innerHTML=rg.length?'Şirkete giden uyarı: '+rg.map(q=>`<b>${GN[R[q.s].t.dt.getDay()]} ${hh(R[q.s].t.h)}–${R[q.e].t.h===23?'24:00':hh(R[q.e].t.h+1)}</b> tüketim ${g?'beklenenden':'normalden'} ${q.dir>0?'yüksek':'düşük'}`).join(' · '):'Bu 48 saatte hava etkisi düşük; olağan tahminle devam.';
  {// Kapalı döngü (canli/dongu.py ile aynı katsayılar): bildirimin beklenen etkisi tahminden düşülür

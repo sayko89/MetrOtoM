@@ -1,0 +1,88 @@
+{
+ "korelasyon_gunluk_yaz_2024": {
+  "18": 0.84,
+  "19": 0.836,
+  "20": 0.828,
+  "21": 0.813,
+  "22": 0.792,
+  "23": 0.767,
+  "24": 0.735,
+  "25": 0.697,
+  "26": 0.655,
+  "27": 0.61,
+  "28": 0.56
+ },
+ "korelasyon_saatlik_yaz_2024": {
+  "18": 0.757,
+  "19": 0.757,
+  "20": 0.755,
+  "21": 0.751,
+  "22": 0.742,
+  "23": 0.726,
+  "24": 0.701,
+  "25": 0.669,
+  "26": 0.627,
+  "27": 0.577,
+  "28": 0.52
+ },
+ "en_yuksek_gunluk_korelasyon_esigi": 18,
+ "ic_secimde_secilen_esikler": {
+  "20": 21,
+  "22": 11,
+  "24": 10,
+  "26": 2
+ },
+ "ardisik_sicak_gun_max_2024": 33,
+ "tum_test_mar_ara": {
+  "esik_20": {
+   "MAPE": 4.47,
+   "dengesizlik_esik22e_gore_%": 0.0
+  },
+  "esik_22": {
+   "MAPE": 4.48,
+   "dengesizlik_esik22e_gore_%": 0.0
+  },
+  "esik_24": {
+   "MAPE": 4.42,
+   "dengesizlik_esik22e_gore_%": -0.5
+  },
+  "esik_26": {
+   "MAPE": 4.46,
+   "dengesizlik_esik22e_gore_%": -0.1
+  },
+  "esik_ic_secim": {
+   "MAPE": 4.44,
+   "dengesizlik_esik22e_gore_%": -0.6
+  },
+  "genis_birikim": {
+   "MAPE": 4.47,
+   "dengesizlik_esik22e_gore_%": 0.1
+  }
+ },
+ "sicak_hava_dalgasi_gunleri": {
+  "esik_20": {
+   "MAPE": 4.49,
+   "dengesizlik_esik22e_gore_%": -1.4
+  },
+  "esik_22": {
+   "MAPE": 4.53,
+   "dengesizlik_esik22e_gore_%": 0.0
+  },
+  "esik_24": {
+   "MAPE": 4.3,
+   "dengesizlik_esik22e_gore_%": -4.7
+  },
+  "esik_26": {
+   "MAPE": 4.38,
+   "dengesizlik_esik22e_gore_%": -4.6
+  },
+  "esik_ic_secim": {
+   "MAPE": 4.42,
+   "dengesizlik_esik22e_gore_%": -3.3
+  },
+  "genis_birikim": {
+   "MAPE": 4.45,
+   "dengesizlik_esik22e_gore_%": -0.2
+  }
+ }
+}

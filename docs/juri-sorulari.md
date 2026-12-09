@@ -117,6 +117,12 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 **28. FAO-56 / ET₀ nedir, neden var?**
 → Bitkinin buharlaşma ve terlemeyle kaybettiği suyu hava verisinden hesaplayan standart yöntem (FAO-56 Penman-Monteith). Tarımsal sulama pompalarının ne zaman çalışacağını öngörmek için kullanıyoruz. Sulama tüketimi Nisan'dan Temmuz'a yaklaşık 6 kat artıyor [3].
 
+**29a. Derece-saat eşiğini (22°C) nereden buldunuz?**
+→ Tüm 2024 yılında günlük tüketimin hissedilen sıcaklığa göre kırıldığı noktayı aradık (soğutma ve ısıtma için iki eşikli regresyon): soğutma kırılması **19°C** hissedilen sıcaklıkta, ısıtma 18°C kuru sıcaklıkta; model tüketim artığının %83'ünü açıklıyor [26b]. Tahmin doğruluğu eşiğe duyarsız: 2 gün önceki tahminle ön testte 20, 22, 24 ve 26°C eşiklerinde hata %4,42–4,48 [26]. Yani eşik sonucu değiştirmiyor, modeldeki ham sıcaklık ve hissedilen sıcaklık zaten eğriyi öğreniyor. Yalnız yaz verisinde korelasyonla seçmek yanıltıcı: yazın hemen her saat eşiğin üstünde, korelasyon eşik düştükçe hep artıyor.
+
+**29b. Isı birikimini (24/48/72 saatlik toplam, art arda sıcak gün) neden daha fazla eklemediniz?**
+→ Ekledik ve ölçtük: ön testte hata değişmedi (%4,48 → %4,47), sıcak dalga günlerinde de anlamlı fark yok [26]. Analiz 2 ile tutarlı: ısı birikiminin tüketimle ilişkisi 1 günde en güçlü, 4–5 günde sönüyor. Modelde 72 saatlik birikim ve 2 saat gecikme kalıyor; fazlası gürültü.
+
 **29. Ege şehirlerinin hava verisi gerçekten fark yaratıyor mu?**
 → Türkiye geneli testte Ege şehirlerini çıkarınca sıcak günlerdeki maliyet yaklaşık %3 kötüleşiyor [1]. Küçük ama ölçülebilir; bölge bazlı tüketimde bu payın çok daha büyük olmasını bekliyoruz, ama bunu henüz ölçmedik.
 

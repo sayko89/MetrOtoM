@@ -1,0 +1,23 @@
+{
+ "MWh_basina_kazanc_TL_2024": 1.63,
+ "MWh_basina_kazanc_TL_2025": 1.77,
+ "yukaridan_asagi": {
+  "gorevli_portfoy_TWh": 16.74,
+  "saatlik_uzlastirilabilecek_hacim_ust_sinir_TWh": 4.97,
+  "deger_mn_TL_yil": {
+   "saatlik_segment_ust_sinir": 8.8,
+   "butun_portfoy": 29.6
+  }
+ },
+ "asagidan_yukari": {
+  "abone": 4730000,
+  "lisans_TL_abone_yil": 1.0,
+  "gelir_mn_TL_yil": 4.73
+ },
+ "lisansin_degere_orani_%": {
+  "saatlik_segment_ust_sinir": 54.0,
+  "butun_portfoy": 16.0
+ },
+ "lisans_yalniz_saatlik_hacimden_karsilansa_MWh_basina_TL": 0.95,
+ "sonuc": "Aşağıdan yukarı: 4,73 mn TL/yıl. Yukarıdan aşağı, MWh başına 1,77 TL kazançla (2025): bütün görevli portföyde 29,6 mn TL, yalnız saatlik uzlaştırılabilecek hacimde (ticarethane + sulama, üst sınır) 8,8 mn TL. Lisans geliri bütün portföy değerinin %16'sı, saatlik segment değerinin ise %54'ü. İki yol ancak profilli meskende de değer (aylık hacim tahmini, itiraz, elde tutma) varsa birbirini tutuyor; yalnız saatlik dengesizlik kazancına dayanan bir fiyat için 1 TL/abone yüksek."
+}

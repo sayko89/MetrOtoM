@@ -154,6 +154,13 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 **38. Kodunuz açıksa neyi satıyorsunuz?**
 → Açık olan, şeffaflık için ön test analizleri. Satılan ürün ayrı: şirket verisiyle eğitilen model, bölgeye özel öznitelik kütüphanesi, API ve işletme hizmeti.
 
+
+**39. Aylık veride modeliniz "geçen yılın aynı ayı"ndan iyi mi?**
+→ Hayır, ve bunu kendimiz test ettik [Analiz 18]. Beş ilin aylık tüketiminde 2026'yı hiç görmeden tahmin ettiğimizde hava bilgisi 15 il-segmentin yalnız 5'inde naif tahmini geçti. Aylık faturalanan veride tarife artışı, abone sayısı ve okuma takvimi havadan baskın. Değerimiz aylık toplamda değil, sıcak dalgasının hangi gün ve saatte geleceğini önceden görmekte; bunu kanıtlamak için pilotta saatlik veri istiyoruz.
+
+**40. Akıllı sayacı olmayan mesken abonesi profille uzlaştırılıyor; o zaman saatlik tahmin dengesizliği nasıl azaltır?**
+→ Haklı bir soru. Resmî profil katsayıları sıcaklıkla ilişkisiz (GDZ ve ADM 2025 günlük katsayıları ile günlük sıcaklık arasında korelasyon ≈ 0) [Analiz 19]; profilli abonede uzlaştırılan saatlik tüketim "aylık okuma × profil" olduğundan sıcak günün saatlik sapması dengesizliğe doğrudan yansımıyor. Bu abonelerde katkımız ay toplamını ve abone tarafını (bildirim, fatura şoku, itiraz) iyileştirmek. Saatlik dengesizlik kazancı saatlik ölçülen abonelerde (OSOS, büyük ticarethane, sulama) geçerli ve akıllı sayaç yaygınlaştıkça büyüyor. Portföyün ne kadarının saatlik uzlaştırıldığını pilot görüşmesinde soruyoruz.
+
 ---
 
 ## Ezberlenecek 5 cevap

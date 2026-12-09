@@ -40,7 +40,7 @@ Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarı
 
 ## Öncelik 3: fatura şoku ve müşteri kaybı için
 
-**Kamuya açık başlangıç çizgisi (Analiz 17):** Gediz ve Aydem Perakende fatura ödeme itirazlarını, Tüketici Hizmetleri Merkezi başvurularını ve şikâyetleri her ay yayımlıyor. 2025'te iki şirkette de itirazlar Ağustos'ta zirve yapıyor; fatura tutarı şikâyeti Ağustos 2025'te 1.000 tüketicide Gediz'de 5,9, Aydem'de 4,2. Gediz'de 2025 aylık itiraz ile İzmir mesken tüketimi r = 0,91. Pilotta bu yayımlanmış seriler kontrol grubu verisinin yanında başlangıç çizgisi olarak kullanılabilir. Aşağıdaki veriler bunu abone ve il düzeyine indirmek için gerekiyor.
+**Kamuya açık başlangıç çizgisi (Analiz 17):** Gediz ve Aydem Perakende fatura ödeme itirazlarını, Tüketici Hizmetleri Merkezi başvurularını ve şikâyetleri her ay yayımlıyor. 2025'te iki şirkette de itirazlar Ağustos'ta zirve yapıyor; fatura tutarı şikâyeti Ağustos 2025'te 1.000 tüketicide Gediz'de 5,9, Aydem'de 4,2. 2025 aylık itiraz ile bölgenin mesken tüketimi arasındaki korelasyon Gediz'de 0,92, Aydem'de 0,89 (EPİAŞ il verisi). Pilotta bu yayımlanmış seriler kontrol grubu verisinin yanında başlangıç çizgisi olarak kullanılabilir. Aşağıdaki veriler bunu abone ve il düzeyine indirmek için gerekiyor.
 
 | Veri | Ayrıntı ve dönem | Ne için | Hangi sınırlılığı kapatır |
 |---|---|---|---|

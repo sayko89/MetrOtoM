@@ -4,7 +4,7 @@ Hipotez H3: fatura kaynaklı başvurular en sıcak aydan sonra artar.
 Veri: data/gediz/ (12-B aylık ticari kalite göstergeleri, şikâyet özet raporları), EPİAŞ il bazlı İzmir mesken 2025,
 Open-Meteo İzmir aylık sıcaklık. Gediz'in hizmet bölgesi İzmir ve Manisa; İzmir göstergesi temsilî olarak kullanılır.
 Aydem bloğu (data/aydem/): aynı göstergeler; hizmet bölgesi Aydın, Denizli, Muğla. Sıcaklık Aydın ve Denizli ortalaması,
-tüketim korelasyonu EPİAŞ'tan 12 aylık il verisi gelince eklenecek.
+tüketim üç ilin EPİAŞ mesken toplamı (data/epias_il/il_segment_aylik_2023_2026.csv).
 """
 import json
 import numpy as np, pandas as pd
@@ -48,8 +48,14 @@ for y in [2023, 2024, 2025]:
     ay[f"itiraz_{y}"] = {"aylik": v.tolist(), "tepe_ay": int(v.idxmax()), "agustos_haziran_orani": round(float(v[8] / v[6]), 2),
                          "en_yuksek_uc_ay": sorted(int(m) for m in v.nlargest(3).index)}
 va25 = ka[ka.yil == 2025].set_index("ay").itiraz.values
-ay["korelasyon"] = {"2025_itiraz_ile_sicaklik_ayni_ay": r(va25, Ta["2025"].values),
-                    "uc_il_mesken_tuketimi": "Bekliyor: elimizdeki EPİAŞ il verisinde Aydın, Denizli, Muğla için 2025'in yalnız 4. ve 7. ayları var; 12 ay EPİAŞ Şeffaflık hesabıyla çekilecek."}
+E = pd.read_csv(DATA / "epias_il" / "il_segment_aylik_2023_2026.csv")
+mes3 = E[(E.il.isin(["aydin", "denizli", "mugla"])) & (E.yil == 2025)].groupby("ay").mesken.sum().sort_index()
+mes2 = E[(E.il.isin(["izmir", "manisa"])) & (E.yil == 2025)].groupby("ay").mesken.sum().sort_index()
+ay["korelasyon"] = {"2025_itiraz_ile_uc_il_mesken_tuketimi_ayni_ay": r(va25, mes3.values),
+                    "2025_itiraz_ile_uc_il_mesken_tuketimi_onceki_ay": r(va25[1:], mes3.values[:-1]),
+                    "2025_itiraz_ile_sicaklik_ayni_ay": r(va25, Ta["2025"].values),
+                    "not": "Mesken tüketimi hem yazın (soğutma) hem kışın (ısınma) yükseliyor; itiraz da öyle. Sıcaklıkla doğrusal ilişki bu yüzden zayıf, tüketimle güçlü."}
+out["korelasyon"]["2025_gediz_itiraz_ile_izmir_manisa_mesken_ayni_ay"] = r(v25, mes2.values)
 sa25 = sa[sa.ay.str.startswith("2025")].reset_index(drop=True)
 ay["sikayet_K2_binde_2025"] = {"aylik": sa25.k2_binde.round(2).tolist(), "agustos": round(float(sa25.k2_binde[7]), 2),
                               "yil_medyani": round(float(sa25.k2_binde.median()), 2)}

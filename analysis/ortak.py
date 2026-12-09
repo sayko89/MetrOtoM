@@ -33,6 +33,14 @@ def epias_saatlik() -> pd.DataFrame:
     return d[d.index < "2025-01-01"]
 
 
+def epias_saatlik_2yil() -> pd.DataFrame:
+    """EPİAŞ 2024 + 2025 saatlik Türkiye geneli tüketim, PTF ve SMF (2025: data/epias/saatlik_2025.csv)."""
+    d25 = pd.read_csv(DATA / "epias" / "saatlik_2025.csv", parse_dates=["time"]).set_index("time")
+    d = pd.concat([epias_saatlik(), d25]).sort_index()
+    d = d[~d.index.duplicated()]
+    return d.reindex(pd.date_range("2024-01-01", "2025-12-31 23:00", freq="h")).interpolate(limit=3)
+
+
 def epias_il() -> pd.DataFrame:
     """EPİAŞ il bazlı aylık Tüketim Miktarları (profil grubuna göre). top = üç sütunun toplamı (MWh)."""
     rows = []

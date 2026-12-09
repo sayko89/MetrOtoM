@@ -5,3 +5,5 @@
 Doğrulama: Daha önce indirilen 2025 Nisan ve Temmuz xlsx dosyalarıyla (bu klasördeki `*_2025-04.xlsx`, `*_2025-07.xlsx`) mesken, ticarethane ve tarımsal sulama değerleri 20/20 birebir aynı.
 
 Not: Muğla Eylül 2023 aydınlatma değeri (63.188) diğer aylardan ~8 kat yüksek; kaynaktaki bir kayıt hatası olabilir, aydınlatma analizlerde kullanılmıyor.
+
+`gorevli_portfoy_2025.csv`: Aynı servisten 2025'in 12 ayı, beş il toplamı, tüketici türü kırılımıyla (MWh). GDZ = İzmir + Manisa, ADM = Aydın + Denizli + Muğla. `serbest`: tedarikçisini seçmiş serbest tüketici (ikili anlaşma); `st_hakki_yok` + `st_kullanmayan`: görevli tedarik şirketinden (Gediz / Aydem Perakende) alan tüketiciler. `gorevli_tem_agu`: görevli kısmın Temmuz + Ağustos toplamı.

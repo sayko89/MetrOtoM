@@ -27,7 +27,7 @@ Aynı tahmin iki kullanıcıya iki farklı karar olarak gider. Gerçek veriyle, 
 | **23 Temmuz (2 gün önce)** | Takvim ve geçmiş tüketime dayalı tahmin; sıcak dalganın büyüklüğü tahmine girmiyor | Hava tahmini İzmir'de 25 Temmuz için 42,8°C gösteriyor (gerçekleşen 41,5°C); tüketim tahmini buna göre yükseltiliyor |
 | **Perakendeci, 25–26 Temmuz** | Akşam 18–22'de tüketimi ortalama %6,3 eksik görüyor; günlük ortalama hata %5,4 | Akşam açığı %3,3'e, günlük hata %2,7'ye iniyor. 48 saatlik yanlış tahmin bedeli 46,5 → 22,6 mn TL (**−%51**, Türkiye geneli ölçekte) [27] |
 | **Abone, 25 Temmuz 08:30** | Sıcağı bir ay sonra faturada görüyor | Mevcut uygulamadan bildirim: *"Yarın İzmir'de 42°C bekleniyor. 18:00–22:00 arası klimayı 26°C'de tutun, çamaşır ve bulaşığı 22:00'den sonra çalıştırın."* |
-| **26 Temmuz 18–22** | Bu saatlerde PTF ve SMF tavanda (3.400 TL/MWh); açık en pahalı saatte kapanıyor | Aboneye uyarının gittiği saatler tam bu saatler: abonenin azalttığı her kWh perakendecinin en pahalı saatteki açığını küçültüyor |
+| **26 Temmuz 18–22** | Bu saatlerde PTF ve SMF tavanda (3.400 TL/MWh); açık en pahalı saatte kapanıyor | Aboneye uyarının gittiği saatler tam bu saatler: abonenin azalttığı her kWh perakendecinin günün en pahalı saatindeki alımını azaltıyor. (Tavanda PTF ile SMF birleştiği için o saatlerde açığın cezası küçüktür; değer alım fiyatında [28].) |
 
 **Dürüst not:** Aynı haftanın ilk üç günü (22–24 Temmuz) MetrOtoM hava girdisiz modelden kötü; hafta toplamında yanlış tahmin bedeli −%25 [27]. Abonenin ne kadar azaltacağı henüz ölçülmedi (varsayım A2, [varsayım kaydı](varsayim-kaydi.md)); pilotta kontrol grubuyla ölçülecek.
 

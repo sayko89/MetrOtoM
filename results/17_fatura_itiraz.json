@@ -101,5 +101,100 @@
   "2026-08": 71329,
   "2026-09": 81035,
   "2026-10": 85608
- }
+ },
+ "aydem": {
+  "itiraz_2023": {
+   "aylik": [
+    1695,
+    1490,
+    1648,
+    1287,
+    1420,
+    1282,
+    1844,
+    1741,
+    1568,
+    1586,
+    1411,
+    1744
+   ],
+   "tepe_ay": 7,
+   "agustos_haziran_orani": 1.36,
+   "en_yuksek_uc_ay": [
+    7,
+    8,
+    12
+   ]
+  },
+  "itiraz_2024": {
+   "aylik": [
+    1667,
+    1502,
+    1296,
+    1135,
+    1248,
+    1712,
+    1931,
+    1772,
+    1493,
+    450,
+    442,
+    675
+   ],
+   "tepe_ay": 7,
+   "agustos_haziran_orani": 1.04,
+   "en_yuksek_uc_ay": [
+    6,
+    7,
+    8
+   ]
+  },
+  "itiraz_2025": {
+   "aylik": [
+    799,
+    695,
+    656,
+    575,
+    535,
+    534,
+    867,
+    977,
+    447,
+    383,
+    342,
+    498
+   ],
+   "tepe_ay": 8,
+   "agustos_haziran_orani": 1.83,
+   "en_yuksek_uc_ay": [
+    1,
+    7,
+    8
+   ]
+  },
+  "korelasyon": {
+   "2025_itiraz_ile_sicaklik_ayni_ay": 0.27,
+   "uc_il_mesken_tuketimi": "Bekliyor: elimizdeki EPİAŞ il verisinde Aydın, Denizli, Muğla için 2025'in yalnız 4. ve 7. ayları var; 12 ay EPİAŞ Şeffaflık hesabıyla çekilecek."
+  },
+  "sikayet_K2_binde_2025": {
+   "aylik": [
+    1.45,
+    2.7,
+    1.57,
+    0.69,
+    0.99,
+    1.06,
+    1.64,
+    4.18,
+    1.27,
+    0.54,
+    1.01,
+    0.64
+   ],
+   "agustos": 4.18,
+   "yil_medyani": 1.16
+  },
+  "ekim_2024_kirilmasi": "Fatura Ödeme İtirazları 1, Gediz'de olduğu gibi Aydem'de de Ekim 2024'te ~1.300'den ~300'e düşüyor; iki şirkette aynı ay olması tanım/süreç değişikliğine işaret ediyor."
+ },
+ "iki_sirket_ozet": "2025'te iki şirketin de fatura itirazı tepe ayı Ağustos; K2 (fatura tutarı) şikâyeti de iki şirkette Ağustos 2025'te yılın en yüksek değerinde."
 }

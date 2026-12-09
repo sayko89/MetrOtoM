@@ -1,7 +1,7 @@
-senaryo,katilim,tepki,azalan_MWh,pik_dusus_MW_ortalama,abone_fatura_tasarrufu_TL_ust,abone_fatura_tasarrufu_TL_alt,perakendeci_fiyat_degeri_TL,onlenen_itiraz_alt,onlenen_itiraz_ust
-Kötümser,0.01,0.05,115.9,0.78,454382,375329,2874,27,39
-Kötümser,0.01,0.08,185.5,1.25,727011,600526,4598,27,39
-Gerçekçi,0.03,0.05,347.7,2.35,1363145,1125986,8621,80,118
-Gerçekçi,0.03,0.08,556.4,3.76,2181032,1801577,13793,80,118
-İyimser,0.06,0.05,695.5,4.7,2726290,2251971,17241,160,235
-İyimser,0.06,0.08,1112.8,7.52,4362064,3603154,27586,160,235
+senaryo,katilim,tepki,azalan_MWh,pik_dusus_MW_ortalama,abone_fatura_tasarrufu_TL_ust,abone_fatura_tasarrufu_TL_alt,perakendeci_fiyat_degeri_TL,kaynak_tasarrufu_TL,onlenen_itiraz_alt,onlenen_itiraz_ust
+Kötümser,0.01,0.05,115.9,0.78,454382,375329,2874,336044,27,39
+Kötümser,0.01,0.08,185.5,1.25,727011,600526,4598,537670,27,39
+Gerçekçi,0.03,0.05,347.7,2.35,1363145,1125986,8621,1008131,80,118
+Gerçekçi,0.03,0.08,556.4,3.76,2181032,1801577,13793,1613010,80,118
+İyimser,0.06,0.05,695.5,4.7,2726290,2251971,17241,2016263,160,235
+İyimser,0.06,0.08,1112.8,7.52,4362064,3603154,27586,3226021,160,235

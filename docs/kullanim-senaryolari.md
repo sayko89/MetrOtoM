@@ -1,6 +1,6 @@
 # Kullanım senaryoları
 
-MetrOtoM'u kimin, hangi anda, nasıl kullanacağını altı senaryoda anlatıyoruz. İlk ikisi perakende şirketinin içinde, kalan dördü abone tarafında. Ayrı bir arayüz geliştirmiyoruz: çıktılar REST API ile şirketin iç sistemlerine ve Aydem/Gediz Perakende'nin mevcut mobil uygulamalarına aktarılır; demo bildirim akışı da bu senaryolardan çıkacak.
+MetrOtoM'u kimin, hangi anda, nasıl kullanacağını altı senaryoda anlatıyoruz; senaryo 0 aynı günü iki taraftan gösterir. İlk ikisi perakende şirketinin içinde, kalan dördü abone tarafında. Ayrı bir arayüz geliştirmiyoruz: çıktılar REST API ile şirketin iç sistemlerine ve Aydem/Gediz Perakende'nin mevcut mobil uygulamalarına aktarılır; demo bildirim akışı da bu senaryolardan çıkacak.
 
 Bu senaryoların üçü canlı demoda ekran olarak çalışıyor: [sayko89.github.io/MetrOtoM](https://sayko89.github.io/MetrOtoM/) → "Kim için?" (perakende şirketi: senaryo 1; abone: senaryo 3 ve 5'in şebekeden beslenen bir bağ üreticisi için uyarlaması). Şebekeden beslenen pompada öneri gece tarifesidir; çatı GES'i olan abonede (senaryo 5) güneşli saatlerdir.
 
@@ -8,12 +8,28 @@ Her senaryoda rakamlar ya ön analizlerimizden gelir (köşeli parantezde analiz
 
 | # | Kullanıcı | Kanal | Ana çıktı |
 |---|---|---|---|
+| 0 | Perakendeci ve abone birlikte | API + mevcut mobil uygulama | Aynı sıcak gün için iki karar (gerçek örnek) |
 | 1 | Enerji alım uzmanı | Şirketin iç sistemleri (API) | 48 saatlik portföy tahmini ve dengesizlik riski |
 | 2 | Müşteri ilişkileri ekibi | Şirketin iç sistemleri (API) | Fatura şoku ve müşteri kaybı risk listesi |
 | 3 | Tek zamanlı mesken abonesi | Mevcut mobil uygulama (SMS yedek) | Fatura tahmini, tüketimi azaltma önerisi, 3.000 kWh sınır uyarısı |
 | 4 | Üç zamanlı mesken abonesi | Mevcut mobil uygulama (SMS yedek) | Puanttan geceye kaydırma önerisi |
 | 5 | GES'li tarımsal sulama abonesi | Mevcut mobil uygulama (SMS yedek) | Pompayı güneşli saatlere alma önerisi |
 | 6 | Kent merkezindeki abone (arka planda) | Model düzeltmesi | Kentsel ısı adasına göre düzeltilmiş tahmin |
+
+---
+
+## 0. Tek gün, iki karar: 25–26 Temmuz 2025 (çift kullanım)
+
+Aynı tahmin iki kullanıcıya iki farklı karar olarak gider. Gerçek veriyle, 2 gün önceki gerçek hava tahminiyle; demoda "Geçmişte doğrula → Sıcak hava dalgası · Temmuz 2025 → Cum 25".
+
+| | MetrOtoM olmadan | MetrOtoM ile |
+|---|---|---|
+| **23 Temmuz (2 gün önce)** | Takvim ve geçmiş tüketime dayalı tahmin; sıcak dalganın büyüklüğü tahmine girmiyor | Hava tahmini İzmir'de 25 Temmuz için 42,8°C gösteriyor (gerçekleşen 41,5°C); tüketim tahmini buna göre yükseltiliyor |
+| **Perakendeci, 25–26 Temmuz** | Akşam 18–22'de tüketimi ortalama %6,3 eksik görüyor; günlük ortalama hata %5,4 | Akşam açığı %3,3'e, günlük hata %2,7'ye iniyor. 48 saatlik yanlış tahmin bedeli 46,5 → 22,6 mn TL (**−%51**, Türkiye geneli ölçekte) [27] |
+| **Abone, 25 Temmuz 08:30** | Sıcağı bir ay sonra faturada görüyor | Mevcut uygulamadan bildirim: *"Yarın İzmir'de 42°C bekleniyor. 18:00–22:00 arası klimayı 26°C'de tutun, çamaşır ve bulaşığı 22:00'den sonra çalıştırın."* |
+| **26 Temmuz 18–22** | Bu saatlerde PTF ve SMF tavanda (3.400 TL/MWh); açık en pahalı saatte kapanıyor | Aboneye uyarının gittiği saatler tam bu saatler: abonenin azalttığı her kWh perakendecinin en pahalı saatteki açığını küçültüyor |
+
+**Dürüst not:** Aynı haftanın ilk üç günü (22–24 Temmuz) MetrOtoM hava girdisiz modelden kötü; hafta toplamında yanlış tahmin bedeli −%25 [27]. Abonenin ne kadar azaltacağı henüz ölçülmedi (varsayım A2, [varsayım kaydı](varsayim-kaydi.md)); pilotta kontrol grubuyla ölçülecek.
 
 ---
 

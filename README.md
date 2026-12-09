@@ -24,6 +24,7 @@
   <a href="#çalıştırma">Çalıştırma</a> &nbsp;·&nbsp;
   <a href="#repo-yapısı">Repo yapısı</a> &nbsp;·&nbsp;
   <a href="docs/kullanim-senaryolari.md">Kullanım senaryoları</a> &nbsp;·&nbsp;
+  <a href="docs/varsayim-kaydi.md">Varsayım kaydı</a> &nbsp;·&nbsp;
   <a href="docs/juri-sorulari.md">Jüri soruları</a>
 </p>
 
@@ -168,7 +169,9 @@ Bütün sayılar [`results/`](results) klasöründeki JSON ve CSV dosyalarından
 
 ## Nasıl çalışır?
 
-Kim, hangi anda, nasıl kullanır? → [Kullanım senaryoları](docs/kullanim-senaryolari.md)
+Kim, hangi anda, nasıl kullanır? → [Kullanım senaryoları](docs/kullanim-senaryolari.md) (senaryo 0: aynı sıcak gün iki taraftan)
+
+Hangi varsayımlar tutmalı, tutmazsa ne yaparız? → [Varsayım kaydı](docs/varsayim-kaydi.md)
 
 ```mermaid
 flowchart LR
@@ -292,7 +295,8 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`data/`](data) | EPİAŞ, Open-Meteo (gerçekleşen ve 2 gün önceki tahmin) ve MODIS verileri |
 | [`results/`](results) | Analiz çıktıları (JSON, CSV) |
 | [`figures/`](figures) | Grafikler; `figures/sunum/` sunuma doğrudan konabilecek görseller (ör. `katilim_duyarlilik.png`, Analiz 23) |
-| [`docs/kullanim-senaryolari.md`](docs/kullanim-senaryolari.md) | Altı kullanım senaryosu: kim, hangi anda, ne yapar, hangi göstergeyle ölçülür |
+| [`docs/kullanim-senaryolari.md`](docs/kullanim-senaryolari.md) | Altı kullanım senaryosu ve senaryo 0 (çift kullanım, 25–26 Temmuz 2025): kim, hangi anda, ne yapar, hangi göstergeyle ölçülür |
+| [`docs/varsayim-kaydi.md`](docs/varsayim-kaydi.md) | Varsayım kaydı: kanıt, pilotta sınama, geçme eşiği, tutmazsa ne yaparız; en riskli üç varsayım |
 | [`docs/pilot-veri-talebi.md`](docs/pilot-veri-talebi.md) | Pilot için Aydem ve Gediz'den istenecek veriler, önce 4 haftalık geriye dönük test protokolü, mentörlere sorular |
 | [`docs/bildirim-tasarimi.md`](docs/bildirim-tasarimi.md) | Abone bildirimi: literatür, bildirim yorgunluğuna karşı altı ilke, kontrol gruplu ölçüm |
 | [`docs/api/`](docs/api) | API sözleşmesi (OpenAPI) ve örnek çıktı: uzaktan entegrasyon |

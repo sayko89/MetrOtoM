@@ -42,7 +42,7 @@ Aynı tahmin iki kullanıcıya iki farklı karar olarak gider. Gerçek veriyle, 
 | **Sistem ne yapar** | API üzerinden şirketin iç sistemlerine 48 saatlik portföy tahminini belirsizlik aralığıyla (%10–%90) gösterir. Sapma riskinin yüksek olduğu saatleri işaretler: *"Çarşamba 14:00–17:00 arası sapma riski yüksek. Hava girdisiz modele göre tahmin +X MWh; tahmini dengesizlik etkisi Y TL."* |
 | **Kullanıcı ne yapar** | Çarşamba için GÖP pozisyonunu günceller. Nihai karar her zaman insanda. |
 | **Gösterge** | Tahmin hatası (MAPE), dengesizlik maliyeti (TL/MWh) |
-| **Dayanak** | 2 gün önceki gerçek hava tahminiyle yaklaşık dengesizlik maliyeti yazın −%13,5, sıcak hava dalgası günlerinde −%14 [1b]. Aydem + Gediz için kaba yıllık kazanç 8,8–29,6 mn TL: alt sınır yalnız saatlik ölçülen hacim, üst sınır bütün portföy (**varsayım**) [30]. |
+| **Dayanak** | 2 gün önceki gerçek hava tahminiyle yaklaşık dengesizlik maliyeti yazın −%13,5, sıcak hava dalgası günlerinde −%14 [1b]. MWh başına ≈1,77 TL (2025) [27]; Aydem + Gediz için iki hacim varsayımıyla üst sınır senaryoları 8,8 ve 29,6 mn TL/yıl (**varsayım**, gerçek rakam pilotta) [30]. |
 
 ## 2. Müşteri ilişkileri ekibi: fatura gelmeden önce harekete geçmek
 

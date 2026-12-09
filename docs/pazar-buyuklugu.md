@@ -36,7 +36,7 @@ Neden iki sınır: Mesken abonesinin büyük kısmı profille uzlaştırılıyor
 
 ## Ne yapıyoruz?
 
-1. **Sunumdaki "Yalnız İzmir'de ≈13 mn TL/yıl" rakamı üst sınırdır.** Analiz 8, kazanç oranını İzmir'in serbest olmayan bütün tüketimine (7,9 TWh, mesken dahil) uyguluyor. Sunumda aralık olarak vermek daha savunulabilir: Aydem + Gediz için 8,8–29,6 mn TL/yıl.
+1. **Sunumdaki "Yalnız İzmir'de ≈13 mn TL/yıl" rakamı üst sınırdır.** Analiz 8, kazanç oranını İzmir'in serbest olmayan bütün tüketimine (7,9 TWh, mesken dahil) uyguluyor. 8,8 ve 29,6 mn TL/yıl da iki farklı hacim varsayımıyla üst sınırdır (alt sınır değil). Ana sunumda bunun yerine ölçülebilir birim kullanılıyor: MWh başına ≈1,8 TL (2025 testi); gerçek TL/MWh farkı pilotta şirketin kendi portföyünde ölçülecek. Senaryolar sorulursa "farklı hacim varsayımlarıyla ölçekleme" diye anlatılır.
 2. **Fiyatı tek yapıya bağlamamak.** Varsayım kaydındaki yedek yol: sonuca bağlı fiyat (kazanılan dengesizlik bedelinden pay) ya da saatlik ölçülen hacme göre fiyat. Lisansın yalnız saatlik hacimden karşılanması için MWh başına 0,95 TL gerekir; bu, MWh başına kazancın (1,77 TL) yarısından fazlası.
 3. **Pilotta ölçülecek:** Ticarethane ve sulamada 10 MWh üstü (saatlik uzlaştırılan) hacmin gerçek payı ve profilli meskende aylık hacim tahmininin değeri. Fiyat bu iki sayıyla kesinleşir.
 

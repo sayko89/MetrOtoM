@@ -1,0 +1,71 @@
+{
+ "mesken": {
+  "adaylar": {
+   "bodrum": {
+    "egitim_R2": 0.797,
+    "test_2026_MAPE": 10.6
+   },
+   "fethiye": {
+    "egitim_R2": 0.776,
+    "test_2026_MAPE": 10.2
+   },
+   "marmaris": {
+    "egitim_R2": 0.808,
+    "test_2026_MAPE": 11.6
+   },
+   "milas": {
+    "egitim_R2": 0.749,
+    "test_2026_MAPE": 10.2
+   },
+   "mugla_merkez": {
+    "egitim_R2": 0.705,
+    "test_2026_MAPE": 9.9
+   },
+   "kiyi_ortalamasi": {
+    "egitim_R2": 0.798,
+    "test_2026_MAPE": 10.5
+   },
+   "bes_nokta_ortalamasi": {
+    "egitim_R2": 0.785,
+    "test_2026_MAPE": 9.9
+   }
+  },
+  "en_iyi_test": "mugla_merkez",
+  "bodrum_test_MAPE": 10.6
+ },
+ "ticarethane": {
+  "adaylar": {
+   "bodrum": {
+    "egitim_R2": 0.902,
+    "test_2026_MAPE": 7.7
+   },
+   "fethiye": {
+    "egitim_R2": 0.909,
+    "test_2026_MAPE": 6.8
+   },
+   "marmaris": {
+    "egitim_R2": 0.903,
+    "test_2026_MAPE": 7.1
+   },
+   "milas": {
+    "egitim_R2": 0.894,
+    "test_2026_MAPE": 7.4
+   },
+   "mugla_merkez": {
+    "egitim_R2": 0.902,
+    "test_2026_MAPE": 7.3
+   },
+   "kiyi_ortalamasi": {
+    "egitim_R2": 0.906,
+    "test_2026_MAPE": 6.3
+   },
+   "bes_nokta_ortalamasi": {
+    "egitim_R2": 0.906,
+    "test_2026_MAPE": 6.4
+   }
+  },
+  "en_iyi_test": "kiyi_ortalamasi",
+  "bodrum_test_MAPE": 7.7
+ },
+ "sonuc": "Beş nokta ortalaması iki segmentte de en iyi ya da en iyiye eşit: mesken test hatası Bodrum'da %10,6 → %9,9, ticarethane %7,7 → %6,4 (göreli %17 azalma). Ticarethanede kıyı ortalaması %6,3 ile en iyi; turizm tüketimi kıyıya yayılmış. Tek nokta (Bodrum) il tüketimini temsil etmekte zayıf kalıyor. Varsayılan: Muğla için beş nokta ortalaması. 10 test ayı küçük; diğer illerde de denenecek."
+}

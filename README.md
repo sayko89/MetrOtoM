@@ -29,6 +29,7 @@
   <a href="docs/musteri-gorusmesi-sablonu.md">Müşteri görüşmesi şablonu</a> &nbsp;·&nbsp;
   <a href="docs/inovasyon-hazirlik-seviyeleri.md">Hazırlık seviyeleri</a> &nbsp;·&nbsp;
   <a href="docs/pazar-buyuklugu.md">Pazar büyüklüğü</a> &nbsp;·&nbsp;
+  <a href="docs/kaynakca.md">Kaynakça</a> &nbsp;·&nbsp;
   <a href="docs/juri-sorulari.md">Jüri soruları</a>
 </p>
 
@@ -332,6 +333,8 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 EPİAŞ verileri kaynak gösterilerek kullanılabilir. Veriler bu repoda yalnızca analizlerin tekrarlanabilmesi için bulunur.
 
 Kod ve dokümanlar: [MIT](LICENSE). `data/` klasöründeki veriler kaynaklarına aittir ve kendi koşullarına tabidir.
+
+**Tam kaynakça:** [docs/kaynakca.md](docs/kaynakca.md) (veri, yöntem, literatür, piyasa, rakip ve finansman kaynakları, 44 madde).
 
 **Yöntem kaynakları:** Allen vd. (1998) FAO-56 · Hersbach vd. (2020) ERA5, *QJRMS* 146(730) · Chen ve Guestrin (2016) XGBoost, *KDD '16* · Hochreiter ve Schmidhuber (1997) LSTM, *Neural Computation* 9(8) · Hong ve Fan (2016) olasılıksal yük tahmini, *IJF* 32(3).
 

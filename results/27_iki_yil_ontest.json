@@ -1,0 +1,103 @@
+{
+ "2024": {
+  "tum_test": {
+   "A_takvim": {
+    "MAPE": 4.66,
+    "dengesizlik_degisim_%": 0.0
+   },
+   "B_gercek": {
+    "MAPE": 4.48,
+    "dengesizlik_degisim_%": -9.6
+   },
+   "B_tahmin": {
+    "MAPE": 4.48,
+    "dengesizlik_degisim_%": -10.1
+   },
+   "dengesizlik_A_mn_TL": 4635.9,
+   "dengesizlik_B_tahmin_tasarruf_mn_TL": 467.8
+  },
+  "yaz_haz_eyl": {
+   "A_takvim": {
+    "MAPE": 5.38,
+    "dengesizlik_degisim_%": 0.0
+   },
+   "B_gercek": {
+    "MAPE": 5.12,
+    "dengesizlik_degisim_%": -13.2
+   },
+   "B_tahmin": {
+    "MAPE": 5.12,
+    "dengesizlik_degisim_%": -13.5
+   },
+   "dengesizlik_A_mn_TL": 2065.6,
+   "dengesizlik_B_tahmin_tasarruf_mn_TL": 278.0
+  },
+  "sicak_gunler_yazin_en_sicak_%20": {
+   "A_takvim": {
+    "MAPE": 4.89,
+    "dengesizlik_degisim_%": 0.0
+   },
+   "B_gercek": {
+    "MAPE": 4.37,
+    "dengesizlik_degisim_%": -20.4
+   },
+   "B_tahmin": {
+    "MAPE": 4.53,
+    "dengesizlik_degisim_%": -14.3
+   },
+   "dengesizlik_A_mn_TL": 294.0,
+   "dengesizlik_B_tahmin_tasarruf_mn_TL": 42.1
+  }
+ },
+ "2025": {
+  "tum_test": {
+   "A_takvim": {
+    "MAPE": 3.09,
+    "dengesizlik_degisim_%": 0.0
+   },
+   "B_gercek": {
+    "MAPE": 2.72,
+    "dengesizlik_degisim_%": -16.4
+   },
+   "B_tahmin": {
+    "MAPE": 2.82,
+    "dengesizlik_degisim_%": -13.7
+   },
+   "dengesizlik_A_mn_TL": 4528.7,
+   "dengesizlik_B_tahmin_tasarruf_mn_TL": 622.3
+  },
+  "yaz_haz_eyl": {
+   "A_takvim": {
+    "MAPE": 3.97,
+    "dengesizlik_degisim_%": 0.0
+   },
+   "B_gercek": {
+    "MAPE": 3.03,
+    "dengesizlik_degisim_%": -26.2
+   },
+   "B_tahmin": {
+    "MAPE": 3.22,
+    "dengesizlik_degisim_%": -21.9
+   },
+   "dengesizlik_A_mn_TL": 1713.0,
+   "dengesizlik_B_tahmin_tasarruf_mn_TL": 375.9
+  },
+  "sicak_gunler_yazin_en_sicak_%20": {
+   "A_takvim": {
+    "MAPE": 4.05,
+    "dengesizlik_degisim_%": 0.0
+   },
+   "B_gercek": {
+    "MAPE": 2.48,
+    "dengesizlik_degisim_%": -38.2
+   },
+   "B_tahmin": {
+    "MAPE": 2.76,
+    "dengesizlik_degisim_%": -30.9
+   },
+   "dengesizlik_A_mn_TL": 352.5,
+   "dengesizlik_B_tahmin_tasarruf_mn_TL": 108.9
+  }
+ },
+ "not": "2024 bölümü Analiz 7 ile aynı protokol; 2025 eğitimine 2024'ün tamamı ve 2025'in o haftaya kadarki kısmı girer. Türkiye geneli; dengesizlik maliyeti yaklaşık formülle."
+}

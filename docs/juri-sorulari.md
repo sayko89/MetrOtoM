@@ -161,6 +161,13 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 **40. Akıllı sayacı olmayan mesken abonesi profille uzlaştırılıyor; o zaman saatlik tahmin dengesizliği nasıl azaltır?**
 → Haklı bir soru. Resmî profil katsayıları sıcaklıkla ilişkisiz (GDZ ve ADM 2025 günlük katsayıları ile günlük sıcaklık arasında korelasyon ≈ 0) [Analiz 19]; profilli abonede uzlaştırılan saatlik tüketim "aylık okuma × profil" olduğundan sıcak günün saatlik sapması dengesizliğe doğrudan yansımıyor. Bu abonelerde katkımız ay toplamını ve abone tarafını (bildirim, fatura şoku, itiraz) iyileştirmek. Saatlik dengesizlik kazancı saatlik ölçülen abonelerde (OSOS, büyük ticarethane, sulama) geçerli ve akıllı sayaç yaygınlaştıkça büyüyor. Portföyün ne kadarının saatlik uzlaştırıldığını pilot görüşmesinde soruyoruz.
 
+
+**41. Aynı tahmin iki tarafa hizmet ediyorsa çıkarlar çatışmaz mı?**
+→ Çatışabilirdi, üç yerde önlem aldık. (1) Bildirim tüketimi değiştirince perakendecinin tahmini yanılmasın diye beklenen etkiyi pozisyondan düşüyoruz (kapalı döngü, `canli/dongu.py`); bugünkü erişimde etkisi küçük, asıl işi pilotta ölçülen tepkiyi modele geri vermek. (2) Uyarı penceresini 13–18'den 18–22'ye aldık: yazın öğleden sonra güneş yüzünden ucuz, akşam pahalı; 18–22 üç zamanlı tarifenin puantı olduğu için abonenin faturası da düşüyor, iki taraf aynı yönde kazanıyor [Analiz 21]. (3) Haftada 2 bildirim hakkını sıcak günler arasında ertesi günün fiyatı en yüksek olana harcıyoruz; bu, sıcaklığa göre seçmekten MWh başına %18 daha değerli. Tek zamanlı abonede fatura etkisi olmadığını biliyoruz; ona yıllık sınır uyarısı ve kampanya/puan.
+
+**42. Profilli mesken abonede saatlik kazanç yoksa abone bildirimi perakendeciye ne kazandırır?**
+→ Çağrı tasarrufu küçük, abartmıyoruz: iki şirket 2025'te 17.818 fatura itirazı aldı, uyarılar bunu kontrol gruplu çalışmada %15 azaltıyor; %20 erişimle yılda birkaç yüz itiraz [Analiz 22]. Asıl değer iki yerde: itirazların yaz zirvesi (ticari kalite göstergeleri EPDK'ya raporlanıyor) ve 2027'de 3.000 kWh sınırıyla tedarikçi seçebilir hale gelecek yüksek tüketimli aboneyi elde tutmak. İkisinin TL değerini pilotta şirket verisiyle ölçeceğiz. Görevli portföyün üçte ikisi mesken olduğu için bu değer küçük değil [Analiz 20].
+
 ---
 
 ## Ezberlenecek 5 cevap

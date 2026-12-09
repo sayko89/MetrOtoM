@@ -1,0 +1,42 @@
+{
+ "sirketler": {
+  "gediz": {
+   "itiraz_2025": 10510,
+   "itiraz_yaz_fazlasi_haz_eyl": 1920,
+   "thm_basvuru_2025": 72532,
+   "thm_yaz_fazlasi": 413
+  },
+  "aydem": {
+   "itiraz_2025": 7308,
+   "itiraz_yaz_fazlasi_haz_eyl": 734,
+   "thm_basvuru_2025": 60509,
+   "thm_yaz_fazlasi": 1929
+  }
+ },
+ "toplam": {
+  "itiraz_2025": 17818,
+  "itiraz_yaz_fazlasi": 2654,
+  "yaz_fazlasinin_yillik_payi_yuzde": 14.9
+ },
+ "cagri_basi_maliyet_TL_yaklasik": 38,
+ "senaryolar": {
+  "erisim_20_etki_15": {
+   "onlenen_itiraz_yil": 535,
+   "cagri_maliyeti_TL_alt_sinir": 20140
+  },
+  "erisim_20_etki_22": {
+   "onlenen_itiraz_yil": 784,
+   "cagri_maliyeti_TL_alt_sinir": 29538
+  },
+  "erisim_100_etki_15": {
+   "onlenen_itiraz_yil": 2673,
+   "cagri_maliyeti_TL_alt_sinir": 100699
+  },
+  "erisim_100_etki_22": {
+   "onlenen_itiraz_yil": 3920,
+   "cagri_maliyeti_TL_alt_sinir": 147691
+  }
+ },
+ "sonuc": "Çağrı ve itiraz tasarrufu TL olarak küçük: bildirim alan abone payı %20 iken yılda ~530–780 itiraz, çağrı maliyeti olarak on binlerce TL. Yani abone tarafının perakendeciye asıl değeri çağrı merkezi maliyeti değil. Daha büyük iki kanal var: (1) itirazlar yazın yoğunlaşıyor (2025'te yıllık itirazların ~%15'i Haziran–Eylül fazlası) ve ticari kalite göstergeleri EPDK'ya raporlanıyor; (2) 2027'de 3.000 kWh sınırıyla yüksek tüketimliye geçen mesken aboneleri tedarikçi değiştirebilir hale geliyor; fatura şokunu önceden haber vermek elde tutmayı destekler. İkisinin TL değeri ancak şirket verisiyle (müşteri kaybı, itiraz işlem maliyeti) ölçülebilir; pilot veri talebinin Öncelik 3'ü bu.",
+ "juride_soylenecek": "Abone tarafının perakendeciye değerini abartmıyoruz: çağrı tasarrufu küçük. Değer, yaz itirazı zirvesini düzleştirmek ve 2027'de tedarikçi seçebilecek yüksek tüketimli aboneyi elde tutmak; ikisini pilotta kontrol grubuyla ölçeceğiz."
+}

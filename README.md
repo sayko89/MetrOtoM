@@ -141,6 +141,8 @@ Kamp sunumu, 13 slayt, 4 dakika: [docs/MetrOtoM-sunum.pdf](docs/MetrOtoM-sunum.p
 | 11 | **Öznitelik katkısı** — Analiz 7 protokolü, öznitelik grupları kademeli eklenir · [`11`](analysis/11_oznitelik_katkisi.py) | Kazancın çoğu sıcaklığın kendisinden (−%8,2); termal gecikme ve ısı birikimi tüm dönemde ~2,4 puan ekliyor. Sıcak günlerde sade model (sıcaklık + konfor) −%22,7, tam model −%14,3 | Model sadeleştirmesi, geriye dönük testte önceden belirlenmiş protokolle |
 | 12 | **Güven aralığı** — günlük blok bootstrap, 2.000 tekrar · [`12`](analysis/12_guven_araligi.py) | Mart–Aralık −%10,1, %95 GA [−%15,3; −%4,9]; sıcak günler −%14,3 [−%24,7; −%1,6], 25 gün | Kazanç şans eseri değil; sıcak gün tahmini geniş aralıklı |
 | 13 | **Bölgesel duyarlılık** — EPİAŞ il bazlı aylık (2025) ve Türkiye saatlik (2024) · [`13`](analysis/13_bolgesel_duyarlilik.py) | Nisan → Temmuz günlük tüketim: Türkiye +%37, Ege'nin 5 ili +%48 (Manisa +%68, Muğla +%65); İzmir'de Ağustos Nisan'ın 1,54 katı, Türkiye'de 1,36 | Ege'de hava etkisi daha güçlü; kazanç pilotta segment bazında ölçülecek |
+| 14 | **Canlı modelin tahmin aralığı** — bir ayı dışarıda bırak (±7 gün tampon), test 2 gün önceki gerçek tahminle · [`aralik`](canli/aralik.py) | Canlı model MAPE %4,55; %80 hedefli bant çapraz doğrulamada gerçek tüketimin ortalama %82'sini kapsadı. Bayram ayları zayıf (Nisan %58, Haziran %46) | Sitedeki turuncu bant; bayramlar için ayrı düzeltme gerekli |
+| 15 | **Panel üretimi** — sitedeki basit model, pvlib fizik zinciriyle (Erbs, Hay-Davies, SAPM, PVWatts) karşılaştırılır · [`gunes`](canli/gunes.py) | Yıllık 1.562 kWh/kWp (pvlib 1.570; Manisa için yayımlanan ~1.550). Günlük ortalama fark %6,1; en verimli 4 saatin örtüşmesi %95. Open-Meteo ışınımı, MGM güneşlenmesinden Ångström ile hesaplanandan %17 yüksek (genel Ångström katsayıları belirsiz) | GES'li abone için panel üretimi ve pompa saati |
 
 Bütün sayılar [`results/`](results) klasöründeki JSON ve CSV dosyalarından gelir.
 
@@ -199,6 +201,20 @@ flowchart LR
 
 ---
 
+## Doğrulama testleri
+
+Sitede gösterilen hesapların her biri bir testle doğrulanır; testler herkes tarafından tekrar çalıştırılabilir:
+
+```bash
+python tests/test_et0.py     # ET₀ (Python): FAO-56 Örnek 18, Uccle 6 Temmuz → 3,88 mm/gün (FAO-56: 3,9); Ra, Rso, Rnl, Rn birebir
+node tests/test_et0.mjs      # Sitedeki JavaScript ET₀: aynı örnek, aynı sonuç
+node tests/test_panel.mjs    # Sitedeki panel modeli = Python modeli; pvlib referansıyla karşılaştırma
+python canli/aralik.py       # Tahmin aralığının çapraz kapsama testi (Analiz 14)
+python canli/gunes.py        # Panel modeli ve ışınım girdisi doğrulaması (Analiz 15)
+```
+
+Canlı modelin ağaçları tarayıcıda Python'la aynı sonucu verir (40.752,47 / 40.752,48 MWh, örnek saat).
+
 ## Çalıştırma
 
 Python 3.13 ile test edildi.
@@ -223,6 +239,8 @@ python 09_simulasyon.py            # sunum simülasyonları: sıcak hafta ve 3.0
 cd ..
 python canli/egit.py               # canlı demo modeli → docs/canli/model.json (~5 sn)
 python canli/sulama.py             # sulama–ET₀ ilişkisi → results/10_sulama_et0.json
+python canli/aralik.py              # canlı modelin %80 tahmin aralığı → results/14_tahmin_araligi.json
+python canli/gunes.py               # panel üretimi doğrulaması (pvlib gerekir) → results/15_gunes_dogrulama.json
 cd analysis
 python 11_oznitelik_katkisi.py     # öznitelik grubu katkısı, ~7 dk
 python 12_guven_araligi.py         # bootstrap güven aralığı, 11'in çıktısını kullanır
@@ -248,6 +266,8 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`analysis/09_simulasyon.py`](analysis/09_simulasyon.py) | Sunum simülasyonları: 15–21 Temmuz 2024 sıcak hafta (maliyet −%35, tek hafta) ve varsayımsal hanelerle 3.000 kWh sınırı |
 | [`canli/egit.py`](canli/egit.py) | Canlı demo modeli: takvim + hava öznitelikli XGBoost, ağaçları tarayıcı için JSON'a aktarır |
 | [`canli/sulama.py`](canli/sulama.py) | FAO-56 ET₀ ile sulama elektriği ilişkisi (Analiz 10) |
+| [`canli/aralik.py`](canli/aralik.py), [`canli/gunes.py`](canli/gunes.py) | Canlı tahmin aralığı (Analiz 14), panel üretimi doğrulaması (Analiz 15) |
+| [`tests/`](tests) | Doğrulama testleri: FAO-56 örneği, site ile Python modelinin eşitliği |
 | [`docs/index.html`](docs/index.html) | Canlı demo sitesi (GitHub Pages): perakende, abone ve yatırımcı ekranları |
 | [`docs/MetrOtoM-sunum.pdf`](docs/MetrOtoM-sunum.pdf) | Kamp sunumu, 13 slayt |
 | [`gee/kentsel_isi_adasi.js`](gee/kentsel_isi_adasi.js) | Google Earth Engine: MODIS ile kent ve kırsal gece/gündüz yüzey sıcaklığı |

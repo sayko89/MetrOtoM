@@ -1,0 +1,73 @@
+{
+ "girdi_dogrulama": {
+  "aciklama": "Open-Meteo 2025 / MGM güneşlenmesinden Ångström ile ışınım, aylık fark %",
+  "openmeteo_MJ": [
+   8.29,
+   10.87,
+   16.29,
+   20.4,
+   25.35,
+   29.43,
+   28.6,
+   25.19,
+   20.28,
+   13.43,
+   9.94,
+   7.68
+  ],
+  "mgm_angstrom_MJ": [
+   6.28,
+   9.08,
+   13.13,
+   17.09,
+   21.38,
+   24.8,
+   25.41,
+   23.1,
+   18.32,
+   12.36,
+   7.71,
+   5.45
+  ],
+  "fark_%": [
+   32.1,
+   19.8,
+   24.0,
+   19.3,
+   18.6,
+   18.7,
+   12.5,
+   9.0,
+   10.7,
+   8.6,
+   28.9,
+   41.0
+  ],
+  "yillik_fark_%": 17.2
+ },
+ "pvlib_referans_yillik_kWh_kWp": 1570.0,
+ "basit_model_yillik_kWh_kWp": 1562.0,
+ "basit_model_gunluk_ortalama_hata_%": 6.1,
+ "en_verimli_4_saat_ortusmesi_%": 95.1,
+ "site_egim_katsayilari": [
+  1.512,
+  1.362,
+  1.21,
+  1.054,
+  0.97,
+  0.921,
+  0.943,
+  1.036,
+  1.171,
+  1.324,
+  1.519,
+  1.632
+ ],
+ "varsayimlar": {
+  "egim": 30,
+  "yon": "güney",
+  "sistem_kaybi": 0.14,
+  "evirici": 0.96,
+  "gamma": -0.004
+ }
+}

@@ -261,6 +261,10 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--blInk)}
 <p id="etT">Bitki su ihtiyacı (ET₀), mm/gün</p>
 <p id="etN"></p>
 <div class="msg" id="etM">Hava tahmini bekleniyor…</div>
+<p class="lbl2" style="margin-top:16px">GES’Lİ ÇİFTÇİ · 10 kWp PANEL · YARIN</p>
+<div class="big2" id="pvV" style="font-size:clamp(32px,5vw,44px)">–</div>
+<p id="pvT">Tahmini üretim; en verimli saatler hesaplanıyor</p>
+<p style="font-size:12.5px;color:#9BD9A8;margin-top:10px">Doğrulama: ET₀ hesabı FAO-56 çözümlü örneğiyle birebir (3,9 mm/gün). Panel modeli fizik tabanlı pvlib zinciriyle günlük ortalama %6,1 farklı; yıllık 1.562 kWh/kWp, Manisa için yayımlanan ~1.550 ile uyumlu.</p>
 </div>
 </div></section>
 <section class="band" style="padding-top:8px"><div class="wrap more"><h2>Abone tarafında diğer kullanım senaryoları</h2><p>Öneri abonenin tarifesine göre değişir: tek zamanlı tarifede miktarı azaltmak, üç zamanlı tarifede saati kaydırmak, GES’li abonede güneşli saati kullanmak.</p><div class="uc"><article><div class="top"><div><h3>Üç zamanlı mesken abonesi: puanttan geceye</h3><p class="k">Kullanıcı: üç zamanlı tarifedeki bir hane · mevcut mobil uygulama</p></div><span class="bd pi">Pilotta ölçülecek</span></div><dl><dt>DURUM</dt><dd>Sıcak bir günün akşamı; çamaşır ve bulaşık makinesi genelde 18:00–21:00 arasında çalışıyor.</dd><dt>SİSTEM NE YAPAR</dt><dd>En pahalı dilim puant (17:00–22:00), en ucuz dilim gece (22:00–06:00). Ertelenebilir yükleri geceye kaydırmayı önerir.</dd></dl><q>Bugün 17:00–22:00 en pahalı dilim. Çamaşır ve bulaşık makinesini 22:00’den sonra çalıştırın.</q><dl><dt>NASIL ÖLÇÜLÜR</dt><dd>Puant dilimdeki tüketim payı, faturadaki değişim</dd></dl><p class="ds">Dayanak: Üç zamanlı tarife dilimleri (EPDK). Kaydırma miktarı ve tasarruf pilotta kontrol grubuyla ölçülecek.</p></article><article><div class="top"><div><h3>GES’li sulama abonesi: pompayı güneşe göre</h3><p class="k">Kullanıcı: tarlasında panel olan Manisalı çiftçi · mevcut mobil uygulama</p></div><span class="bd ok">Veriyle gösterildi</span></div><dl><dt>DURUM</dt><dd>Yaz. Önümüzdeki iki gün açık ve sıcak; bitkinin su ihtiyacı yüksek.</dd><dt>SİSTEM NE YAPAR</dt><dd>Hava tahmininden FAO-56 ile su ihtiyacını ve panelin en çok üreteceği saatleri hesaplar. Tarımsal sulamada mahsuplaşma saatlik olduğu için pompayı güneşli saatte çalıştırmak faturaya doğrudan yansır.</dd></dl><q>Yarın su ihtiyacı yüksek. Paneliniz 10:00–16:00 arası en yüksek üretimde; pompayı bu saatlerde çalıştırın.</q><dl><dt>NASIL ÖLÇÜLÜR</dt><dd>Şebekeden çekilen elektrik, öz tüketim oranı</dd></dl><p class="ds">Dayanak: Sulama elektriği ile ET₀ arasında r = 0,87 [Analiz 10]; Ege’nin dört ilinde sulama tüketimi Nisan → Temmuz ~6 kat [Analiz 3]. Saatlik mahsuplaşma: ticarethane ve tarımsal sulama.</p></article><article><div class="top"><div><h3>Bodrum’da bir kafe: turizm sezonu ve kıyı</h3><p class="k">Kullanıcı: ticarethane abonesi · mevcut mobil uygulama</p></div><span class="bd pi">Pilotta ölçülecek</span></div><dl><dt>DURUM</dt><dd>Haziran. Sezon açıldı, klimalar gün boyu çalışıyor; kıyıda hava iç kesimden farklı seyrediyor.</dd><dt>SİSTEM NE YAPAR</dt><dd>Ticarethane profiline ve kıyı etkisine (denizellik) göre aylık fatura tahmini çıkarır; fatura belirgin artacaksa önceden uyarır ve kullanım saatine göre öneri verir.</dd></dl><q>Bu ay faturanız geçen aya göre yaklaşık %40 yüksek gelebilir. Klimayı kapanıştan 1 saat önce kapatın.</q><dl><dt>NASIL ÖLÇÜLÜR</dt><dd>Ticarethane abonesinde fatura tahmini hatası, şikâyet sayısı</dd></dl><p class="ds">Dayanak: Ege’nin dört ilinde ticarethane tüketimi Nisan → Temmuz +%75 [Analiz 3]; Bodrum’da ısı adası yazın en zayıf (0,7°C), kışın en güçlü (1,1°C) [Analiz 6]. Bildirimdeki %40 örnektir.</p></article></div></div></section>
@@ -345,6 +349,7 @@ const W={istanbul:.45,ankara:.2,izmir:.15,manisa:.05,aydin:.05,denizli:.05,bodru
 const TATIL=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'],BIRIM=264;
 const GN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],GNU=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const AYS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const BANT=[-0.0682,0.0732],BANT_KAP=82.1;// canli/aralik.py: bir ayı dışarıda bırak, çapraz kapsama %82.1
 let mode='canli',view='perakende',sc='sicak',di=0,M=null,LIVE=null,R=[];
 const SUL=[19106,18227,20282,19600,47185,71233,110361,106585,57638,43863,22078,21240],ET=[31,42,100,105,174,236,240,209,151,70,50,29],ETN=[0.7,1.2,2.4,3.3,5.2,7.0,7.4,6.3,4.6,2.0,1.2,0.6];
 const $=id=>document.getElementById(id);
@@ -369,13 +374,21 @@ function feats(times,wx){// wx[city]={t,rh,ws,rad,cc} diziler
   const cal={hour:t.h,dow:(d.getDay()+6)%7,doy,month:t.m,holiday:TATIL.includes(md)?2:0};
   return M.features.map(k=>k in cal?cal[k]:f[k][i])});
 }
-function et0(t,rh,ws,rad,lat,doy){// FAO-56 günlük, saatlik diziden
- const tx=Math.max(...t),tn=Math.min(...t),tm=(tx+tn)/2,rhm=rh.reduce((a,b)=>a+b,0)/rh.length,u2=ws.reduce((a,b)=>a+b,0)/ws.length/3.6*4.87/Math.log(67.8*10-5.42),rs=rad.reduce((a,b)=>a+b,0)*0.0036;
- const z=50,P=101.3*((293-0.0065*z)/293)**5.26,g=0.000665*P,es=T=>0.6108*Math.exp(17.27*T/(T+237.3)),es_=(es(tx)+es(tn))/2,ea=es_*rhm/100,D=4098*es(tm)/(tm+237.3)**2;
+function et0Gun(tx,tn,ea,u2,rs,lat,doy,z){// FAO-56 Denklem 6; doğrulama: tests/test_et0.mjs (FAO-56 Örnek 18 → 3,9 mm/gün)
+ const tm=(tx+tn)/2,P=101.3*((293-0.0065*z)/293)**5.26,g=0.000665*P,es=T=>0.6108*Math.exp(17.27*T/(T+237.3)),es_=(es(tx)+es(tn))/2,D=4098*es(tm)/(tm+237.3)**2;
  const ph=lat*Math.PI/180,dr=1+0.033*Math.cos(2*Math.PI*doy/365),dl=0.409*Math.sin(2*Math.PI*doy/365-1.39),w=Math.acos(-Math.tan(ph)*Math.tan(dl));
  const Ra=24*60/Math.PI*0.082*dr*(w*Math.sin(ph)*Math.sin(dl)+Math.cos(ph)*Math.cos(dl)*Math.sin(w)),Rso=(0.75+2e-5*z)*Ra;
  const Rnl=4.903e-9*(((tx+273.16)**4+(tn+273.16)**4)/2)*(0.34-0.14*Math.sqrt(ea))*(1.35*Math.min(1,Math.max(0.3,rs/Rso))-0.35),Rn=0.77*rs-Rnl;
  return Math.max(0,(0.408*D*Rn+g*900/(tm+273)*u2*(es_-ea))/(D+g*(1+0.34*u2)));
+}
+function et0(t,rh,ws,rad,lat,doy){// saatlik diziden günlük
+ const tx=Math.max(...t),tn=Math.min(...t),rhm=rh.reduce((a,b)=>a+b,0)/rh.length,u2=ws.reduce((a,b)=>a+b,0)/ws.length/3.6*4.87/Math.log(67.8*10-5.42),rs=rad.reduce((a,b)=>a+b,0)*0.0036;
+ const es=T=>0.6108*Math.exp(17.27*T/(T+237.3)),ea=(es(tx)+es(tn))/2*rhm/100;
+ return et0Gun(tx,tn,ea,u2,rs,lat,doy,50);
+}
+const KEGIM=[1.512, 1.362, 1.21, 1.054, 0.97, 0.921, 0.943, 1.036, 1.171, 1.324, 1.519, 1.632];// 30° güneye eğik panel, aylık eğik/yatay ışınım oranı (canli/gunes.py, pvlib Hay-Davies)
+function panel(rad,t,ay,kwp){// saatlik kWh; doğrulama: pvlib'e göre günlük ortalama hata %6,1, yıllık fark %0,5
+ return rad.map((g,i)=>{const gp=g*KEGIM[ay-1],tc=t[i]+gp*(45-20)/800;return Math.max(0,kwp*gp/1000*(1-0.004*(tc-25))*(1-0.14)*0.96)});
 }
 function statik(){
  const mx=Math.max(...HANE);$('mbars').innerHTML=HANE.map((k,i)=>`<div class="${i===6||i===7?'pk':''}" style="height:${k/mx*100}%" title="${AYS[i]}: ${k} kWh"></div>`).join('');
@@ -397,7 +410,8 @@ async function loadLive(){
   LIVE={at:now,rows:times.slice(i0,i0+48).map((t,j)=>{const i=i0+j;return {t,A:A[i],B:B[i],y:null,iz:wx.izmir.t[i],izN:nx.izmir.t[i],cA:Math.abs(B[i]-A[i])*BIRIM,cB:0}})};
   const yi=times.map((t,i)=>i).filter(i=>times[i].dt.getDate()===new Date(now.getTime()+864e5).getDate()&&times[i].dt>now);
   if(yi.length>=20){const m=wx.manisa,pick=a=>yi.map(i=>a[i]),t1=times[yi[0]],doy=Math.floor((new Date(t1.y,t1.m-1,t1.d)-new Date(t1.y,0,1))/864e5)+1;
-   LIVE.et={v:et0(pick(m.t),pick(m.rh),pick(m.ws),pick(m.rad),38.63,doy),n:ETN[t1.m-1],t:t1}}
+   const pv=panel(pick(m.rad),pick(m.t),t1.m,10),top=yi.map((i,j)=>[times[i].h,pv[j]]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(a=>a[0]).sort((a,b)=>a-b);
+   LIVE.et={v:et0(pick(m.t),pick(m.rh),pick(m.ws),pick(m.rad),38.63,doy),n:ETN[t1.m-1],t:t1,pv:pv.reduce((a,b)=>a+b,0),pvH:[top[0]-1,top[top.length-1]]}}
   render();
  }catch(e){$('status').innerHTML='Canlı tahmin şu an alınamadı (internet bağlantısı ya da hava servisi). <b>Geçmişte doğrula</b> sekmesi çalışır durumda.';LIVE=null;render()}
 }
@@ -409,7 +423,7 @@ function btns(){
 function ranges(R){const out=[];let cur=null;R.forEach((r,i)=>{if(r.risk&&cur&&cur.dir===r.dir&&cur.e===i-1){cur.e=i}else if(r.risk){cur={s:i,e:i,dir:r.dir};out.push(cur)}else cur=null});return out}
 function draw(){
  const s=$('svg'),W_=s.clientWidth,H=s.clientHeight;if(!W_||!R.length)return;const W=W_;
- const pl=W<520?34:48,pr=10,pt=10,pb=30,vals=R.flatMap(r=>r.y==null?[r.A,r.B]:[r.y,r.A,r.B]);
+ const pl=W<520?34:48,pr=10,pt=10,pb=30,vals=R.flatMap(r=>r.y==null?[r.A,r.B*(1+BANT[0]),r.B*(1+BANT[1])]:[r.y,r.A,r.B]);
  let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.1||1000;lo-=pad;hi+=pad;
  const n=R.length-1,x=i=>pl+(W-pl-pr)*i/n,y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo)),bw=(W-pl-pr)/n;
  let g='';
@@ -418,6 +432,7 @@ function draw(){
  g+=`<text x="${pl+6}" y="${pt+14}" font-size="12" fill="var(--mute)">GWh</text>`;
  R.forEach((r,i)=>{if(r.t.h%6||(W<520&&r.t.h%12)||(W<520&&i>n-4))return;g+=`<text x="${x(i)}" y="${H-10}" text-anchor="${i>n-3?'end':i<2?'start':'middle'}" font-size="12" fill="var(--mute)">${r.t.h===0?GN[r.t.dt.getDay()]+' ':''}${hh(r.t.h)}</text>`;if(r.t.h===0&&i)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="2 4"/>`});
  const path=k=>R.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(r[k]).toFixed(1)).join(' ');
+ if(R[0].y==null){const up=R.map((r,i)=>x(i).toFixed(1)+' '+y(r.B*(1+BANT[1])).toFixed(1)),dn=R.map((r,i)=>x(i).toFixed(1)+' '+y(r.B*(1+BANT[0])).toFixed(1)).reverse();g+=`<path d="M${up.join(' L')} L${dn.join(' L')} Z" fill="rgba(235,104,52,.13)" stroke="none"/>`}
  if(R[0].y!=null)g+=`<path d="${path('y')}" fill="none" stroke="var(--gr)" stroke-width="2.5"/>`;
  g+=`<path d="${path('A')}" fill="none" stroke="#2A78D6" stroke-width="2" stroke-dasharray="6 5"/><path d="${path('B')}" fill="none" stroke="#EB6834" stroke-width="2.5"/>`;
  g+=`<line id="cross" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-width="1" opacity="0"/><rect id="hit" x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent"/>`;
@@ -425,7 +440,7 @@ function draw(){
  const tip=$('tip'),cr=$('cross');
  const mv=e=>{const b=s.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-b.left;const i=Math.max(0,Math.min(n,Math.round((px-pl)/(W-pl-pr)*n)));const r=R[i];
   cr.setAttribute('x1',x(i));cr.setAttribute('x2',x(i));cr.setAttribute('opacity',.5);
-  tip.innerHTML=`<b>${GNU[r.t.dt.getDay()]} ${hh(r.t.h)}</b>${r.risk?' · riskli saat':''}<br>`+(r.y!=null?`Gerçekleşen: ${nf(r.y/1000)} GWh<br>Hava girdisiz: ${nf(r.A/1000)} GWh<br>`:`Normal havada: ${nf(r.A/1000)} GWh<br>`)+`MetrOtoM: ${nf(r.B/1000)} GWh<br>İzmir: ${nf(r.iz)}°C`+(r.izN!=null?` (normali ${nf(r.izN)}°C)`:'');
+  tip.innerHTML=`<b>${GNU[r.t.dt.getDay()]} ${hh(r.t.h)}</b>${r.risk?' · riskli saat':''}<br>`+(r.y!=null?`Gerçekleşen: ${nf(r.y/1000)} GWh<br>Hava girdisiz: ${nf(r.A/1000)} GWh<br>`:`Normal havada: ${nf(r.A/1000)} GWh<br>`)+`MetrOtoM: ${nf(r.B/1000)} GWh`+(r.y==null?` (%80 aralık ${nf(r.B*(1+BANT[0])/1000)}–${nf(r.B*(1+BANT[1])/1000)})`:'')+`<br>İzmir: ${nf(r.iz)}°C`+(r.izN!=null?` (normali ${nf(r.izN)}°C)`:'');
   tip.style.opacity=1;const tw=tip.offsetWidth;tip.style.left=Math.min(W-tw-4,Math.max(4,x(i)+12-(x(i)>W/2?tw+24:0)))+'px';tip.style.top='8px'};
  const hit=$('hit');hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});hit.addEventListener('mouseleave',()=>{tip.style.opacity=0;cr.setAttribute('opacity',0)});
 }
@@ -449,6 +464,7 @@ function etRender(){
  if(!LIVE||!LIVE.et){$('etM').textContent=LIVE===null?'Canlı tahmin alınamadı.':'Hava tahmini bekleniyor…';return}
  const e=LIVE.et,su=e.v*0.85*10;$('etV').textContent=nf(e.v)+' mm';$('etT').textContent=`Bitki su ihtiyacı (ET₀), ${e.t.d} ${AYS[e.t.m-1]} ${GNU[e.t.dt.getDay()]}`;
  $('etN').textContent=`Bu ayın normali: ${nf(e.n)} mm/gün (2025)`;
+ $('pvV').textContent=nf(e.pv,0)+' kWh';$('pvT').textContent=`En verimli saatler ${hh(e.pvH[0])}–${hh(e.pvH[1])}: pompa bu aralıkta çalışırsa şebekeden çekilen elektrik azalır (tarımsal sulamada mahsuplaşma saatlik).`;
  $('etM').innerHTML=e.v<1.5?`Bu mevsimde bitkinin su ihtiyacı düşük: 10 dekar bağ için yaklaşık ${nf(su,0)} m³. Sulamaya gerek olmayabilir; yazın bu değer 7 mm’yi aşar ve uyarı her gün gelir.`:`Yarın 10 dekar bağ için yaklaşık <b>${nf(su,0)} m³</b> su gerekir. Pompayı 22:00–06:00 arasında çalıştırın; gece tarifesi daha ucuz (çatı GES’iniz varsa güneşli öğle saatleri).`;
 }
 function render(){
@@ -457,12 +473,12 @@ function render(){
  etRender();
  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
  const g=mode==='gecmis';$('ctrlSec').hidden=!g;$('weekSec').hidden=!g;$('et').style.opacity=g?.55:1;
- $('legend').innerHTML=(g?'<span><i style="border-color:var(--gr)"></i>Gerçekleşen tüketim</span><span><i style="border-color:var(--bl);border-top-style:dashed"></i>Hava girdisiz tahmin</span>':'<span><i style="border-color:var(--bl);border-top-style:dashed"></i>Normal hava olsaydı</span>')+'<span><i style="border-color:var(--or)"></i>MetrOtoM tahmini</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.18)"></i>Riskli saat</span>';
+ $('legend').innerHTML=(g?'<span><i style="border-color:var(--gr)"></i>Gerçekleşen tüketim</span><span><i style="border-color:var(--bl);border-top-style:dashed"></i>Hava girdisiz tahmin</span>':'<span><i style="border-color:var(--bl);border-top-style:dashed"></i>Normal hava olsaydı</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.13);outline:1px solid rgba(235,104,52,.4)"></i>%80 tahmin aralığı</span>')+'<span><i style="border-color:var(--or)"></i>MetrOtoM tahmini</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.18)"></i>Riskli saat</span>';
  if(g){btns();R=rowsGecmis();$('stamp').textContent='2024 · geriye dönük';$('status').textContent='O gün 2 gün önceden yayımlanmış gerçek hava tahminiyle yapılan ön test; gri çizgi gerçekleşen tüketim.'}
  else{if(!LIVE){R=[];$('svg').innerHTML='';['kRisk','kA','kB'].forEach(k=>$(k).textContent='–');$('riskTxt').textContent='';return}
   R=LIVE.rows;const a=LIVE.at;$('stamp').textContent=`Canlı · ${a.getDate()} ${AYS[a.getMonth()]} ${String(a.getHours()).padStart(2,'0')}:${String(a.getMinutes()).padStart(2,'0')}`;
   const tot=R.reduce((s,r)=>s+r.B-r.A,0)/R.reduce((s,r)=>s+r.A,0)*100;
-  $('status').innerHTML=(Math.abs(tot)<0.5?'Önümüzdeki 48 saatte hava mevsim normallerine yakın; Türkiye tüketimine toplam etkisi %0,5’in altında.':`Önümüzdeki 48 saatte hava, Türkiye tüketimini normale göre <b>${sgn(tot)}</b> ${tot>=0?'yukarı':'aşağı'} itiyor.`)+' Kaynak: Open-Meteo güncel tahmini.'}
+  $('status').innerHTML=(Math.abs(tot)<0.5?'Önümüzdeki 48 saatte hava mevsim normallerine yakın; Türkiye tüketimine toplam etkisi %0,5’in altında.':`Önümüzdeki 48 saatte hava, Türkiye tüketimini normale göre <b>${sgn(tot)}</b> ${tot>=0?'yukarı':'aşağı'} itiyor.`)+` Turuncu bant %80 tahmin aralığı: modelin görmediği aylarda 2 gün önceki gerçek tahminlerle test edildi, gerçek tüketimin ortalama %${nf(BANT_KAP,0)}’ini kapsadı (bayram ayları daha zayıf). Kaynak: Open-Meteo güncel tahmini.`}
  R.forEach(r=>{r.risk=Math.abs(r.B-r.A)/r.A>0.03;r.dir=r.B>r.A?1:-1});
  const nR=R.filter(r=>r.risk).length;$('kRisk').textContent=nR+' / 48';
  if(g){const sA=R.reduce((a,r)=>a+r.cA,0),sB=R.reduce((a,r)=>a+r.cB,0),ch=(sB/sA-1)*100;

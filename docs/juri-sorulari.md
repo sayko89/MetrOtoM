@@ -168,6 +168,10 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 **42. Profilli mesken abonede saatlik kazanç yoksa abone bildirimi perakendeciye ne kazandırır?**
 → Çağrı tasarrufu küçük, abartmıyoruz: iki şirket 2025'te 17.818 fatura itirazı aldı, uyarılar bunu kontrol gruplu çalışmada %15 azaltıyor; %20 erişimle yılda birkaç yüz itiraz [Analiz 22]. Asıl değer iki yerde: itirazların yaz zirvesi (ticari kalite göstergeleri EPDK'ya raporlanıyor) ve 2027'de 3.000 kWh sınırıyla tedarikçi seçebilir hale gelecek yüksek tüketimli aboneyi elde tutmak. İkisinin TL değerini pilotta şirket verisiyle ölçeceğiz. Görevli portföyün üçte ikisi mesken olduğu için bu değer küçük değil [Analiz 20].
 
+
+**43. Bildirimler tüketim davranışını gerçekten değiştirir mi, abone bildirim yorgunluğuna düşmez mi?**
+→ Etkiyi ihtiyatlı varsaydık: abonelerin yalnız %3'ü uyup akşam tüketimini %5–8 azaltsa (ortalama %0,15–0,24; literatürde uyarı alan tüm hanelerde ölçülen etki %3,8), yazın 37 bildirim gününde 348–556 MWh daha az tüketim, abonelerin faturasında yılda 1,1–2,2 mn TL ve 80–118 önlenen fatura itirazı çıkıyor [Analiz 23]. Perakendeciye doğrudan fiyat değerini küçük bulduk ve öyle söylüyoruz. Yorgunluk için sabit kota yerine dinamik bütçe kurduk: risk eşiği aşılmadıkça bildirim yok, aynı gerekçeyle 48 saat bekleme, üç sessiz uyarıdan sonra ay sonuna kadar yalnız özet. 92 günlük gerçek 2024 yazında ve iki sıcak dalgalı stres testinde, %95 standart + %5 OSOS sayaçlı 1.000 abonede bildirimler %69–72 azaldı, uyan abonelerin sıcak bloklarının %99–100'ü yine yakalandı [Analiz 24]. 1 Ocak 2027'den itibaren mesken son kaynak limiti yıllık 3.000 kWh (EPDK, 30 Ekim 2026); %70 olasılık eşiği bu sınırı aşacak aboneleri yaz içinde yakalayamadığı için eşiği %50 yaptık, gerçek 2024 senaryosunda hepsi yaz sonuna 72 gün kala ve yanlış alarmsız uyarıldı. Aboneler sentetik; etkileşim ve tepki oranları pilotta ölçülecek.
+
 ---
 
 ## Ezberlenecek 5 cevap

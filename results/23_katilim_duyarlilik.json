@@ -1,0 +1,70 @@
+{
+ "girdiler": {
+  "bildirim_gunu": 37,
+  "pencere": "18:00–22:00",
+  "bildirim_gunlerinde_pencere_enerjisi_MWh": 231827,
+  "tepki_araligi": [
+   0.05,
+   0.08
+  ],
+  "TL_kWh": [
+   3.238,
+   3.92
+  ],
+  "perakendeci_TL_MWh": 495.8,
+  "saatlik_uzlastirma_payi_mesken": 0.05,
+  "itiraz_2025": 17818,
+  "itiraz_etkisi": [
+   0.15,
+   0.22
+  ]
+ },
+ "senaryolar": [
+  {
+   "senaryo": "Kötümser",
+   "katilim": 0.01,
+   "azalan_MWh_min": 115.9,
+   "azalan_MWh_max": 185.5,
+   "tasarruf_TL_min": 375329,
+   "tasarruf_TL_max": 727011,
+   "pik_MW_max": 1.25,
+   "itiraz_min": 27,
+   "itiraz_max": 39,
+   "perakendeci_TL_max": 4598
+  },
+  {
+   "senaryo": "Gerçekçi",
+   "katilim": 0.03,
+   "azalan_MWh_min": 347.7,
+   "azalan_MWh_max": 556.4,
+   "tasarruf_TL_min": 1125986,
+   "tasarruf_TL_max": 2181032,
+   "pik_MW_max": 3.76,
+   "itiraz_min": 80,
+   "itiraz_max": 118,
+   "perakendeci_TL_max": 13793
+  },
+  {
+   "senaryo": "İyimser",
+   "katilim": 0.06,
+   "azalan_MWh_min": 695.5,
+   "azalan_MWh_max": 1112.8,
+   "tasarruf_TL_min": 2251971,
+   "tasarruf_TL_max": 4362064,
+   "pik_MW_max": 7.52,
+   "itiraz_min": 160,
+   "itiraz_max": 235,
+   "perakendeci_TL_max": 27586
+  }
+ ],
+ "manset_gercekci": {
+  "abone_tasarrufu_mn_TL": 1.7,
+  "onlenen_itiraz": [
+   80,
+   118
+  ],
+  "pik_dusus_MW": 3.76
+ },
+ "sonuc": "Katılım %3 iken yazın 37 bildirim gününde yaklaşık 348–556 MWh daha az tüketiliyor; bu abonelerin faturasında yılda ~1,7 mn TL. Perakendeciye doğrudan fiyat değeri küçük (yalnız saatlik ölçülen mesken payı: en fazla 13.793 TL); önlenen itiraz yılda 80–118. Pik düşüşü bölge ölçeğinde birkaç MW: bu katılımda şebeke etkisi iddia etmiyoruz.",
+ "not": "Değerler katılım ve tepkiyle doğrusal ölçeklenir. Abone tasarrufu üst sınırdır (tüketim azaltma varsayımı; geceye kaydırmada tek zamanlı abonenin faturası değişmez)."
+}

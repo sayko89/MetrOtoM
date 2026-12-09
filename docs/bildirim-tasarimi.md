@@ -38,7 +38,7 @@ Hakem görüşü (9 Aralık 2026): mobil bildirimlerin abonede gerçek bir tasar
 | # | İlke | Uygulama | Dayanak |
 |---|---|---|---|
 | 1 | Yalnız risk günlerinde | Hava etkisi tüketimi ±%3'ten fazla oynattığında ya da abone 3.000 kWh sınırına yaklaştığında | [4] |
-| 2 | Haftada en fazla 2, aynı dalga için tek | Yaz yoğunluğunda bile; iki hak, sıcak günler arasında ertesi günün fiyatı en yüksek olana harcanır | [1], [3], Analiz 21 |
+| 2 | Dinamik bütçe (sabit kota yerine) | Risk eşiği aşılınca gönder; aynı gerekçeyle 48 saat bekle; üst üste 3 uyarıya etkileşim yoksa ay sonuna kadar yalnız özet. Sabit haftada-2 kotası uzun sıcak dönemde biter (gerçek 2024'te uyan abonelerin sıcak bloklarının %9'u kaçtı); dinamik bütçe bildirimleri %69–72 azaltıp blokların %99–100'ünü yakalıyor. SKTT uyarısında olasılık eşiği %50 | [1], [3], Analiz 21, 24 |
 | 3 | Bir gün önce, tek eylem, akşam penceresi | Uyarı 18:00–22:00 için; tek zamanlıda miktarı azaltmak, üç zamanlıda puanttan geceye kaydırmak, GES'li abonede güneşli saat | [4], [5], Analiz 21 |
 | 4 | Sayısal karşılık | Her bildirimde kWh; pilotta şirketin tarife verisiyle TL tasarruf tutarı; yalnız çağrı yok | [3] |
 | 5 | Hedefleme | Yüksek tüketimli, sıcağa duyarlı, sınıra yakın, ısı adasındaki aboneler önce | [1], [6] |

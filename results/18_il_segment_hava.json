@@ -1,0 +1,203 @@
+{
+ "izmir": {
+  "mesken": {
+   "egitim_R2_log": 0.74,
+   "test_2026_MAPE_hava": 9.3,
+   "test_2026_MAPE_mevsimsel_naif": 6.1,
+   "test_2026_MAPE_naif_arti_hava": 10.2,
+   "test_2026_yaz_MAPE_hava": 10.0,
+   "test_2026_yaz_MAPE_naif_arti_hava": 17.9,
+   "test_2026_yaz_MAPE_naif": 7.1,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 22.0,
+   "yillik_tepe_dip_orani_2025": 1.88
+  },
+  "ticarethane": {
+   "egitim_R2_log": 0.85,
+   "test_2026_MAPE_hava": 4.8,
+   "test_2026_MAPE_mevsimsel_naif": 4.8,
+   "test_2026_MAPE_naif_arti_hava": 4.9,
+   "test_2026_yaz_MAPE_hava": 5.5,
+   "test_2026_yaz_MAPE_naif_arti_hava": 6.8,
+   "test_2026_yaz_MAPE_naif": 4.6,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 17.7,
+   "yillik_tepe_dip_orani_2025": 1.61
+  },
+  "tarimsal_sulama": {
+   "egitim_R2_log": 0.82,
+   "test_2026_MAPE_hava": 27.4,
+   "test_2026_MAPE_mevsimsel_naif": 25.9,
+   "test_2026_MAPE_naif_arti_hava": 26.0,
+   "test_2026_yaz_MAPE_hava": 23.8,
+   "test_2026_yaz_MAPE_naif_arti_hava": 19.4,
+   "test_2026_yaz_MAPE_naif": 20.7,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 32.8,
+   "yillik_tepe_dip_orani_2025": 6.05,
+   "her_100_mm_su_acigi_icin_degisim_yuzde": 49.5
+  }
+ },
+ "manisa": {
+  "mesken": {
+   "egitim_R2_log": 0.75,
+   "test_2026_MAPE_hava": 7.6,
+   "test_2026_MAPE_mevsimsel_naif": 8.1,
+   "test_2026_MAPE_naif_arti_hava": 10.3,
+   "test_2026_yaz_MAPE_hava": 6.9,
+   "test_2026_yaz_MAPE_naif_arti_hava": 16.1,
+   "test_2026_yaz_MAPE_naif": 8.6,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 14.9,
+   "yillik_tepe_dip_orani_2025": 1.57
+  },
+  "ticarethane": {
+   "egitim_R2_log": 0.53,
+   "test_2026_MAPE_hava": 8.7,
+   "test_2026_MAPE_mevsimsel_naif": 8.4,
+   "test_2026_MAPE_naif_arti_hava": 7.4,
+   "test_2026_yaz_MAPE_hava": 6.2,
+   "test_2026_yaz_MAPE_naif_arti_hava": 7.1,
+   "test_2026_yaz_MAPE_naif": 5.8,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 16.2,
+   "yillik_tepe_dip_orani_2025": 1.53
+  },
+  "tarimsal_sulama": {
+   "egitim_R2_log": 0.86,
+   "test_2026_MAPE_hava": 33.4,
+   "test_2026_MAPE_mevsimsel_naif": 56.1,
+   "test_2026_MAPE_naif_arti_hava": 50.5,
+   "test_2026_yaz_MAPE_hava": 31.8,
+   "test_2026_yaz_MAPE_naif_arti_hava": 38.9,
+   "test_2026_yaz_MAPE_naif": 39.3,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 20.5,
+   "yillik_tepe_dip_orani_2025": 11.18,
+   "her_100_mm_su_acigi_icin_degisim_yuzde": 112.0
+  }
+ },
+ "aydin": {
+  "mesken": {
+   "egitim_R2_log": 0.8,
+   "test_2026_MAPE_hava": 8.9,
+   "test_2026_MAPE_mevsimsel_naif": 5.6,
+   "test_2026_MAPE_naif_arti_hava": 7.3,
+   "test_2026_yaz_MAPE_hava": 9.7,
+   "test_2026_yaz_MAPE_naif_arti_hava": 10.1,
+   "test_2026_yaz_MAPE_naif": 5.7,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 22.0,
+   "yillik_tepe_dip_orani_2025": 1.97
+  },
+  "ticarethane": {
+   "egitim_R2_log": 0.91,
+   "test_2026_MAPE_hava": 6.8,
+   "test_2026_MAPE_mevsimsel_naif": 4.8,
+   "test_2026_MAPE_naif_arti_hava": 5.8,
+   "test_2026_yaz_MAPE_hava": 8.8,
+   "test_2026_yaz_MAPE_naif_arti_hava": 7.0,
+   "test_2026_yaz_MAPE_naif": 3.9,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 19.4,
+   "yillik_tepe_dip_orani_2025": 1.89
+  },
+  "tarimsal_sulama": {
+   "egitim_R2_log": 0.95,
+   "test_2026_MAPE_hava": 39.2,
+   "test_2026_MAPE_mevsimsel_naif": 52.4,
+   "test_2026_MAPE_naif_arti_hava": 46.3,
+   "test_2026_yaz_MAPE_hava": 62.4,
+   "test_2026_yaz_MAPE_naif_arti_hava": 89.4,
+   "test_2026_yaz_MAPE_naif": 100.6,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 25.1,
+   "yillik_tepe_dip_orani_2025": 5.01,
+   "her_100_mm_su_acigi_icin_degisim_yuzde": 53.9
+  }
+ },
+ "denizli": {
+  "mesken": {
+   "egitim_R2_log": 0.75,
+   "test_2026_MAPE_hava": 6.1,
+   "test_2026_MAPE_mevsimsel_naif": 5.6,
+   "test_2026_MAPE_naif_arti_hava": 6.7,
+   "test_2026_yaz_MAPE_hava": 6.2,
+   "test_2026_yaz_MAPE_naif_arti_hava": 9.7,
+   "test_2026_yaz_MAPE_naif": 6.6,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 9.6,
+   "yillik_tepe_dip_orani_2025": 1.5
+  },
+  "ticarethane": {
+   "egitim_R2_log": 0.86,
+   "test_2026_MAPE_hava": 4.6,
+   "test_2026_MAPE_mevsimsel_naif": 4.7,
+   "test_2026_MAPE_naif_arti_hava": 4.1,
+   "test_2026_yaz_MAPE_hava": 2.6,
+   "test_2026_yaz_MAPE_naif_arti_hava": 4.5,
+   "test_2026_yaz_MAPE_naif": 5.5,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 11.9,
+   "yillik_tepe_dip_orani_2025": 1.47
+  },
+  "tarimsal_sulama": {
+   "egitim_R2_log": 0.94,
+   "test_2026_MAPE_hava": 33.4,
+   "test_2026_MAPE_mevsimsel_naif": 30.8,
+   "test_2026_MAPE_naif_arti_hava": 28.2,
+   "test_2026_yaz_MAPE_hava": 40.7,
+   "test_2026_yaz_MAPE_naif_arti_hava": 24.5,
+   "test_2026_yaz_MAPE_naif": 38.6,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 73.3,
+   "yillik_tepe_dip_orani_2025": 11.68,
+   "her_100_mm_su_acigi_icin_degisim_yuzde": 31.4
+  }
+ },
+ "mugla": {
+  "mesken": {
+   "egitim_R2_log": 0.8,
+   "test_2026_MAPE_hava": 10.6,
+   "test_2026_MAPE_mevsimsel_naif": 7.1,
+   "test_2026_MAPE_naif_arti_hava": 8.0,
+   "test_2026_yaz_MAPE_hava": 7.6,
+   "test_2026_yaz_MAPE_naif_arti_hava": 9.6,
+   "test_2026_yaz_MAPE_naif": 6.2,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 27.8,
+   "yillik_tepe_dip_orani_2025": 1.94
+  },
+  "ticarethane": {
+   "egitim_R2_log": 0.9,
+   "test_2026_MAPE_hava": 7.7,
+   "test_2026_MAPE_mevsimsel_naif": 4.5,
+   "test_2026_MAPE_naif_arti_hava": 5.8,
+   "test_2026_yaz_MAPE_hava": 7.3,
+   "test_2026_yaz_MAPE_naif_arti_hava": 6.8,
+   "test_2026_yaz_MAPE_naif": 3.4,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 34.1,
+   "yillik_tepe_dip_orani_2025": 2.72
+  },
+  "tarimsal_sulama": {
+   "egitim_R2_log": 0.85,
+   "test_2026_MAPE_hava": 26.6,
+   "test_2026_MAPE_mevsimsel_naif": 18.5,
+   "test_2026_MAPE_naif_arti_hava": 21.8,
+   "test_2026_yaz_MAPE_hava": 57.3,
+   "test_2026_yaz_MAPE_naif_arti_hava": 34.3,
+   "test_2026_yaz_MAPE_naif": 34.5,
+   "her_100_CDD_icin_tuketim_degisimi_yuzde": 39.0,
+   "yillik_tepe_dip_orani_2025": 3.03,
+   "her_100_mm_su_acigi_icin_degisim_yuzde": -1.4
+  }
+ },
+ "ozet": {
+  "hava_naiften_iyi_oldugu_il_segment": "4/15",
+  "yaz_aylarinda_hava_naiften_iyi": "5/15",
+  "naif_arti_hava_naiften_iyi": "5/15",
+  "yazda_naif_arti_hava_naiften_iyi": "6/15",
+  "medyan_MAPE_naif_arti_hava": 8.0,
+  "medyan_yaz_MAPE_naif": 6.6,
+  "medyan_yaz_MAPE_naif_arti_hava": 10.1,
+  "medyan_MAPE_hava": 8.9,
+  "medyan_MAPE_naif": 7.1,
+  "2026_yazi_2025e_gore_CDD_degisimi_yuzde": {
+   "izmir": -12.0,
+   "manisa": -21.0,
+   "aydin": -19.0,
+   "denizli": -18.0,
+   "mugla": -9.0
+  },
+  "sonuc": "Aylık ve il düzeyindeki faturalanan veride 'geçen yılın aynı ayı' çok güçlü bir taban; hava bilgisi onu 15 il-segmentin yalnız 5'inde geçiyor (çoğu tarımsal sulama ve ticarethane). Mesken: 2026 yazı 2025'ten %9–21 daha az soğutma derece-günü aldı ama İzmir'de Temmuz 2026 mesken tüketimi Temmuz 2025'ten %4 yüksek; aylık faturalanan seride hava dışı etkiler (Nisan 2026 tarife artışı, abone sayısı, okuma takvimi) baskın. İlk denemede (mesken için aynı ayın havası) naif+hava medyan MAPE 7,4 idi; iki ay ortalaması bunu iyileştirmedi.",
+  "ne_anlama_geliyor": "Ürünümüzün değeri aylık toplamı tahmin etmekte değil: sıcak dalgasının hangi gün ve saatte geleceğini 48 saat önceden söylemekte. Bunu kanıtlamak için saatlik/günlük sayaç verisi gerekiyor; pilot veri talebinin gerekçesi bu.",
+  "not": "Tarımsal sulamada ekim deseni, su tahsisi ve tarife grubundaki değişiklikler havadan bağımsızdır; 10 aylık test, küçük örneklem."
+ }
+}

@@ -134,7 +134,7 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 → Önce Aydem ve Gediz Perakende'de pilot. Sonra piyasadaki tüm perakende tedarikçiler, çünkü hepsi aynı dengesizlik riskini taşıyor. Gelir modeli (varsayım): abone sayısına göre fiyatlanan yıllık yazılım lisansı.
 
 **30b. Şirkete ne kazandırır, rakam verebilir misiniz?**
-→ Kaba bir tahmin, varsayım olarak: gerçek hava tahminiyle yaptığımız testte yaklaşık dengesizlik maliyeti MWh başına 16,1 TL'den 14,5 TL'ye indi (2024 fiyatları). Bunu İzmir'de serbest tüketici olmayan abonelerin 2025 tüketimine (7,9 TWh) uygularsak yalnız İzmir için yılda yaklaşık 13 milyon TL [8]. Bölge bazlı hata Türkiye genelinden yüksek olacağı için temkinli bir tahmin olduğunu düşünüyoruz; çağrı ve müşteri kaybı kazancı buna dahil değil. Gerçek değeri pilotta ölçeceğiz.
+→ Aralık olarak, varsayım: gerçek hava tahminiyle iki yıllık testte yaklaşık dengesizlik maliyeti MWh başına 1,77 TL azaldı (2025, Türkiye geneli) [27]. Aydem + Gediz'in görevli portföyü 16,7 TWh. Bütün portföy kazanırsa yılda 29,6 mn TL; meskenin çoğu profille uzlaştırıldığı için yalnız saatlik ölçülebilecek hacim (ticarethane ve sulama, 5 TWh) kazanırsa en fazla 8,8 mn TL [30]. Lisansımız (4,7 mn TL) bunun %16'sı ile %54'ü arası; alt uçta fiyatı sonuca bağlarız. Çağrı, itiraz ve müşteri kaybı kazancı buna dahil değil. Hangi uçta olduğumuzu pilotta ölçeceğiz.
 
 **31. Piyasada talep tahmini yapan çözümler zaten yok mu?**
 → Var. Bizim farkımız üç şey: (1) meteoroloji uzmanlığıyla kurulan girdiler (termal gecikme, ısı adası, kıyı etkisi, ET₀), (2) aynı tahmini hem tedarikçiye hem aboneye çevirmek, (3) hava ile müşteri kaybını birbirine bağlamak.

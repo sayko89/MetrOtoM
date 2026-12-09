@@ -62,6 +62,6 @@ Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarı
 ## Veriyi aldığımızda ilk işler
 
 - Saatlik ön testi Ege portföyü üzerinde tekrarlamak ve gerçek dengesizlik maliyetiyle tasarrufu ölçmek.
-- Kaba kazanç tahminini (≈13 milyon TL/yıl, yalnız İzmir, **varsayım**) gerçek veriyle güncellemek.
+- Kaba kazanç aralığını (Aydem + Gediz 8,8–29,6 mn TL/yıl, **varsayım**, Analiz 30) gerçek veriyle daraltmak: saatlik uzlaştırılan hacmin payı alt sınırı, profilli meskende aylık hacim tahmininin değeri üst sınırı belirler.
 - Sayaç okuma takvimiyle Ağustos kaymasını test etmek.
 - Fatura kaynaklı çağrılar ile sıcak dönemler arasındaki ilişkiyi ölçmek.

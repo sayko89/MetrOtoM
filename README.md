@@ -123,7 +123,7 @@ Kamp sunumu, 13 slayt, 4 dakika: [docs/MetrOtoM-sunum.pdf](docs/MetrOtoM-sunum.p
 | Meteorolojik katkı | Termal gecikme, derece-saatler, ısı birikimi, saatlere ölçeklenmiş FAO-56 ET₀ (MODIS ET ile desteklenen), MODIS LST ile kentsel ısı adası düzeltmesi, kıyı–iç kent ayrımı, GES panel sıcaklığı |
 | Kanal | Sıfırdan arayüz yok: REST API ile şirketin iç sistemlerine ve mevcut mobil uygulamalarına entegrasyon; SMS yedek kanal |
 | İş modeli (varsayım) | Abone sayısına göre fiyatlanan yıllık yazılım lisansı (SaaS); önce Aydem ve Gediz Perakende'de pilot |
-| Kaba kazanç tahmini (varsayım) | Dengesizlik maliyeti MWh başına 16,1 TL'den 14,5 TL'ye (2024 fiyatları); İzmir'de serbest tüketici olmayan abonelerin 2025 tüketimiyle (7,9 TWh) yalnız İzmir için yılda ≈13 milyon TL ([Analiz 8](analysis/08_kazanc_tahmini.py)) |
+| Kaba kazanç tahmini (varsayım) | Dengesizlik maliyeti MWh başına 16,1 TL'den 14,5 TL'ye (2024 fiyatları); İzmir'de serbest tüketici olmayan abonelerin 2025 tüketimiyle (7,9 TWh) yalnız İzmir için yılda ≈13 milyon TL ([Analiz 8](analysis/08_kazanc_tahmini.py)); bu bir üst sınır, çünkü meskenin profille uzlaştırılan hacmini de sayıyor. Aydem + Gediz için 2025 oranıyla aralık: 8,8–29,6 mn TL/yıl ([Analiz 30](docs/pazar-buyuklugu.md)) |
 
 <br>
 

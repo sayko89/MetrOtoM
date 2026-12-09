@@ -93,7 +93,7 @@ Kamp sunumu, 13 slayt, 4 dakika: [docs/MetrOtoM-sunum.pdf](docs/MetrOtoM-sunum.p
 | **Güçlü:** açık ve tekrarlanabilir kanıt | Güven aralığı ekledik: −%10,1 [−%15,3; −%4,9] [Analiz 12]. |
 | **Güçlü:** alım ve abone bildirimi aynı tahminden | API sözleşmesi iki tarafı tek tahminden besliyor [`docs/api`](docs/api). |
 | **Geliştirilecek:** ulusal veri ile bölgesel portföy farkı | Ege'nin mevsimsel duyarlılığı Türkiye'den yüksek (+%48'e karşı +%37) [Analiz 13]. Canlı pilottan önce 4 haftalık geriye dönük test, önceden sabitlenmiş protokolle [`pilot-veri-talebi.md`](docs/pilot-veri-talebi.md). |
-| **Geliştirilecek:** bildirim etkisi ve bildirim yorgunluğu | Literatüre dayalı altı ilke (yalnız risk günleri, haftada en fazla 2, hedefleme) ve kontrol gruplu ölçüm [`bildirim-tasarimi.md`](docs/bildirim-tasarimi.md). |
+| **Geliştirilecek:** bildirim etkisi ve bildirim yorgunluğu | Beş randomize saha deneyini taradık. Fark ettik: "tasarruf edin" çağrısı tekrarlandıkça sönüyor, parasal karşılıklı mesaj kalıcı (Ito vd. 2018); bir gün önceki sıcak gün uyarısı ertesi gün tüketimi %3,8 düşürüyor (Brandon vd. 2019). Ekledik: her bildirimde sayısal karşılık (kWh, pilotta şirketin tarifesiyle TL), haftada en fazla 2, aynı dalga için tek bildirim; pilot hedefi risk günlerinde %2–4. Yedi ilke ve kaynakça: [`bildirim-tasarimi.md`](docs/bildirim-tasarimi.md). |
 | **Geliştirilecek:** coğrafi uzaklık ve kurumsal entegrasyon | API sözleşmesi ve örnek çıktı hazır; uzaktan entegrasyon, haftalık rapor, pilot başında ve yaz öncesi saha ziyareti [`docs/api`](docs/api). |
 
 ## Neden?

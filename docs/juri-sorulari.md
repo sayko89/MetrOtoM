@@ -197,7 +197,7 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 
 ## Ezberlenecek 5 cevap
 
-1. **"Farkınız ne?"** → Meteoroloji uzmanlığıyla kurulan girdiler ve aynı tahmini hem tedarikçiye hem aboneye çevirmek.
+1. **"Ne satıyorsunuz, kime?"** → Enerji alım ve portföy ekibine erken uyarı ve karar desteği: 48 saat önceden riskli saatler ve TL etkisi. En güçlü kanıtımız, o gün gerçekten yayımlanmış hava tahminleriyle iki ayrı yılda hava girdili modelin girdisiz modeli yenmesi. Abone bildirimi ikinci aşama, müşteri deneyimi ekibiyle.
 2. **"Gerçekten işe yarıyor mu?"** → 2 gün önceki gerçek hava tahminiyle iki yıl test ettik: yazın dengesizlik maliyeti 2024'te −%13,5, 2025'te −%21,9; en sıcak günlerde −%14 ve −%31 [27].
 3. **"Neden 48 saat?"** → Pozisyon almak ve aboneye önlem alacak zaman bırakmak için.
 4. **"En büyük sınırlılığınız?"** → Bölge bazlı saatlik veriye erişim; pilotun ilk işi bu.

@@ -1,0 +1,8 @@
+# Aydem Perakende kamuya açık raporları (toplulaştırılmış)
+
+Bu klasördeki sayılar Aydem Perakende'nin internet sitesinde yayımladığı raporlardan, 9 Aralık 2026'da kullanıcının bilgisayarındaki tarayıcıyla okunarak toplulaştırıldı. **Kişisel veri içermez**; kişi düzeyinde kayıt içeren 11-A arşivleri indirilmedi, kullanılmadı. Aydem'in hizmet bölgesi Aydın, Denizli ve Muğla.
+
+- `ticari_kalite_12B_aylik.csv`: Ticari Kalite Göstergeleri, 12-B aylık dosyaları (2021–2025, 60 ay eksiksiz): Tüketici Hizmetleri Merkezine yapılan başvurular, Fatura Ödeme İtirazları 1 ve 2. Kaynak: https://www.aydemperakende.com.tr/bilgi/ticari-kalite-gostergeleri
+- `sikayet_ozet_aylik.csv`: Tüketicilerden Gelen Şikâyetler Özet Raporu, aylık (Ocak 2022 – Ekim 2026, 58 ay): toplam şikâyet, raporun kapsadığı tüketici sayısı, K2 (fatura tutarı) ve K10 (ikili anlaşma kurma süreci). Kaynak: https://www.aydemperakende.com.tr/bilgi/tu-keticilerden-gelen-s-ikayetler-o-zet-raporu
+
+Veri notları: Yıllık "Yılı Özeti" dosyaları kullanılmadı, yalnız aylık dosyalar alındı. Fatura Ödeme İtirazları 1 Ekim 2024'te ~1.300'den ~300'e düşüyor; Gediz'de de aynı ay aynı kırılma var, yani tanım ya da süreç değişikliği. Ay ay kıyaslar bu kırılmanın iki yanında ayrı yapılmalı. 2022'de itiraz 1 ve 2 arasında Mart'ta bir yer değiştirme görülüyor; toplam (1+2) kullanıldı. Şikâyet raporundaki tüketici sayısı (2025'te ~20.000, Ekim 2026'da 64.389) şirketin toplam abone sayısı (~2,3 milyon) değil; raporun kapsadığı tüketici kümesi. 2026 Ağustos'tan itibaren K10 şikâyetlerindeki sıçrama serbest tüketici geçişleriyle ilgili görünüyor, sıcakla ilişkilendirilmemeli.

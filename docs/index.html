@@ -451,7 +451,7 @@ function phone(t0,yarin,ayIdx,ytd,izN){
  const nmean=izN!=null?yarin.reduce((a,r)=>a+r.izN,0)/yarin.length:null;
  let kind=tmax>=32?'hot':tmin<=5?'cold':nmean!=null&&mean-nmean>=3?'warm':nmean!=null&&mean-nmean<=-3?'cool':'ok';
  const ex=kind==='hot'?tmax:tmin,near=yarin.filter(r=>kind==='hot'?r.iz>=tmax-2:r.iz<=tmin+2),h1=near[0].t.h,h2=near[near.length-1].t.h+1;
- const msg={hot:[`Yarın çok sıcak: ${nf(tmax,0)}°C`,`Yarın ${hh(h1)}–${hh(h2)} arası İzmir’de ${nf(tmax,0)}°C bekleniyor; klima faturanızı artırabilir. Öneri: klimayı 26°C’de tutun, çamaşır ve bulaşığı 22:00’den sonra çalıştırın (çok zamanlı tarifede gece daha ucuz).`],
+ const msg={hot:[`Yarın çok sıcak: ${nf(tmax,0)}°C`,`Yarın ${hh(h1)}–${hh(h2)} arası İzmir’de ${nf(tmax,0)}°C bekleniyor; klima faturanızı artırabilir. Öneri: özellikle 18:00–22:00 arası klimayı 26°C’de tutun, çamaşır ve bulaşığı 22:00’den sonra çalıştırın (üç zamanlı tarifede 17–22 en pahalı, gece en ucuz dilim).`],
   cold:[`Yarın soğuk: ${nf(tmin,0)}°C`,`Yarın ${hh(h1)}–${hh(h2)} arası sıcaklık ${nf(tmin,0)}°C’ye iniyor; elektrikli ısıtıcı faturanızı artırabilir. Öneri: ısıtıcıyı yalnız kullandığınız odada çalıştırın, çamaşırı 22:00’den sonra yıkayın.`],
   warm:[`Yarın mevsim normallerinin üstünde`,`İzmir’de yarın ortalama ${nf(mean,0)}°C, normalden ${nf(mean-nmean,0)}°C sıcak. Tüketiminiz olağan seyrinde; fatura riski düşük.`],
   cool:[`Yarın mevsim normallerinin altında`,`İzmir’de yarın ortalama ${nf(mean,0)}°C, normalden ${nf(nmean-mean,0)}°C soğuk. Isıtıcı kullanıyorsanız gece 22:00 sonrası tarifeyi tercih edin.`],

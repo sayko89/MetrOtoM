@@ -150,6 +150,8 @@ Kamp sunumu, 13 slayt, 4 dakika: [docs/MetrOtoM-sunum.pdf](docs/MetrOtoM-sunum.p
 | 20 | **Çift kullanım haritası** — görevli portföyün (Aydem + Gediz) segment yapısı, EPİAŞ 2025 tüketici türü kırılımı; EPDK akıllı sayaç takvimi · [`20`](analysis/20_cift_kullanim_haritasi.py) | Görevli portföy 16,7 TWh: mesken %66, ticarethane %20, tarımsal sulama %9 (Temmuz–Ağustos'ta %16). Sanayinin %96'sı, ticarethanenin %65'i zaten serbest piyasada. 10 MWh üzeri sayaçlar 2028'e kadar saatlik okunur hale geliyor; mesken (~5 MWh/yıl) profilde kalıyor | Meskende değer abone tarafında ve aylık hacimde; iki tarafın birlikte güçlü olduğu yer sulama ve saatlik ölçülen ticarethane (yazın portföyün ~%35'i). Çift kullanım bu segmentlerle başlar |
 | 21 | **Bildirimi hangi güne ve saate harcamalı?** — haftada 2 bildirim kuralıyla 2024 yazı simülasyonu (Analiz 7 çıktısı, PTF, SMF); sıcaklığa, fiyata ve rastgele seçim; 13–18 ve 18–22 pencereleri; açık ve kapalı döngü · [`21`](analysis/21_bildirim_zamanlamasi.py), [`dongu`](canli/dongu.py) | Yazın 13–18 güneş yüzünden ucuz (sıcak günlerde PTF ay ortalamasının 200–1.000 TL/MWh altında). 13–18 uyarısı azalan MWh başına ~220 TL kaybettiriyor; 18–22 ~420 TL kazandırıyor. Günü fiyata göre seçmek sıcaklığa göre seçmekten %18 daha değerli; sıcaklığa göre seçim rastgeleden iyi değil. Kapalı döngünün dengesizliğe etkisi bugünkü erişimde (%0,5) gürültü düzeyinde | Uyarı penceresi 18–22'ye alındı: üç zamanlı tarifenin puantıyla örtüşüyor, abone ve perakendeci aynı yönde kazanıyor. Literatür etkisi 13–18 için; 18–22 tepkisi pilotta ölçülecek |
 | 22 | **Abone tarafı perakendeciye ne kazandırır?** — Gediz ve Aydem 2025 itiraz ve başvuru sayıları; yüksek fatura uyarılarının çağrıya etkisi (literatür); 2027 mesken sınırı · [`22`](analysis/22_abone_tarafi_perakendeci_degeri.py) | 2025'te iki şirkette 17.818 fatura itirazı; ~%15'i Haziran–Eylül fazlası. Uyarılar yüksek fatura çağrılarını kontrol gruplu çalışmada %15, vaka çalışmalarında %19–38 azaltmış. %20 erişimle yılda ~530–780 itiraz önlenir; çağrı maliyeti olarak on binlerce TL | Çağrı tasarrufu küçük, abartmıyoruz. Abone tarafının perakendeciye asıl değeri yaz itirazı zirvesi (ticari kalite) ve 2027'de tedarikçi seçebilecek yüksek tüketimli aboneyi elde tutmak; ikisi pilotta ölçülecek |
+| 23 | **Katılım duyarlılığı** — abonelerin %1, %3, %6'sı bildirime uyarsa (uyan abonede %5–8 tepki); her senaryo bildirimsiz duruma göre; 18–22, 37 bildirim günü (Analiz 21), EPİAŞ mesken hacmi, EPDK 2026 tarifesi · [`23`](analysis/23_katilim_duyarlilik.py), [grafik](figures/sunum/katilim_duyarlilik.png) | %3 katılımda yazın 348–556 MWh daha az tüketim, abonelerin faturasında yılda 1,1–2,2 mn TL (orta ~1,7), 80–118 önlenen itiraz; %1'de 0,4–0,7 mn TL, %6'da 2,3–4,4 mn TL. Perakendeciye doğrudan fiyat değeri en fazla ~14 bin TL; pik düşüşü birkaç MW | Düşük katılımda bile ölçülebilir kazanç abonede; perakendeci tarafında küçük. Şebeke etkisi iddia etmiyoruz. %3 × %5–8 tepki, literatürdeki %3,8 ortalamadan çok daha ihtiyatlı |
+| 24 | **Dinamik bildirim bütçesi** — risk tetikli, 48 saat kuralı, 3 sessiz uyarıda soğuma (`canli/bildirim_butcesi.py`); kural yok / sabit kota (haftada 2) / dinamik; gerçek 2024 yazı (Analiz 7 hava etkisi ve PTF) ve 2025 + iki sıcak dalga stres testi; 1.000 sentetik abone (%95 standart, %5 OSOS; %15 SKTT sınırında) · [`24`](analysis/24_bildirim_butcesi.py) | Dinamik bütçe bildirimleri %69–72 azaltıyor, uyan abonelerin hedeflendiği sıcak blokların %99–100'ünü yakalıyor; sabit kota gerçek 2024'te %91. Etkileşim %10 iken abonelerin ~%96'sı soğumaya giriyor. SKTT: %70 eşik aşacak aboneleri yaz içinde yakalayamıyor; %50 eşik hepsini yakalıyor (2024: yaz sonuna 72 gün kala, 0 yanlış alarm) | Sabit kota yerine dinamik bütçe; SKTT eşiği %50. Bedeli: dalga haftasında 3–4 sıcak uyarısı. Aboneler ve etkileşim sentetik: kuralların davranışını karşılaştırır, saha etkisini değil |
 
 Bütün sayılar [`results/`](results) klasöründeki JSON ve CSV dosyalarından gelir.
 
@@ -217,6 +219,7 @@ python tests/test_et0.py     # ET₀ (Python): FAO-56 Örnek 18, Uccle 6 Temmuz 
 node tests/test_et0.mjs      # Sitedeki JavaScript ET₀: aynı örnek, aynı sonuç
 node tests/test_panel.mjs    # Sitedeki panel modeli = Python modeli; pvlib referansıyla karşılaştırma
 python canli/aralik.py       # Tahmin aralığının çapraz kapsama testi (Analiz 14)
+python tests/test_bildirim_butcesi.py  # Bildirim bütçesi: 48 saat, soğuma, yeni ayda sıfırlama, SKTT eşiği
 python tests/test_dongu.py   # Kapalı döngü: bildirim etkisi yalnız uyarı günü 13–18'de düşülür; geri tepmede enerji korunur
 python canli/gunes.py        # Panel modeli ve ışınım girdisi doğrulaması (Analiz 15)
 ```
@@ -275,6 +278,7 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`canli/egit.py`](canli/egit.py) | Canlı demo modeli: takvim + hava öznitelikli XGBoost, ağaçları tarayıcı için JSON'a aktarır |
 | [`canli/sulama.py`](canli/sulama.py) | FAO-56 ET₀ ile sulama elektriği ilişkisi (Analiz 10) |
 | [`canli/aralik.py`](canli/aralik.py), [`canli/gunes.py`](canli/gunes.py) | Canlı tahmin aralığı (Analiz 14), panel üretimi doğrulaması (Analiz 15) |
+| [`canli/bildirim_butcesi.py`](canli/bildirim_butcesi.py) | Dinamik bildirim bütçesi motoru (`NotificationBudgetEngine`): risk tetikleme, 48 saat kuralı, soğuma, SKTT eşiği |
 | [`canli/dongu.py`](canli/dongu.py) | Kapalı döngü: aboneye giden bildirimin beklenen etkisini perakendecinin tahmininden düşer; pilotta ölçülen tepkiyle katsayıyı günceller |
 | [`tests/`](tests) | Doğrulama testleri: FAO-56 örneği, site ile Python modelinin eşitliği |
 | [`docs/index.html`](docs/index.html) | Canlı demo sitesi (GitHub Pages): perakende, abone ve yatırımcı ekranları |
@@ -282,7 +286,7 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`gee/kentsel_isi_adasi.js`](gee/kentsel_isi_adasi.js) | Google Earth Engine: MODIS ile kent ve kırsal gece/gündüz yüzey sıcaklığı |
 | [`data/`](data) | EPİAŞ, Open-Meteo (gerçekleşen ve 2 gün önceki tahmin) ve MODIS verileri |
 | [`results/`](results) | Analiz çıktıları (JSON, CSV) |
-| [`figures/`](figures) | Grafikler |
+| [`figures/`](figures) | Grafikler; `figures/sunum/` sunuma doğrudan konabilecek görseller (ör. `katilim_duyarlilik.png`, Analiz 23) |
 | [`docs/kullanim-senaryolari.md`](docs/kullanim-senaryolari.md) | Altı kullanım senaryosu: kim, hangi anda, ne yapar, hangi göstergeyle ölçülür |
 | [`docs/pilot-veri-talebi.md`](docs/pilot-veri-talebi.md) | Pilot için Aydem ve Gediz'den istenecek veriler, önce 4 haftalık geriye dönük test protokolü, mentörlere sorular |
 | [`docs/bildirim-tasarimi.md`](docs/bildirim-tasarimi.md) | Abone bildirimi: literatür, bildirim yorgunluğuna karşı altı ilke, kontrol gruplu ölçüm |

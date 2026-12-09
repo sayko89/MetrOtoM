@@ -1,0 +1,118 @@
+{
+ "gruplar": {
+  "G1_sicaklik": 8,
+  "G2_konfor": 31,
+  "G3_termal_gecikme": 22,
+  "G4_gunes_bulut": 15
+ },
+ "tum_test_2025": {
+  "A_takvim": {
+   "MAPE": 3.09,
+   "dengesizlik_degisim_%": 0.0
+  },
+  "A+G1": {
+   "MAPE": 2.7,
+   "dengesizlik_degisim_%": -14.4
+  },
+  "A+G1+G2": {
+   "MAPE": 2.71,
+   "dengesizlik_degisim_%": -15.1
+  },
+  "A+G1+G2+G3": {
+   "MAPE": 2.82,
+   "dengesizlik_degisim_%": -13.3
+  },
+  "B_tahmin": {
+   "MAPE": 2.82,
+   "dengesizlik_degisim_%": -13.7
+  },
+  "tam-G3": {
+   "MAPE": 2.71,
+   "dengesizlik_degisim_%": -15.9
+  },
+  "tam-G2": {
+   "MAPE": 2.82,
+   "dengesizlik_degisim_%": -11.9
+  }
+ },
+ "yaz_haz_eyl": {
+  "A_takvim": {
+   "MAPE": 3.97,
+   "dengesizlik_degisim_%": 0.0
+  },
+  "A+G1": {
+   "MAPE": 3.35,
+   "dengesizlik_degisim_%": -19.7
+  },
+  "A+G1+G2": {
+   "MAPE": 3.31,
+   "dengesizlik_degisim_%": -22.0
+  },
+  "A+G1+G2+G3": {
+   "MAPE": 3.32,
+   "dengesizlik_degisim_%": -21.3
+  },
+  "B_tahmin": {
+   "MAPE": 3.22,
+   "dengesizlik_degisim_%": -21.9
+  },
+  "tam-G3": {
+   "MAPE": 3.25,
+   "dengesizlik_degisim_%": -23.1
+  },
+  "tam-G2": {
+   "MAPE": 3.25,
+   "dengesizlik_degisim_%": -20.5
+  }
+ },
+ "sicak_gunler_yazin_en_sicak_%20": {
+  "A_takvim": {
+   "MAPE": 4.05,
+   "dengesizlik_degisim_%": 0.0
+  },
+  "A+G1": {
+   "MAPE": 2.97,
+   "dengesizlik_degisim_%": -31.9
+  },
+  "A+G1+G2": {
+   "MAPE": 2.84,
+   "dengesizlik_degisim_%": -34.7
+  },
+  "A+G1+G2+G3": {
+   "MAPE": 2.76,
+   "dengesizlik_degisim_%": -30.2
+  },
+  "B_tahmin": {
+   "MAPE": 2.76,
+   "dengesizlik_degisim_%": -30.9
+  },
+  "tam-G3": {
+   "MAPE": 2.85,
+   "dengesizlik_degisim_%": -33.9
+  },
+  "tam-G2": {
+   "MAPE": 2.71,
+   "dengesizlik_degisim_%": -31.4
+  }
+ },
+ "karsilastirma_2024_analiz11": {
+  "tum_test": {
+   "A_takvim": 0.0,
+   "A+G1": -8.2,
+   "A+G1+G2": -8.5,
+   "A+G1+G2+G3": -10.7,
+   "B_tahmin": -10.1,
+   "tam-G3": -7.9,
+   "tam-G2": -10.6
+  },
+  "sicak_gunler": {
+   "A_takvim": 0.0,
+   "A+G1": -20.9,
+   "A+G1+G2": -22.7,
+   "A+G1+G2+G3": -18.9,
+   "B_tahmin": -14.3,
+   "tam-G3": -19.6,
+   "tam-G2": -13.7
+  }
+ }
+}

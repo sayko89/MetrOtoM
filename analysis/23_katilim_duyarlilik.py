@@ -36,6 +36,11 @@ pencere_mwh = mesken_yaz * GOREVLI / GUN_YAZ * PENCERE_PAY * GUN_BILDIRIM   # bi
 TL_UST, TL_ALT, FIYAT_DEGER, SAATLIK_PAY = 3.92, 3.238, 495.8, 0.05
 ITIRAZ, ITIRAZ_ETKI = 17818, (0.15, 0.22)
 
+# Kaynak (sosyal) maliyet: bildirim günlerinde 18–22 ortalama PTF (2024, Analiz 7 çıktısı). Abone faturası tasarrufu kısmen
+# transferdir (perakendecinin geliri ve vergi/dağıtım bedeli); toplumun gerçek kazancı üretilmeyen enerjinin marjinal maliyetidir.
+_r = pd.read_csv(RESULTS / "07_tahminle_tahminler.csv", parse_dates=["Tarih"]).set_index("Tarih")
+_g = pd.to_datetime(json.load(open(RESULTS / "21_bildirim_zamanlamasi.json"))["gunler"]["aksam_18_22_fiyat"])
+PTF_PENCERE = float(_r[_r.index.normalize().isin(_g) & (_r.index.hour >= 18) & (_r.index.hour < 22)].ptf.mean())
 rows = []
 for ad, p in [("Kötümser", 0.01), ("Gerçekçi", 0.03), ("İyimser", 0.06)]:
     for tepki in (0.05, 0.08):
@@ -45,6 +50,7 @@ for ad, p in [("Kötümser", 0.01), ("Gerçekçi", 0.03), ("İyimser", 0.06)]:
                          abone_fatura_tasarrufu_TL_ust=round(az * 1000 * TL_UST),
                          abone_fatura_tasarrufu_TL_alt=round(az * 1000 * TL_ALT),
                          perakendeci_fiyat_degeri_TL=round(az * SAATLIK_PAY * FIYAT_DEGER),
+                         kaynak_tasarrufu_TL=round(az * PTF_PENCERE),
                          onlenen_itiraz_alt=round(ITIRAZ * p * ITIRAZ_ETKI[0]),
                          onlenen_itiraz_ust=round(ITIRAZ * p * ITIRAZ_ETKI[1])))
 T = pd.DataFrame(rows)
@@ -53,12 +59,13 @@ ozet = T.groupby("senaryo", sort=False).agg(
     katilim=("katilim", "first"), azalan_MWh_min=("azalan_MWh", "min"), azalan_MWh_max=("azalan_MWh", "max"),
     tasarruf_TL_min=("abone_fatura_tasarrufu_TL_alt", "min"), tasarruf_TL_max=("abone_fatura_tasarrufu_TL_ust", "max"),
     pik_MW_max=("pik_dusus_MW_ortalama", "max"), itiraz_min=("onlenen_itiraz_alt", "min"), itiraz_max=("onlenen_itiraz_ust", "max"),
-    perakendeci_TL_max=("perakendeci_fiyat_degeri_TL", "max"))
+    perakendeci_TL_max=("perakendeci_fiyat_degeri_TL", "max"),
+    kaynak_TL_min=("kaynak_tasarrufu_TL", "min"), kaynak_TL_max=("kaynak_tasarrufu_TL", "max"))
 g = ozet.loc["Gerçekçi"]
 X = (g.tasarruf_TL_min + g.tasarruf_TL_max) / 2 / 1e6
 out = {"girdiler": {"bildirim_gunu": GUN_BILDIRIM, "pencere": "18:00–22:00", "bildirim_gunlerinde_pencere_enerjisi_MWh": round(pencere_mwh),
                     "tepki_araligi": [0.05, 0.08], "TL_kWh": [TL_ALT, TL_UST], "perakendeci_TL_MWh": FIYAT_DEGER,
-                    "saatlik_uzlastirma_payi_mesken": SAATLIK_PAY, "itiraz_2025": ITIRAZ, "itiraz_etkisi": ITIRAZ_ETKI},
+                    "saatlik_uzlastirma_payi_mesken": SAATLIK_PAY, "pencere_PTF_TL_MWh_2024": round(PTF_PENCERE), "itiraz_2025": ITIRAZ, "itiraz_etkisi": ITIRAZ_ETKI},
        "senaryolar": json.loads(ozet.reset_index().to_json(orient="records", force_ascii=False)),
        "manset_gercekci": {"abone_tasarrufu_mn_TL": round(X, 1), "onlenen_itiraz": [int(g.itiraz_min), int(g.itiraz_max)],
                            "pik_dusus_MW": float(g.pik_MW_max)},
@@ -77,6 +84,10 @@ for ea, e in ERISIM.items():
         kal[f"{ea}__{ia}"] = {"ortalama_etki_yuzde": round(e * t * 100, 3), "azalan_MWh": round(az),
                               "abone_tasarrufu_mn_TL": [round(az * 1000 * TL_ALT / 1e6, 1), round(az * 1000 * TL_UST / 1e6, 1)]}
 out["literatur_kalibrasyonu"] = kal
+out["refah_notu"] = ("Abone faturası tasarrufu ile toplumsal kazanç aynı şey değil: faturadaki tasarrufun bir kısmı perakendecinin gelirinden, dağıtım "
+                     "bedelinden ve vergiden transferdir. Gerçek kaynak tasarrufu üretilmeyen enerjinin marjinal maliyeti: bildirim günlerinde 18–22 "
+                     "ortalama PTF {} TL/MWh (2024). %3 katılımda kaynak tasarrufu {}–{} mn TL.").format(
+    round(PTF_PENCERE), f'{ozet.loc["Gerçekçi"].kaynak_TL_min / 1e6:.1f}'.replace(".", ","), f'{ozet.loc["Gerçekçi"].kaynak_TL_max / 1e6:.1f}'.replace(".", ","))
 out["literatur_notu"] = ("Gerçekçi senaryomuzun ortalama etkisi (%3 × %5–8 = %0,15–0,24), literatürde ölçülen bildirim-alan-herkes etkisinin "
                          "(%1,4–3,8) %20 erişimle çarpımının (%0,28–0,76) altında: ihtiyatlı uçtayız. Asıl belirsizlik tepki değil erişim "
                          "(uygulama kullanımı ve bildirim izni); pilotta ilk ölçülecek büyüklük bu.")

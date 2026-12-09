@@ -13,6 +13,7 @@
   ],
   "perakendeci_TL_MWh": 495.8,
   "saatlik_uzlastirma_payi_mesken": 0.05,
+  "pencere_PTF_TL_MWh_2024": 2899,
   "itiraz_2025": 17818,
   "itiraz_etkisi": [
    0.15,
@@ -30,7 +31,9 @@
    "pik_MW_max": 1.25,
    "itiraz_min": 27,
    "itiraz_max": 39,
-   "perakendeci_TL_max": 4598
+   "perakendeci_TL_max": 4598,
+   "kaynak_TL_min": 336044,
+   "kaynak_TL_max": 537670
   },
   {
    "senaryo": "Gerçekçi",
@@ -42,7 +45,9 @@
    "pik_MW_max": 3.76,
    "itiraz_min": 80,
    "itiraz_max": 118,
-   "perakendeci_TL_max": 13793
+   "perakendeci_TL_max": 13793,
+   "kaynak_TL_min": 1008131,
+   "kaynak_TL_max": 1613010
   },
   {
    "senaryo": "İyimser",
@@ -54,7 +59,9 @@
    "pik_MW_max": 7.52,
    "itiraz_min": 160,
    "itiraz_max": 235,
-   "perakendeci_TL_max": 27586
+   "perakendeci_TL_max": 27586,
+   "kaynak_TL_min": 2016263,
+   "kaynak_TL_max": 3226021
   }
  ],
  "manset_gercekci": {
@@ -141,5 +148,6 @@
    ]
   }
  },
+ "refah_notu": "Abone faturası tasarrufu ile toplumsal kazanç aynı şey değil: faturadaki tasarrufun bir kısmı perakendecinin gelirinden, dağıtım bedelinden ve vergiden transferdir. Gerçek kaynak tasarrufu üretilmeyen enerjinin marjinal maliyeti: bildirim günlerinde 18–22 ortalama PTF 2899 TL/MWh (2024). %3 katılımda kaynak tasarrufu 1,0–1,6 mn TL.",
  "literatur_notu": "Gerçekçi senaryomuzun ortalama etkisi (%3 × %5–8 = %0,15–0,24), literatürde ölçülen bildirim-alan-herkes etkisinin (%1,4–3,8) %20 erişimle çarpımının (%0,28–0,76) altında: ihtiyatlı uçtayız. Asıl belirsizlik tepki değil erişim (uygulama kullanımı ve bildirim izni); pilotta ilk ölçülecek büyüklük bu."
 }

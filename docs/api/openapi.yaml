@@ -71,6 +71,31 @@ paths:
                     tarih: {type: string, format: date}
                     et0_mm: {type: number}
                     normal_mm: {type: number}
+  /bildirim/olay:
+    post:
+      summary: Bildirim ölçümü – erişim, etkileşim ve katılımı ayrı ayrı kaydeder
+      description: |
+        Pilotun üç büyüklüğünü ayırmak için (docs/katilim-literatur.md): erişim (bildirim gerçekten ulaştı mı),
+        etkileşim (açıldı mı) ve katılım ("yaptım" düğmesi; OSOS'ta ayrıca ölçülen kayma). Olaylar anonim abone
+        anahtarıyla gelir; kişisel veri MetrOtoM'a gelmez. Dinamik bildirim bütçesinin soğuma kuralı da bu
+        olaylardan beslenir (canli/bildirim_butcesi.py).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [abone_anahtari, bildirim_id, olay, zaman]
+              properties:
+                abone_anahtari: {type: string, description: Şirket tarafında üretilmiş tek yönlü anonim anahtar}
+                bildirim_id: {type: string}
+                gerekce: {type: string, enum: [sicak, sktt, ozet]}
+                kanal: {type: string, enum: [push, sms, eposta]}
+                olay: {type: string, enum: [gonderildi, ulasti, acildi, yaptim, kapatti, izin_geri_alindi]}
+                deney_kolu: {type: string, enum: [kontrol, bilgi, tl_karsilikli, odullu], description: Pilottaki rastgele kol}
+                zaman: {type: string, format: date-time}
+      responses:
+        "202": {description: Kaydedildi}
   /dongu/olculen-tepki:
     post:
       summary: Kapalı döngü – kontrol gruplu ölçülen bildirim tepkisini geri bildirir

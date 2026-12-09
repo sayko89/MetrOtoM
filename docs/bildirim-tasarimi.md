@@ -30,13 +30,16 @@ Hakem görüşü (9 Aralık 2026): mobil bildirimlerin abonede gerçek bir tasar
 5. **Fark ettik:** Etkisi büyük olacak haneleri seçmek maliyet etkinliğini artırıyor [1] ve yüksek tüketimlilerde etki neredeyse iki kat [6].
    **Ekledik:** Hedefleme sırası: yüksek tüketimli, sıcağa en duyarlı, 3.000 kWh sınırına yakın ve kentsel ısı adasındaki aboneler.
 
+6. **Fark ettik (kendi verimizle, Analiz 21):** Literatürdeki 13:00–18:00 penceresi Kaliforniya'da ölçülmüş [4]. Türkiye'de 2024 yazında bu saatler güneş üretimi yüzünden ucuz: sıcak günlerde PTF ayın ortalamasının 200–1.000 TL/MWh altında; pahalı saatler 18:00–22:00. 13–18'e sıcaklığa göre gönderilen uyarı perakendeciye azalan her MWh'de ~220 TL kaybettiriyor, 18–22'ye gönderilen ~420 TL kazandırıyor. Bildirim haftada 2 ile sınırlı olduğu için hangi güne harcandığı da önemli: günü ertesi günün gün öncesi fiyatına göre seçmek (bildirim saatinde fiyat açıklanmış olur) sıcaklığa göre seçmekten MWh başına %18 daha değerli.
+   **Ekledik:** Uyarı penceresi 18:00–22:00; gün seçimi sıcak riski olan günler arasından ertesi günün fiyatına göre. Bu pencere üç zamanlı tarifenin puant dilimiyle (17–22) örtüştüğü için üç zamanlı abonenin faturası da düşüyor: iki tarafın çıkarı aynı yönde. Literatür etkisi 13–18 için ölçüldüğünden 18–22 tepkisi pilotta ayrıca ölçülecek.
+
 ## Tasarım ilkelerimiz
 
 | # | İlke | Uygulama | Dayanak |
 |---|---|---|---|
 | 1 | Yalnız risk günlerinde | Hava etkisi tüketimi ±%3'ten fazla oynattığında ya da abone 3.000 kWh sınırına yaklaştığında | [4] |
-| 2 | Haftada en fazla 2, aynı dalga için tek | Yaz yoğunluğunda bile | [1], [3] |
-| 3 | Bir gün önce, tek eylem | Tek zamanlıda miktarı azaltmak, üç zamanlıda puanttan geceye kaydırmak, GES'li abonede güneşli saat | [4], [5] |
+| 2 | Haftada en fazla 2, aynı dalga için tek | Yaz yoğunluğunda bile; iki hak, sıcak günler arasında ertesi günün fiyatı en yüksek olana harcanır | [1], [3], Analiz 21 |
+| 3 | Bir gün önce, tek eylem, akşam penceresi | Uyarı 18:00–22:00 için; tek zamanlıda miktarı azaltmak, üç zamanlıda puanttan geceye kaydırmak, GES'li abonede güneşli saat | [4], [5], Analiz 21 |
 | 4 | Sayısal karşılık | Her bildirimde kWh; pilotta şirketin tarife verisiyle TL tasarruf tutarı; yalnız çağrı yok | [3] |
 | 5 | Hedefleme | Yüksek tüketimli, sıcağa duyarlı, sınıra yakın, ısı adasındaki aboneler önce | [1], [6] |
 | 6 | Benzer hanelerle karşılaştırma | "Benzer hanelere göre bu ay %X fazla"; pilotta varyant olarak | [1] |
@@ -45,7 +48,7 @@ Hakem görüşü (9 Aralık 2026): mobil bildirimlerin abonede gerçek bir tasar
 ## Pilotta nasıl ölçülür
 
 - **Kontrol grubu:** Bildirim izni veren aboneler rastgele gruplara ayrılır: bildirimsiz (kontrol), yalnız bilgi, TL karşılıklı.
-- **Beklenen etki (literatürden):** risk günlerinde ilgili saatlerde %2–4, aylık toplamda ~%2. Bu aralığın altında kalırsa tasarım değiştirilir.
+- **Beklenen etki (literatürden):** risk günlerinde ilgili saatlerde %2–4, aylık toplamda ~%2. Ölçülen tepki kapalı döngüyle tahmine geri döner (`canli/dongu.py`, API: `/dongu/olculen-tepki`). Bu aralığın altında kalırsa tasarım değiştirilir.
 - **Ölçütler:** bildirimden sonraki 48 saat ve ay sonu tüketim farkı, puant dilimindeki tüketim payı (üç zamanlılar), bildirim kapatma oranı, açılma oranı.
 - **Yorgunluk göstergesi:** etkinin ve kapatma oranının haftalara göre seyri. Etki azalıp kapatma artarsa sıklık düşürülür.
 - **Dürüst not:** İş modelimiz bu etkiye bağlı değil. Tasarrufun ana kaynağı alım tarafındaki dengesizlik maliyeti; bildirim etkisi ek değer.

@@ -10,9 +10,9 @@ def test_yalniz_pencere_ve_gun():
     duz, az = bildirim_etkisi(saatler, tahmin, "2025-07-16")
     beklenen = 1000 * TEPKI * ERISIM * MESKEN_PAYI
     assert all(a == 0 for a in az[:24])
-    assert all(abs(az[24 + h] - beklenen) < 1e-9 for h in range(13, 18))
-    assert all(az[24 + h] == 0 for h in list(range(13)) + list(range(18, 24)))
-    assert abs(sum(az) - 5 * beklenen) < 1e-9 and abs(duz[24 + 14] - (1000 - beklenen)) < 1e-9
+    assert all(abs(az[24 + h] - beklenen) < 1e-9 for h in range(18, 22))
+    assert all(az[24 + h] == 0 for h in list(range(18)) + [22, 23])
+    assert abs(sum(az) - 4 * beklenen) < 1e-9 and abs(duz[24 + 19] - (1000 - beklenen)) < 1e-9
 
 def test_geri_tepme_enerjiyi_korur():
     _, az = bildirim_etkisi(saatler, tahmin, "2025-07-16", geri_tepme=1.0)

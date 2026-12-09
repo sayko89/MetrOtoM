@@ -184,6 +184,9 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 
 **45. Çift kullanımı tek bir örnekle gösterebilir misiniz?**
 → 25 Temmuz 2025. İki gün önceki tahmin İzmir'de 42,8°C gösteriyordu (gerçekleşen 41,5°C). Şirket tarafında 48 saatlik yanlış tahmin bedeli −%51 [27]. Aynı sabah aboneye ertesi akşam 18–22 için uyarı gidiyor; o saatlerde PTF ve SMF tavanda (3.400 TL/MWh), yani abonenin azalttığı her kWh şirketin en pahalı açığını küçültüyor. Aynı haftanın ilk üç günü kötü, hafta toplamı −%25; demoda hepsi açık.
+
+**46. Projeniz ne kadar olgun? Kodunuz açıksa sizi ne koruyor?**
+→ KTH hazırlık seviyeleriyle kendimizi değerlendirdik: teknoloji 4 (iki yıl gerçek veriyle geriye dönük test), müşteri 2 (ihtiyaç kamu verisiyle tanımlı, müşteri görüşmesi henüz yok), iş modeli kâğıt üzerinde 4, ekip 4, finansman 2 ([hazırlık seviyeleri](inovasyon-hazirlik-seviyeleri.md)). En büyük açığımız müşteri, bir sonraki işimiz teknik değil görüşme. Kodu bilerek açık tuttuk, çünkü kanıtın tekrar üretilebilir olması jüri için daha değerli. Korunacak olan kod değil: şirkete özel eğitilmiş model, şirket verisiyle yapılan kalibrasyon, veri entegrasyonu ve meteoroloji uzmanlığı. Bunlar pilotla birlikte gelir ve depoya girmez.
 ---
 
 ## Ezberlenecek 5 cevap

@@ -27,6 +27,7 @@
   <a href="docs/varsayim-kaydi.md">Varsayım kaydı</a> &nbsp;·&nbsp;
   <a href="docs/deger-onerisi-kanvasi.md">Değer önerisi kanvası</a> &nbsp;·&nbsp;
   <a href="docs/musteri-gorusmesi-sablonu.md">Müşteri görüşmesi şablonu</a> &nbsp;·&nbsp;
+  <a href="docs/inovasyon-hazirlik-seviyeleri.md">Hazırlık seviyeleri</a> &nbsp;·&nbsp;
   <a href="docs/juri-sorulari.md">Jüri soruları</a>
 </p>
 
@@ -179,6 +180,8 @@ Kime hangi acıyı gideriyoruz? → [Değer önerisi kanvası](docs/deger-oneris
 
 Bunu müşteriyle nasıl sınayacağız? → [Müşteri görüşmesi şablonu](docs/musteri-gorusmesi-sablonu.md)
 
+Ne kadar olgunuz? → [İnovasyon hazırlık seviyeleri](docs/inovasyon-hazirlik-seviyeleri.md) (KTH: teknoloji 4, müşteri 2, iş modeli 4 kâğıt üzerinde, fikri mülkiyet 2, ekip 4, finansman 2)
+
 ```mermaid
 flowchart LR
     A["Hava tahmini<br>Open-Meteo · ERA5"] --> D["Meteorolojik öznitelikler<br>derece-saat · termal gecikme<br>ısı birikimi · ET₀"]
@@ -304,6 +307,7 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`docs/kullanim-senaryolari.md`](docs/kullanim-senaryolari.md) | Altı kullanım senaryosu ve senaryo 0 (çift kullanım, 25–26 Temmuz 2025): kim, hangi anda, ne yapar, hangi göstergeyle ölçülür |
 | [`docs/deger-onerisi-kanvasi.md`](docs/deger-onerisi-kanvasi.md) | Değer önerisi kanvası, üç profil: her acı giderici tek acıya eşli, dayanak ve varsayım işaretli; abone tarafının değerinin fiyatta değil itiraz ve elde tutmada olduğu |
 | [`docs/musteri-gorusmesi-sablonu.md`](docs/musteri-gorusmesi-sablonu.md) | Müşteri görüşmesi şablonu: portföy ekibi, müşteri ilişkileri, abone; son soru "Siz bize nasıl katkı sağlarsınız?" ve beş bağlılık düzeyi; not formu |
+| [`docs/inovasyon-hazirlik-seviyeleri.md`](docs/inovasyon-hazirlik-seviyeleri.md) | KTH inovasyon hazırlık seviyeleri, altı boyut, kanıt ve bir üst seviye için iş; açık çekirdek: neyi açık tutuyoruz, neyi koruyacağız |
 | [`docs/varsayim-kaydi.md`](docs/varsayim-kaydi.md) | Varsayım kaydı: kanıt, pilotta sınama, geçme eşiği, tutmazsa ne yaparız; en riskli üç varsayım |
 | [`docs/pilot-veri-talebi.md`](docs/pilot-veri-talebi.md) | Pilot için Aydem ve Gediz'den istenecek veriler, önce 4 haftalık geriye dönük test protokolü, mentörlere sorular |
 | [`docs/bildirim-tasarimi.md`](docs/bildirim-tasarimi.md) | Abone bildirimi: literatür, bildirim yorgunluğuna karşı altı ilke, kontrol gruplu ölçüm |

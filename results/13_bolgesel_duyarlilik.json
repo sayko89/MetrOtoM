@@ -1,0 +1,48 @@
+{
+ "turkiye_2024_nisan_temmuz_artis_%": 37.2,
+ "ege_5_il_2025_nisan_temmuz_artis_%": 48.1,
+ "il_bazli_artis_%": {
+  "aydin": 49.1,
+  "denizli": 28.8,
+  "izmir": 40.7,
+  "manisa": 68.3,
+  "mugla": 65.3
+ },
+ "segment_bazli_artis_5_il_%": {
+  "Aydınlatma": -11.5,
+  "Diğer": 6.5,
+  "Mesken": 28.9,
+  "Sanayi": 8.8,
+  "Tarımsal Sulama": 499.8,
+  "Ticarethane": 62.7
+ },
+ "izmir_profil_nisan1": [
+  1.125,
+  1.08,
+  1.024,
+  1.0,
+  0.957,
+  1.124,
+  1.407,
+  1.543,
+  1.175,
+  0.979,
+  0.975,
+  1.045
+ ],
+ "turkiye_profil_nisan1": [
+  1.163,
+  1.139,
+  1.108,
+  1.0,
+  1.09,
+  1.185,
+  1.372,
+  1.36,
+  1.168,
+  1.078,
+  1.143,
+  1.197
+ ],
+ "not": "Türkiye 2024, iller 2025 verisi; oranlar mevsimsel karşılaştırmadır."
+}

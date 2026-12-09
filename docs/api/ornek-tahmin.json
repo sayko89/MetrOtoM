@@ -1,0 +1,346 @@
+{
+ "olusturma": "2025-07-15T08:00:00+03:00",
+ "bolge": "turkiye",
+ "segment": "toplam",
+ "hava_kaynagi": "Open-Meteo (örnek: 2025 arşivi)",
+ "model_surumu": "canli-0.1",
+ "not": "Örnek çıktı: Türkiye geneli, 2024 tüketim seviyesi. Pilotta bölge ve segment bazında üretilir; p10/p90 alanları topluluk tahminiyle eklenecek.",
+ "saatler": [
+  {
+   "zaman": "2025-07-16T00:00:00+03:00",
+   "tahmin_mwh": 45308,
+   "normal_hava_mwh": 44339,
+   "hava_etkisi_yuzde": 2.2,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T01:00:00+03:00",
+   "tahmin_mwh": 44046,
+   "normal_hava_mwh": 42314,
+   "hava_etkisi_yuzde": 4.1,
+   "riskli": true
+  },
+  {
+   "zaman": "2025-07-16T02:00:00+03:00",
+   "tahmin_mwh": 42293,
+   "normal_hava_mwh": 40119,
+   "hava_etkisi_yuzde": 5.4,
+   "riskli": true
+  },
+  {
+   "zaman": "2025-07-16T03:00:00+03:00",
+   "tahmin_mwh": 40555,
+   "normal_hava_mwh": 38968,
+   "hava_etkisi_yuzde": 4.1,
+   "riskli": true
+  },
+  {
+   "zaman": "2025-07-16T04:00:00+03:00",
+   "tahmin_mwh": 40497,
+   "normal_hava_mwh": 38133,
+   "hava_etkisi_yuzde": 6.2,
+   "riskli": true
+  },
+  {
+   "zaman": "2025-07-16T05:00:00+03:00",
+   "tahmin_mwh": 39585,
+   "normal_hava_mwh": 37486,
+   "hava_etkisi_yuzde": 5.6,
+   "riskli": true
+  },
+  {
+   "zaman": "2025-07-16T06:00:00+03:00",
+   "tahmin_mwh": 38697,
+   "normal_hava_mwh": 36964,
+   "hava_etkisi_yuzde": 4.7,
+   "riskli": true
+  },
+  {
+   "zaman": "2025-07-16T07:00:00+03:00",
+   "tahmin_mwh": 40256,
+   "normal_hava_mwh": 38381,
+   "hava_etkisi_yuzde": 4.9,
+   "riskli": true
+  },
+  {
+   "zaman": "2025-07-16T08:00:00+03:00",
+   "tahmin_mwh": 45811,
+   "normal_hava_mwh": 44873,
+   "hava_etkisi_yuzde": 2.1,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T09:00:00+03:00",
+   "tahmin_mwh": 49444,
+   "normal_hava_mwh": 49044,
+   "hava_etkisi_yuzde": 0.8,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T10:00:00+03:00",
+   "tahmin_mwh": 51576,
+   "normal_hava_mwh": 51284,
+   "hava_etkisi_yuzde": 0.6,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T11:00:00+03:00",
+   "tahmin_mwh": 52630,
+   "normal_hava_mwh": 52425,
+   "hava_etkisi_yuzde": 0.4,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T12:00:00+03:00",
+   "tahmin_mwh": 52258,
+   "normal_hava_mwh": 51950,
+   "hava_etkisi_yuzde": 0.6,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T13:00:00+03:00",
+   "tahmin_mwh": 53093,
+   "normal_hava_mwh": 53061,
+   "hava_etkisi_yuzde": 0.1,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T14:00:00+03:00",
+   "tahmin_mwh": 54312,
+   "normal_hava_mwh": 54185,
+   "hava_etkisi_yuzde": 0.2,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T15:00:00+03:00",
+   "tahmin_mwh": 54147,
+   "normal_hava_mwh": 54110,
+   "hava_etkisi_yuzde": 0.1,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T16:00:00+03:00",
+   "tahmin_mwh": 53652,
+   "normal_hava_mwh": 53714,
+   "hava_etkisi_yuzde": -0.1,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T17:00:00+03:00",
+   "tahmin_mwh": 53251,
+   "normal_hava_mwh": 53051,
+   "hava_etkisi_yuzde": 0.4,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T18:00:00+03:00",
+   "tahmin_mwh": 51036,
+   "normal_hava_mwh": 50856,
+   "hava_etkisi_yuzde": 0.4,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T19:00:00+03:00",
+   "tahmin_mwh": 50825,
+   "normal_hava_mwh": 50258,
+   "hava_etkisi_yuzde": 1.1,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T20:00:00+03:00",
+   "tahmin_mwh": 50967,
+   "normal_hava_mwh": 50757,
+   "hava_etkisi_yuzde": 0.4,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T21:00:00+03:00",
+   "tahmin_mwh": 50852,
+   "normal_hava_mwh": 50330,
+   "hava_etkisi_yuzde": 1.0,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T22:00:00+03:00",
+   "tahmin_mwh": 49283,
+   "normal_hava_mwh": 48566,
+   "hava_etkisi_yuzde": 1.5,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-16T23:00:00+03:00",
+   "tahmin_mwh": 47036,
+   "normal_hava_mwh": 47059,
+   "hava_etkisi_yuzde": -0.0,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T00:00:00+03:00",
+   "tahmin_mwh": 45412,
+   "normal_hava_mwh": 44339,
+   "hava_etkisi_yuzde": 2.4,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T01:00:00+03:00",
+   "tahmin_mwh": 43622,
+   "normal_hava_mwh": 42314,
+   "hava_etkisi_yuzde": 3.1,
+   "riskli": true
+  },
+  {
+   "zaman": "2025-07-17T02:00:00+03:00",
+   "tahmin_mwh": 40931,
+   "normal_hava_mwh": 40119,
+   "hava_etkisi_yuzde": 2.0,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T03:00:00+03:00",
+   "tahmin_mwh": 39913,
+   "normal_hava_mwh": 38968,
+   "hava_etkisi_yuzde": 2.4,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T04:00:00+03:00",
+   "tahmin_mwh": 38443,
+   "normal_hava_mwh": 38133,
+   "hava_etkisi_yuzde": 0.8,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T05:00:00+03:00",
+   "tahmin_mwh": 38138,
+   "normal_hava_mwh": 37486,
+   "hava_etkisi_yuzde": 1.7,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T06:00:00+03:00",
+   "tahmin_mwh": 37080,
+   "normal_hava_mwh": 36964,
+   "hava_etkisi_yuzde": 0.3,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T07:00:00+03:00",
+   "tahmin_mwh": 38281,
+   "normal_hava_mwh": 38381,
+   "hava_etkisi_yuzde": -0.3,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T08:00:00+03:00",
+   "tahmin_mwh": 44892,
+   "normal_hava_mwh": 44944,
+   "hava_etkisi_yuzde": -0.1,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T09:00:00+03:00",
+   "tahmin_mwh": 49658,
+   "normal_hava_mwh": 49200,
+   "hava_etkisi_yuzde": 0.9,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T10:00:00+03:00",
+   "tahmin_mwh": 51988,
+   "normal_hava_mwh": 51487,
+   "hava_etkisi_yuzde": 1.0,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T11:00:00+03:00",
+   "tahmin_mwh": 53352,
+   "normal_hava_mwh": 52628,
+   "hava_etkisi_yuzde": 1.4,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T12:00:00+03:00",
+   "tahmin_mwh": 53075,
+   "normal_hava_mwh": 52270,
+   "hava_etkisi_yuzde": 1.5,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T13:00:00+03:00",
+   "tahmin_mwh": 53710,
+   "normal_hava_mwh": 53381,
+   "hava_etkisi_yuzde": 0.6,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T14:00:00+03:00",
+   "tahmin_mwh": 54996,
+   "normal_hava_mwh": 54505,
+   "hava_etkisi_yuzde": 0.9,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T15:00:00+03:00",
+   "tahmin_mwh": 54771,
+   "normal_hava_mwh": 54430,
+   "hava_etkisi_yuzde": 0.6,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T16:00:00+03:00",
+   "tahmin_mwh": 54503,
+   "normal_hava_mwh": 54035,
+   "hava_etkisi_yuzde": 0.9,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T17:00:00+03:00",
+   "tahmin_mwh": 53652,
+   "normal_hava_mwh": 53271,
+   "hava_etkisi_yuzde": 0.7,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T18:00:00+03:00",
+   "tahmin_mwh": 51698,
+   "normal_hava_mwh": 51075,
+   "hava_etkisi_yuzde": 1.2,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T19:00:00+03:00",
+   "tahmin_mwh": 51644,
+   "normal_hava_mwh": 50347,
+   "hava_etkisi_yuzde": 2.6,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T20:00:00+03:00",
+   "tahmin_mwh": 51698,
+   "normal_hava_mwh": 50846,
+   "hava_etkisi_yuzde": 1.7,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T21:00:00+03:00",
+   "tahmin_mwh": 50952,
+   "normal_hava_mwh": 50420,
+   "hava_etkisi_yuzde": 1.1,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T22:00:00+03:00",
+   "tahmin_mwh": 50106,
+   "normal_hava_mwh": 48655,
+   "hava_etkisi_yuzde": 3.0,
+   "riskli": false
+  },
+  {
+   "zaman": "2025-07-17T23:00:00+03:00",
+   "tahmin_mwh": 47521,
+   "normal_hava_mwh": 47148,
+   "hava_etkisi_yuzde": 0.8,
+   "riskli": false
+  }
+ ]
+}

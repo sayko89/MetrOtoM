@@ -40,6 +40,8 @@ Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarı
 
 ## Öncelik 3: fatura şoku ve müşteri kaybı için
 
+**Kamuya açık başlangıç çizgisi (Analiz 17):** Gediz Perakende fatura ödeme itirazlarını, Tüketici Hizmetleri Merkezi başvurularını ve şikâyetleri her ay yayımlıyor. 2024 ve 2025'te itirazlar Ağustos'ta zirve yapıyor; 2025'te aylık itiraz ile İzmir mesken tüketimi r = 0,91. Pilotta bu yayımlanmış seriler kontrol grubu verisinin yanında başlangıç çizgisi olarak kullanılabilir. Aşağıdaki veriler bunu abone ve il düzeyine indirmek için gerekiyor.
+
 | Veri | Ayrıntı ve dönem | Ne için | Hangi sınırlılığı kapatır |
 |---|---|---|---|
 | Sayaç okuma takvimi | Mesken sayaçlarının okunduğu günlerin dağılımı | Mesken zirvesinin neden en sıcak aydan bir ay sonra geldiğini doğrulamak | "Sayaç okuma dönemi" açıklaması şu an bir hipotez |

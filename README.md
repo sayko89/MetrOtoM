@@ -215,6 +215,7 @@ python tests/test_et0.py     # ET₀ (Python): FAO-56 Örnek 18, Uccle 6 Temmuz 
 node tests/test_et0.mjs      # Sitedeki JavaScript ET₀: aynı örnek, aynı sonuç
 node tests/test_panel.mjs    # Sitedeki panel modeli = Python modeli; pvlib referansıyla karşılaştırma
 python canli/aralik.py       # Tahmin aralığının çapraz kapsama testi (Analiz 14)
+python tests/test_dongu.py   # Kapalı döngü: bildirim etkisi yalnız uyarı günü 13–18'de düşülür; geri tepmede enerji korunur
 python canli/gunes.py        # Panel modeli ve ışınım girdisi doğrulaması (Analiz 15)
 ```
 
@@ -272,6 +273,7 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`canli/egit.py`](canli/egit.py) | Canlı demo modeli: takvim + hava öznitelikli XGBoost, ağaçları tarayıcı için JSON'a aktarır |
 | [`canli/sulama.py`](canli/sulama.py) | FAO-56 ET₀ ile sulama elektriği ilişkisi (Analiz 10) |
 | [`canli/aralik.py`](canli/aralik.py), [`canli/gunes.py`](canli/gunes.py) | Canlı tahmin aralığı (Analiz 14), panel üretimi doğrulaması (Analiz 15) |
+| [`canli/dongu.py`](canli/dongu.py) | Kapalı döngü: aboneye giden bildirimin beklenen etkisini perakendecinin tahmininden düşer; pilotta ölçülen tepkiyle katsayıyı günceller |
 | [`tests/`](tests) | Doğrulama testleri: FAO-56 örneği, site ile Python modelinin eşitliği |
 | [`docs/index.html`](docs/index.html) | Canlı demo sitesi (GitHub Pages): perakende, abone ve yatırımcı ekranları |
 | [`docs/MetrOtoM-sunum.pdf`](docs/MetrOtoM-sunum.pdf) | Kamp sunumu, 13 slayt |

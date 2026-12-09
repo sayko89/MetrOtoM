@@ -71,6 +71,37 @@ paths:
                     tarih: {type: string, format: date}
                     et0_mm: {type: number}
                     normal_mm: {type: number}
+  /dongu/olculen-tepki:
+    post:
+      summary: Kapalı döngü – kontrol gruplu ölçülen bildirim tepkisini geri bildirir
+      description: |
+        Şirket, bildirim alan grup ile kontrol grubunun aynı saatlerdeki tüketim farkını (toplulaştırılmış, anonim) gönderir.
+        MetrOtoM tepki katsayısını günceller (canli/dongu.py, katsayi_guncelle) ve sonraki tahminlerde kullanır.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tarih, segment, pencere_baslangic, pencere_bitis, bildirim_grubu_kwh, kontrol_grubu_kwh, abone_sayisi]
+              properties:
+                tarih: {type: string, format: date}
+                segment: {type: string, enum: [mesken, ticarethane, tarimsal_sulama]}
+                pencere_baslangic: {type: integer, example: 13}
+                pencere_bitis: {type: integer, example: 18}
+                bildirim_grubu_kwh: {type: number, description: Abone başına ortalama, pencere toplamı}
+                kontrol_grubu_kwh: {type: number}
+                abone_sayisi: {type: integer}
+      responses:
+        "200":
+          description: Güncellenmiş katsayı
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  olculen_tepki: {type: number, example: 0.031}
+                  guncel_katsayi: {type: number, example: 0.035}
 webhooks:
   riskOlustu:
     post:
@@ -105,6 +136,8 @@ components:
               alt_p10_mwh: {type: number, description: Topluluk tahminiyle %10 alt sınır (pilotta)}
               ust_p90_mwh: {type: number, description: Topluluk tahminiyle %90 üst sınır (pilotta)}
               riskli: {type: boolean}
+              bildirim_etkisi_mwh: {type: number, description: "Kapalı döngü: o saat için planlanan abone bildiriminin beklenen azaltımı (MWh). Başlangıçta literatür katsayısı (tepki 0,038 × erişim × segment payı, canli/dongu.py), pilotta ölçülen tepkiyle güncellenir."}
+              bildirim_sonrasi_tahmin_mwh: {type: number, description: tahmin_mwh − bildirim_etkisi_mwh; pozisyon bu değerle alınır}
     RiskAraligi:
       type: object
       properties:

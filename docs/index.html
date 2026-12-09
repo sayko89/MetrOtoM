@@ -118,6 +118,7 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:2}
 .risk{margin-top:14px;font-size:15px}
 .risk b{color:var(--orInk)}
+.dongu{margin-top:14px;padding:14px 16px;border-radius:12px;background:light-dark(#F3F6FA,#16202E);font-size:14.5px;line-height:1.5}.dongu h4{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dongu p{margin:0}.dongu small{display:block;margin-top:6px;color:var(--mute)}
 </style>
 <section class="band" style="padding-top:16px"><div class="wrap">
 <div class="panel">
@@ -131,6 +132,7 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
 <div class="legend" id="legend"><span><i style="border-color:var(--gr)"></i>Gerçekleşen tüketim</span><span><i style="border-color:var(--bl);border-top-style:dashed"></i>Hava girdisiz tahmin</span><span><i style="border-color:var(--or)"></i>MetrOtoM tahmini</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.18)"></i>Riskli saat</span></div>
 <div class="fig" id="fig"><svg id="svg" role="img" aria-label="48 saatlik tüketim grafiği"></svg><div class="tip" id="tip"></div></div>
 <p class="risk" id="riskTxt"></p>
+<div class="dongu" id="dongu"></div>
 </div>
 </div></section>
 <style>
@@ -475,7 +477,7 @@ function render(){
  const g=mode==='gecmis';$('ctrlSec').hidden=!g;$('weekSec').hidden=!g;$('et').style.opacity=g?.55:1;
  $('legend').innerHTML=(g?'<span><i style="border-color:var(--gr)"></i>Gerçekleşen tüketim</span><span><i style="border-color:var(--bl);border-top-style:dashed"></i>Hava girdisiz tahmin</span>':'<span><i style="border-color:var(--bl);border-top-style:dashed"></i>Normal hava olsaydı</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.13);outline:1px solid rgba(235,104,52,.4)"></i>%80 tahmin aralığı</span>')+'<span><i style="border-color:var(--or)"></i>MetrOtoM tahmini</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.18)"></i>Riskli saat</span>';
  if(g){btns();R=rowsGecmis();$('stamp').textContent='2024 · geriye dönük';$('status').textContent='O gün 2 gün önceden yayımlanmış gerçek hava tahminiyle yapılan ön test; gri çizgi gerçekleşen tüketim.'}
- else{if(!LIVE){R=[];$('svg').innerHTML='';['kRisk','kA','kB'].forEach(k=>$(k).textContent='–');$('riskTxt').textContent='';return}
+ else{if(!LIVE){R=[];$('svg').innerHTML='';['kRisk','kA','kB'].forEach(k=>$(k).textContent='–');$('riskTxt').textContent='';$('dongu').innerHTML='';return}
   R=LIVE.rows;const a=LIVE.at;$('stamp').textContent=`Canlı · ${a.getDate()} ${AYS[a.getMonth()]} ${String(a.getHours()).padStart(2,'0')}:${String(a.getMinutes()).padStart(2,'0')}`;
   const tot=R.reduce((s,r)=>s+r.B-r.A,0)/R.reduce((s,r)=>s+r.A,0)*100;
   $('status').innerHTML=(Math.abs(tot)<0.5?'Önümüzdeki 48 saatte hava mevsim normallerine yakın; Türkiye tüketimine toplam etkisi %0,5’in altında.':`Önümüzdeki 48 saatte hava, Türkiye tüketimini normale göre <b>${sgn(tot)}</b> ${tot>=0?'yukarı':'aşağı'} itiyor.`)+` Turuncu bant %80 tahmin aralığı: modelin görmediği aylarda 2 gün önceki gerçek tahminlerle test edildi, gerçek tüketimin ortalama %${nf(BANT_KAP,0)}’sini kapsadı (bayram ayları daha zayıf). Kaynak: Open-Meteo güncel tahmini.`}
@@ -488,6 +490,13 @@ function render(){
   $('kB').textContent='≈ '+nf(mwh*BIRIM/1e6)+' mn TL';$('kBl').textContent='önlenebilecek dengesizlik riski (2024 ortalama fiyatıyla)';document.querySelector('.kpi:last-child').classList.add('good')}
  const rg=ranges(R).sort((a,b)=>(b.e-b.s)-(a.e-a.s)).slice(0,3).sort((a,b)=>a.s-b.s);
  $('riskTxt').innerHTML=rg.length?'Şirkete giden uyarı: '+rg.map(q=>`<b>${GN[R[q.s].t.dt.getDay()]} ${hh(R[q.s].t.h)}–${R[q.e].t.h===23?'24:00':hh(R[q.e].t.h+1)}</b> tüketim ${g?'beklenenden':'normalden'} ${q.dir>0?'yüksek':'düşük'}`).join(' · '):'Bu 48 saatte hava etkisi düşük; olağan tahminle devam.';
+ {// Kapalı döngü (canli/dongu.py ile aynı katsayılar): bildirimin beklenen etkisi tahminden düşülür
+  const TEPKI=0.038,ERISIM=0.20,PAY=0.656,d0=R[0].t.dt.getDate(),pen=R.filter(r=>r.t.dt.getDate()!==d0&&r.t.h>=13&&r.t.h<18);
+  const sicak=pen.some(r=>r.risk&&r.dir>0)||Math.max(...pen.map(r=>r.iz))>=32,az=pen.reduce((a,r)=>a+r.B*TEPKI*ERISIM*PAY,0),gun=pen.length?GNU[pen[0].t.dt.getDay()]:'';
+  $('dongu').innerHTML=`<h4>Kapalı döngü: bildirim tahmine geri döner <span class="bd va">Plan, varsayım</span><span class="bd pi">Pilotta ölçülecek</span></h4>`+(sicak&&pen.length?
+   `<p>${gun} 13:00–18:00 için aboneye sıcak uyarısı ${g?'gönderilseydi':'gidiyor'} (İzmir en yüksek ${nf(Math.max(...pen.map(r=>r.iz)),0)}°C). Beklenen azalma <b>≈ ${nf(TEPKI*ERISIM*PAY*100)}%</b> (${nf(az/1000)} GWh); bu miktar pozisyondan düşülür, yoksa kendi bildirimimiz kendi tahminimizi yanıltır.</p>`:
+   `<p>Önümüzdeki gün 13:00–18:00 arasında sıcak riski yok (İzmir 32°C altında, hava etkisi ±%3 içinde): bildirim gönderilmiyor, tahmin düzeltilmiyor.</p>`)+
+   `<small>Hesap: tepki %3,8 (uyarılı günlerde 13–18 arası, Brandon ve ark. 2019, 42 bin hane) × bildirimi alan mesken payı %20 (varsayım) × meskenin görevli portföydeki payı %66 (EPİAŞ 2025). Profilli abonede etki ay toplamına, saatlik ölçülen abonede saatlik pozisyona yansır. Pilotta kontrol grubuyla ölçülen gerçek tepki bu katsayının yerine geçer.</small>`}
  const t0=R[0].t,yarin=R.filter(r=>r.t.dt.getDate()!==t0.dt.getDate()).slice(0,24);
  const ay=t0.m-1,ytd=g?SC[sc].ytd:HANE.slice(0,ay+1).reduce((a,b)=>a+b,0);
  phone(t0,yarin.length?yarin:R.slice(24),g?(sc==='sicak'?6:10):ay,ytd,g?null:1);

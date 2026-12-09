@@ -44,6 +44,10 @@ Amaç: internette bulamadığımız, iki mentorun uzmanlığıyla cevaplanabilec
 6. **Olay kalitesi kuralları:** `canli/olay_kalite.py`'deki beş kural (2 saniye eşiği, dakikada 20 olay, OSOS çelişkisi) makul mü? Doktora çalışmanızda kullanıcı davranışından anomali ayırırken hangi sinyaller işe yaradı; biz neyi kaçırıyoruz?
 7. **Güvenlik ve KVKK:** Anonim sayaç verisi ve olay akışı için şirketin bilgi güvenliği ekibi ilk toplantıda ne soracak? Siber güvenlik tarafında hangi belgeyi (ör. veri akış şeması, şifreleme, erişim kayıtları) hazırlamalıyız?
 
+## İki mentora birden (müşteri görüşmesine köprü)
+
+Henüz hiç müşteri görüşmemiz yok ([müşteri görüşmesi şablonu](musteri-gorusmesi-sablonu.md)). Görüşmenin sonunda: **"Aydem ya da Gediz Perakende'de portföy veya müşteri ilişkileri tarafında bizi kimle tanıştırabilirsiniz?"** Murat Bey'e ek olarak: "Bu soruları bir enerji şirketinde kime sormalıyız, ilk görüşmede neyi sormamalıyız?"
+
 ## Görüşme sonrası
 
 Her cevap ilgili yere işlenecek: refah ayrımı ve pazar büyüklüğü → Analiz 20, 23; hava noktası → Analiz 25; olay kalitesi → `canli/olay_kalite.py`; erişim ve ölçüm → Analiz 23, 24, `docs/katilim-literatur.md`, API; satış modeli ve kuluçka → talep ve finans slaytları; güvenlik → `docs/pilot-veri-talebi.md`.

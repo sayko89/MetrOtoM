@@ -67,6 +67,19 @@ out = {"girdiler": {"bildirim_gunu": GUN_BILDIRIM, "pencere": "18:00–22:00", "
                  "önlenen itiraz yılda {}–{}. Pik düşüşü bölge ölçeğinde birkaç MW: bu katılımda şebeke etkisi iddia etmiyoruz."
                  ).format(g.azalan_MWh_min, g.azalan_MWh_max, "X_TR", g.perakendeci_TL_max, int(g.itiraz_min), int(g.itiraz_max)).replace(",", ".").replace("X_TR", f"{X:.1f}".replace(".", ",")),
        "not": "Değerler katılım ve tepkiyle doğrusal ölçeklenir. Abone tasarrufu üst sınırdır (tüketim azaltma varsayımı; geceye kaydırmada tek zamanlı abonenin faturası değişmez)."}
+# --- literatür kalibrasyonu: katılım × tepki yerine erişim × ITT (bildirim alan TÜM abonelerdeki ortalama etki) ---
+ERISIM = {"dar_%5": 0.05, "varsayim_%20": 0.20, "genis_%56": 0.56}   # E Source 4–7% uygulama indirme; J.D. Power 2023 ABD %56 uygulama kullanımı
+ITT = {"zirve_odakli_rapor_%1,4": 0.014, "zirve_uyarisi_%3,8": 0.038, "odullu_uygulama_%6": 0.06}  # ACEEE 2026 RCT; Brandon 2019; Bailey vd. 2025
+kal = {}
+for ea, e in ERISIM.items():
+    for ia, t in ITT.items():
+        az = pencere_mwh * e * t
+        kal[f"{ea}__{ia}"] = {"ortalama_etki_yuzde": round(e * t * 100, 3), "azalan_MWh": round(az),
+                              "abone_tasarrufu_mn_TL": [round(az * 1000 * TL_ALT / 1e6, 1), round(az * 1000 * TL_UST / 1e6, 1)]}
+out["literatur_kalibrasyonu"] = kal
+out["literatur_notu"] = ("Gerçekçi senaryomuzun ortalama etkisi (%3 × %5–8 = %0,15–0,24), literatürde ölçülen bildirim-alan-herkes etkisinin "
+                         "(%1,4–3,8) %20 erişimle çarpımının (%0,28–0,76) altında: ihtiyatlı uçtayız. Asıl belirsizlik tepki değil erişim "
+                         "(uygulama kullanımı ve bildirim izni); pilotta ilk ölçülecek büyüklük bu.")
 json.dump(out, open(RESULTS / "23_katilim_duyarlilik.json", "w"), ensure_ascii=False, indent=1)
 
 # --- sunum grafiği ---

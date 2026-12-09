@@ -66,5 +66,80 @@
   "pik_dusus_MW": 3.76
  },
  "sonuc": "Katılım %3 iken yazın 37 bildirim gününde yaklaşık 348–556 MWh daha az tüketiliyor; bu abonelerin faturasında yılda ~1,7 mn TL. Perakendeciye doğrudan fiyat değeri küçük (yalnız saatlik ölçülen mesken payı: en fazla 13.793 TL); önlenen itiraz yılda 80–118. Pik düşüşü bölge ölçeğinde birkaç MW: bu katılımda şebeke etkisi iddia etmiyoruz.",
- "not": "Değerler katılım ve tepkiyle doğrusal ölçeklenir. Abone tasarrufu üst sınırdır (tüketim azaltma varsayımı; geceye kaydırmada tek zamanlı abonenin faturası değişmez)."
+ "not": "Değerler katılım ve tepkiyle doğrusal ölçeklenir. Abone tasarrufu üst sınırdır (tüketim azaltma varsayımı; geceye kaydırmada tek zamanlı abonenin faturası değişmez).",
+ "literatur_kalibrasyonu": {
+  "dar_%5__zirve_odakli_rapor_%1,4": {
+   "ortalama_etki_yuzde": 0.07,
+   "azalan_MWh": 162,
+   "abone_tasarrufu_mn_TL": [
+    0.5,
+    0.6
+   ]
+  },
+  "dar_%5__zirve_uyarisi_%3,8": {
+   "ortalama_etki_yuzde": 0.19,
+   "azalan_MWh": 440,
+   "abone_tasarrufu_mn_TL": [
+    1.4,
+    1.7
+   ]
+  },
+  "dar_%5__odullu_uygulama_%6": {
+   "ortalama_etki_yuzde": 0.3,
+   "azalan_MWh": 695,
+   "abone_tasarrufu_mn_TL": [
+    2.3,
+    2.7
+   ]
+  },
+  "varsayim_%20__zirve_odakli_rapor_%1,4": {
+   "ortalama_etki_yuzde": 0.28,
+   "azalan_MWh": 649,
+   "abone_tasarrufu_mn_TL": [
+    2.1,
+    2.5
+   ]
+  },
+  "varsayim_%20__zirve_uyarisi_%3,8": {
+   "ortalama_etki_yuzde": 0.76,
+   "azalan_MWh": 1762,
+   "abone_tasarrufu_mn_TL": [
+    5.7,
+    6.9
+   ]
+  },
+  "varsayim_%20__odullu_uygulama_%6": {
+   "ortalama_etki_yuzde": 1.2,
+   "azalan_MWh": 2782,
+   "abone_tasarrufu_mn_TL": [
+    9.0,
+    10.9
+   ]
+  },
+  "genis_%56__zirve_odakli_rapor_%1,4": {
+   "ortalama_etki_yuzde": 0.784,
+   "azalan_MWh": 1818,
+   "abone_tasarrufu_mn_TL": [
+    5.9,
+    7.1
+   ]
+  },
+  "genis_%56__zirve_uyarisi_%3,8": {
+   "ortalama_etki_yuzde": 2.128,
+   "azalan_MWh": 4933,
+   "abone_tasarrufu_mn_TL": [
+    16.0,
+    19.3
+   ]
+  },
+  "genis_%56__odullu_uygulama_%6": {
+   "ortalama_etki_yuzde": 3.36,
+   "azalan_MWh": 7789,
+   "abone_tasarrufu_mn_TL": [
+    25.2,
+    30.5
+   ]
+  }
+ },
+ "literatur_notu": "Gerçekçi senaryomuzun ortalama etkisi (%3 × %5–8 = %0,15–0,24), literatürde ölçülen bildirim-alan-herkes etkisinin (%1,4–3,8) %20 erişimle çarpımının (%0,28–0,76) altında: ihtiyatlı uçtayız. Asıl belirsizlik tepki değil erişim (uygulama kullanımı ve bildirim izni); pilotta ilk ölçülecek büyüklük bu."
 }

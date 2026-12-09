@@ -433,7 +433,7 @@ const W={istanbul:.45,ankara:.2,izmir:.15,manisa:.05,aydin:.05,denizli:.05,bodru
 const TATIL=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'],BIRIM=264;
 const GN=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],GNU=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const AYS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-const BANT=[-0.0682,0.0732],BANT_KAP=82.1;// canli/aralik.py: bir ayı dışarıda bırak, çapraz kapsama %82.1
+const BANT=[0.003,0.0716],BANT_KAP=80.7,BANT_HAZ=53.3;// canli/aralik.py: zamana sıralı 2025 testi, yüzdelik 15–85, ortalama kapsama %80.7 (Haziran %53.3)
 let mode='canli',view='perakende',sc='sicak',di=0,M=null,LIVE=null,R=[];
 const SUL=[19106,18227,20282,19600,47185,71233,110361,106585,57638,43863,22078,21240],ET=[31,42,100,105,174,236,240,209,151,70,50,29],ETN=[0.7,1.2,2.4,3.3,5.2,7.0,7.4,6.3,4.6,2.0,1.2,0.6];
 const $=id=>document.getElementById(id);
@@ -568,7 +568,7 @@ function render(){
  else{if(!LIVE){R=[];$('svg').innerHTML='';['kRisk','kA','kB'].forEach(k=>$(k).textContent='–');$('riskTxt').textContent='';$('dongu').innerHTML='';return}
   R=LIVE.rows;const a=LIVE.at;$('stamp').textContent=`Canlı · ${a.getDate()} ${AYS[a.getMonth()]} ${String(a.getHours()).padStart(2,'0')}:${String(a.getMinutes()).padStart(2,'0')}`;
   const tot=R.reduce((s,r)=>s+r.B-r.A,0)/R.reduce((s,r)=>s+r.A,0)*100;
-  $('status').innerHTML=(Math.abs(tot)<0.5?'Önümüzdeki 48 saatte hava mevsim normallerine yakın; Türkiye tüketimine toplam etkisi %0,5’in altında.':`Önümüzdeki 48 saatte hava, Türkiye tüketimini normale göre <b>${sgn(tot)}</b> ${tot>=0?'yukarı':'aşağı'} itiyor.`)+` Turuncu bant %80 tahmin aralığı: modelin görmediği aylarda 2 gün önceki gerçek tahminlerle test edildi, gerçek tüketimin ortalama %${nf(BANT_KAP,0)}’sini kapsadı (bayram ayları daha zayıf). Kaynak: Open-Meteo güncel tahmini.`}
+  $('status').innerHTML=(Math.abs(tot)<0.5?'Önümüzdeki 48 saatte hava mevsim normallerine yakın; Türkiye tüketimine toplam etkisi %0,5’in altında.':`Önümüzdeki 48 saatte hava, Türkiye tüketimini normale göre <b>${sgn(tot)}</b> ${tot>=0?'yukarı':'aşağı'} itiyor.`)+` Turuncu bant %80 tahmin aralığı, zamana sıralı testle kalibre edildi: 2025’te her ay, yalnız önceki 12 ayın hatalarıyla kurulan bant gerçek tüketimin ortalama %${nf(BANT_KAP,0)}’ini kapsadı; bayramlı Haziran’da yalnız %${nf(BANT_HAZ,0)}. Bant çizginin üstüne kayık: güncel tüketim girdisi olmayan canlı model, tüketim artışını göremediği için seviyeyi 2025’te ortalama ~%3 düşük tahmin etti. Kaynak: Open-Meteo güncel tahmini.`}
  $('liveNote').style.display=g?'none':'';
  R.forEach(r=>{r.risk=Math.abs(r.B-r.A)/r.A>0.03;r.dir=r.B>r.A?1:-1});
  const nR=R.filter(r=>r.risk).length;$('kRisk').textContent=nR+' / 48';

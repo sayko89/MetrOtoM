@@ -124,7 +124,7 @@ Kurallar:
 - **Ticari kalite:** yaz itiraz zirvesi (MA1, MA2 → MG1, MG2). Kanıt literatürden, bizde ölçülmedi.
 - **2027'de müşteriyi elde tutmak:** sınıra yaklaşan yüksek tüketimli abone (MA3 → MG3). Kanıt yok, varsayım.
 
-Abone için de kazanç küçük ve dağınık: %3 katılım senaryosunda bütün abonelerin toplam fatura tasarrufu yılda 1,1–2,2 mn TL [23]. Aboneye sunduğumuz değer para değil; bilgi ve sürpriz yaşamamak (AA1, AK1).
+Abone için de kazanç küçük ve dağınık: %3 katılım senaryosunda bütün abonelerin toplam fatura tasarrufu yılda 1,1–2,2 mn TL [23]. Literatürdeki etkiyle (%3,8) toplam, bildirimin ulaştığı abone oranına göre 1,4–1,7 (%5) ile 16–19 mn TL (%56) arasında; bu yüzden tek rakam vermiyoruz. Aboneye sunduğumuz değer para değil; bilgi ve sürpriz yaşamamak (AA1, AK1).
 
 **Satış sırası buna göre:**
 1. Portföy tahmini satılır.

@@ -1,0 +1,133 @@
+{
+ "tavan_TL_MWh": {
+  "2024-03..06": 2700,
+  "2024-07..2025-03": 3000,
+  "2025-04..": 3400
+ },
+ "2024": {
+  "saat": 7344,
+  "tavanda_saat_payi_%": {
+   "PTF": 14.4,
+   "SMF": 14.2,
+   "ikisi_birden": 13.8,
+   "herhangi": 14.8
+  },
+  "kazanc_mn_TL": 467.8,
+  "kazanc_degisim_%": -10.1,
+  "kazancin_tavan_saatlerinden_payi_%": 9.0,
+  "tavan_saatlerinde_birim_maliyet_TL_MWh": 114.0,
+  "diger_saatlerde_birim_maliyet_TL_MWh": 412.0,
+  "tavan_dusurulurse": {
+   "tavan_x0.9": {
+    "kazanc_mn_TL": 485.6,
+    "kazanc_degisim_%": -12.3,
+    "kazanc_bugune_gore_%": 104.0
+   },
+   "tavan_x0.8": {
+    "kazanc_mn_TL": 423.7,
+    "kazanc_degisim_%": -12.9,
+    "kazanc_bugune_gore_%": 91.0
+   },
+   "tavan_x0.7": {
+    "kazanc_mn_TL": 328.5,
+    "kazanc_degisim_%": -12.3,
+    "kazanc_bugune_gore_%": 70.0
+   }
+  }
+ },
+ "2025": {
+  "saat": 8760,
+  "tavanda_saat_payi_%": {
+   "PTF": 13.8,
+   "SMF": 31.2,
+   "ikisi_birden": 13.0,
+   "herhangi": 32.0
+  },
+  "kazanc_mn_TL": 622.3,
+  "kazanc_degisim_%": -13.7,
+  "kazancin_tavan_saatlerinden_payi_%": -5.7,
+  "tavan_saatlerinde_birim_maliyet_TL_MWh": 250.0,
+  "diger_saatlerde_birim_maliyet_TL_MWh": 498.0,
+  "tavan_dusurulurse": {
+   "tavan_x0.9": {
+    "kazanc_mn_TL": 638.0,
+    "kazanc_degisim_%": -16.3,
+    "kazanc_bugune_gore_%": 103.0
+   },
+   "tavan_x0.8": {
+    "kazanc_mn_TL": 599.5,
+    "kazanc_degisim_%": -18.3,
+    "kazanc_bugune_gore_%": 96.0
+   },
+   "tavan_x0.7": {
+    "kazanc_mn_TL": 516.2,
+    "kazanc_degisim_%": -19.2,
+    "kazanc_bugune_gore_%": 83.0
+   }
+  }
+ },
+ "yaz_2024": {
+  "saat": 2928,
+  "tavanda_saat_payi_%": {
+   "PTF": 16.5,
+   "SMF": 16.6,
+   "ikisi_birden": 15.9,
+   "herhangi": 17.2
+  },
+  "kazanc_mn_TL": 278.0,
+  "kazanc_degisim_%": -13.5,
+  "kazancin_tavan_saatlerinden_payi_%": 6.6,
+  "tavan_saatlerinde_birim_maliyet_TL_MWh": 108.0,
+  "diger_saatlerde_birim_maliyet_TL_MWh": 372.0,
+  "tavan_dusurulurse": {
+   "tavan_x0.9": {
+    "kazanc_mn_TL": 260.4,
+    "kazanc_degisim_%": -15.1,
+    "kazanc_bugune_gore_%": 94.0
+   },
+   "tavan_x0.8": {
+    "kazanc_mn_TL": 203.3,
+    "kazanc_degisim_%": -14.2,
+    "kazanc_bugune_gore_%": 73.0
+   },
+   "tavan_x0.7": {
+    "kazanc_mn_TL": 144.3,
+    "kazanc_degisim_%": -12.7,
+    "kazanc_bugune_gore_%": 52.0
+   }
+  }
+ },
+ "yaz_2025": {
+  "saat": 2928,
+  "tavanda_saat_payi_%": {
+   "PTF": 11.6,
+   "SMF": 40.0,
+   "ikisi_birden": 11.1,
+   "herhangi": 40.5
+  },
+  "kazanc_mn_TL": 375.9,
+  "kazanc_degisim_%": -21.9,
+  "kazancin_tavan_saatlerinden_payi_%": 2.4,
+  "tavan_saatlerinde_birim_maliyet_TL_MWh": 239.0,
+  "diger_saatlerde_birim_maliyet_TL_MWh": 443.0,
+  "tavan_dusurulurse": {
+   "tavan_x0.9": {
+    "kazanc_mn_TL": 382.9,
+    "kazanc_degisim_%": -26.9,
+    "kazanc_bugune_gore_%": 102.0
+   },
+   "tavan_x0.8": {
+    "kazanc_mn_TL": 360.7,
+    "kazanc_degisim_%": -31.2,
+    "kazanc_bugune_gore_%": 96.0
+   },
+   "tavan_x0.7": {
+    "kazanc_mn_TL": 313.8,
+    "kazanc_degisim_%": -33.4,
+    "kazanc_bugune_gore_%": 83.0
+   }
+  }
+ },
+ "tavan_yukseltilirse": "Tavansız fiyat bilinmiyor. Tavanda kırpılan saatlerde gerçek PTF ve SMF en az tavan kadar olurdu; SMF PTF'den ayrışabilir ve açığın birim cezası %3'ün üstüne çıkar. Bu yüzden tavan yükselirse tahmin kazancının küçülmesi beklenmez; bugünkü hesap bu yönde ihtiyatlıdır.",
+ "sonuc": "Kazanç tavana bağlı değil. Saatlerin 2024'te %15'inde, 2025'te %32'sinde PTF ya da SMF tavanda; ama tahmin kazancının 2024'te yalnız %9'u bu saatlerden geliyor, 2025'te bu saatlerin katkısı yok (−%6). Tavanda iki fiyat birleşince açığın birim maliyeti düşüyor (2025: tavan saatlerinde 250, diğer saatlerde 498 TL/MWh). Tavan %30 düşürülse kazanç bugünkünün %70'ine (2024) ve %83'üne (2025) iner, oransal azalma ise korunur (−%12, −%19). Tavan yükselirse kazancın küçülmesi beklenmez."
+}

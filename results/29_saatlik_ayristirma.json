@@ -1,0 +1,57 @@
+{
+ "tum_2025": {
+  "duz": {
+   "saatlik_MAPE": 12.72,
+   "gunluk_MAPE": 6.14
+  },
+  "takvim": {
+   "saatlik_MAPE": 3.13,
+   "gunluk_MAPE": 2.81
+  },
+  "takvim_hava": {
+   "saatlik_MAPE": 2.68,
+   "gunluk_MAPE": 2.23
+  }
+ },
+ "yaz": {
+  "duz": {
+   "saatlik_MAPE": 13.38,
+   "gunluk_MAPE": 7.56
+  },
+  "takvim": {
+   "saatlik_MAPE": 3.49,
+   "gunluk_MAPE": 3.19
+  },
+  "takvim_hava": {
+   "saatlik_MAPE": 3.32,
+   "gunluk_MAPE": 2.89
+  }
+ },
+ "sicak_gunler": {
+  "duz": {
+   "saatlik_MAPE": 12.79
+  },
+  "takvim": {
+   "saatlik_MAPE": 3.44
+  },
+  "takvim_hava": {
+   "saatlik_MAPE": 2.58
+  }
+ },
+ "aksam_18_22_yaz": {
+  "duz": {
+   "saatlik_MAPE": 10.21,
+   "gunluk_aksam_toplami_MAPE": 10.17
+  },
+  "takvim": {
+   "saatlik_MAPE": 3.05,
+   "gunluk_aksam_toplami_MAPE": 3.02
+  },
+  "takvim_hava": {
+   "saatlik_MAPE": 2.89,
+   "gunluk_aksam_toplami_MAPE": 2.78
+  }
+ },
+ "sonuc": "Yalnız aylık toplam bilinirken 2025 saatlik tüketimi geri kuruldu (model 2024 ile eğitildi). Yazın saatlik hata: düz %13,38, takvim şablonu %3,49, takvim+hava %3,32; günlük hata takvimde %3,19, havayla %2,89. Sıcak günlerde takvim %3,44, havayla %2,58.",
+ "not": "Türkiye geneli sınama. Bölgede aynı yöntem il aylık tüketimi ve ilin saatlik havasıyla çalışır; ama bölgenin saatlik şekli ulusaldan farklıdır (sanayi payı, sulama, turizm). Bu sınama yöntemin aylık toplamdan saatlik şekli havayla kurabildiğini gösterir; bölgesel şeklin doğruluğunu göstermez. Bölgesel doğrulama pilotta."
+}

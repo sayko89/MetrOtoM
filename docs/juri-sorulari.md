@@ -177,16 +177,22 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 
 **43. Bildirimler tüketim davranışını gerçekten değiştirir mi, abone bildirim yorgunluğuna düşmez mi?**
 → Etkiyi ihtiyatlı varsaydık: abonelerin yalnız %3'ü uyup akşam tüketimini %5–8 azaltsa (ortalama %0,15–0,24; literatürde uyarı alan tüm hanelerde ölçülen etki %3,8), yazın 37 bildirim gününde 348–556 MWh daha az tüketim, abonelerin faturasında yılda 1,1–2,2 mn TL ve 80–118 önlenen fatura itirazı çıkıyor [Analiz 23]. Perakendeciye doğrudan fiyat değerini küçük bulduk ve öyle söylüyoruz. Yorgunluk için sabit kota yerine dinamik bütçe kurduk: risk eşiği aşılmadıkça bildirim yok, aynı gerekçeyle 48 saat bekleme, üç sessiz uyarıdan sonra ay sonuna kadar yalnız özet. 92 günlük gerçek 2024 yazında ve iki sıcak dalgalı stres testinde, %95 standart + %5 OSOS sayaçlı 1.000 abonede bildirimler %69–72 azaldı, uyan abonelerin sıcak bloklarının %99–100'ü yine yakalandı [Analiz 24]. 1 Ocak 2027'den itibaren mesken son kaynak limiti yıllık 3.000 kWh (EPDK, 30 Ekim 2026); %70 olasılık eşiği bu sınırı aşacak aboneleri yaz içinde yakalayamadığı için eşiği %50 yaptık, gerçek 2024 senaryosunda hepsi yaz sonuna 72 gün kala ve yanlış alarmsız uyarıldı. Aboneler sentetik; etkileşim ve tepki oranları pilotta ölçülecek.
-
+ Toplam abone tasarrufunu tek rakamla vermiyoruz, çünkü bildirimin kaç aboneye ulaştığına bağlı: literatürdeki %3,8 etkiyle, ulaşma %5 ise yılda 1,4–1,7, %20 ise 5,7–6,9, %56 ise 16–19 mn TL [23]. İlk ölçeceğimiz şey ulaşma oranı.
 
 **44. Projeniz neden başarısız olabilir? En riskli varsayımınız ne?**
 → Bütün varsayımlarımızı kanıt, sınama, eşik ve "tutmazsa" ile bir tabloda tutuyoruz ([varsayım kaydı](varsayim-kaydi.md)). En riskli üçü: perakendecinin ödeme isteği (henüz kanıt yok, ilk işimiz müşteri görüşmesi), bildirimin aboneye ulaşma oranı (abone tarafındaki kazanç bununla orantılı) ve pilot verisi. En sağlam olanı tahmin kazancı: iki yıl gerçek veriyle sınandı [27]. Şirketin portföyünde yazın dengesizlik maliyetinde en az −%5 çıkmazsa ve perakendecide niyet yoksa perakendeci tarafını bırakırız.
 
 **45. Çift kullanımı tek bir örnekle gösterebilir misiniz?**
-→ 25 Temmuz 2025. İki gün önceki tahmin İzmir'de 42,8°C gösteriyordu (gerçekleşen 41,5°C). Şirket tarafında 48 saatlik yanlış tahmin bedeli −%51 [27]. Aynı sabah aboneye ertesi akşam 18–22 için uyarı gidiyor; o saatlerde PTF ve SMF tavanda (3.400 TL/MWh), yani abonenin azalttığı her kWh şirketin en pahalı açığını küçültüyor. Aynı haftanın ilk üç günü kötü, hafta toplamı −%25; demoda hepsi açık.
+→ 25 Temmuz 2025. İki gün önceki tahmin İzmir'de 42,8°C gösteriyordu (gerçekleşen 41,5°C). Şirket tarafında 48 saatlik yanlış tahmin bedeli −%51 [27]. Aynı sabah aboneye ertesi akşam 18–22 için uyarı gidiyor; o saatlerde PTF ve SMF tavanda (3.400 TL/MWh), yani abonenin azalttığı her kWh şirketin günün en pahalı saatindeki alımını azaltıyor. Aynı haftanın ilk üç günü kötü, hafta toplamı −%25; demoda hepsi açık.
 
 **46. Projeniz ne kadar olgun? Kodunuz açıksa sizi ne koruyor?**
 → KTH hazırlık seviyeleriyle kendimizi değerlendirdik: teknoloji 4 (iki yıl gerçek veriyle geriye dönük test), müşteri 2 (ihtiyaç kamu verisiyle tanımlı, müşteri görüşmesi henüz yok), iş modeli kâğıt üzerinde 4, ekip 4, finansman 2 ([hazırlık seviyeleri](inovasyon-hazirlik-seviyeleri.md)). En büyük açığımız müşteri, bir sonraki işimiz teknik değil görüşme. Kodu bilerek açık tuttuk, çünkü kanıtın tekrar üretilebilir olması jüri için daha değerli. Korunacak olan kod değil: şirkete özel eğitilmiş model, şirket verisiyle yapılan kalibrasyon, veri entegrasyonu ve meteoroloji uzmanlığı. Bunlar pilotla birlikte gelir ve depoya girmez.
+
+**47. Tasarrufunuz fiyat tavanına mı bağlı? Tavan değişirse ne olur?**
+→ Hayır. Saatlerin 2025'te %32'sinde PTF ya da SMF tavanda, ama tahmin kazancımızın bu saatlerden gelen payı 2024'te %9, 2025'te sıfır. Tavanda iki fiyat birleştiği için açığın cezası küçülüyor; kazanç diğer saatlerden geliyor. Tavan %30 düşse kazanç bugünkünün %70–83'üne iner ama oransal azalma korunur; tavan yükselirse küçülmesi beklenmez [28].
+
+**48. Bölgenin saatlik verisi yoksa bölgesel saatlik tahmini nasıl kuracaksınız?**
+→ İl bazında aylık tüketim açık (EPİAŞ). Aylık toplamı saatlik hava ve takvimle saatlere bölüyoruz. Yöntemi saatlik gerçeğin bilindiği yerde, Türkiye genelinde sınadık: yalnız aylık toplamdan 2025'i geri kurunca yazın saatlik hata %3,3, sıcak günlerde %2,6; hava girmeyen takvim şablonunda %3,4 [29]. Bu yöntemin işlediğini gösterir, bölgenin şeklini değil; bölgesel doğrulama şirket verisiyle pilotta.
 ---
 
 ## Ezberlenecek 5 cevap

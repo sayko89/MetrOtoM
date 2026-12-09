@@ -193,6 +193,27 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 
 **48. Bölgenin saatlik verisi yoksa bölgesel saatlik tahmini nasıl kuracaksınız?**
 → İl bazında aylık tüketim açık (EPİAŞ). Aylık toplamı saatlik hava ve takvimle saatlere bölüyoruz. Yöntemi saatlik gerçeğin bilindiği yerde, Türkiye genelinde sınadık: yalnız aylık toplamdan 2025'i geri kurunca yazın saatlik hata %3,3, sıcak günlerde %2,6; hava girmeyen takvim şablonunda %3,4 [29]. Bu yöntemin işlediğini gösterir, bölgenin şeklini değil; bölgesel doğrulama şirket verisiyle pilotta.
+
+## 7. Uzman bakış açıları (10 Aralık geri bildirimi)
+
+**49. (Enerji alım ekibi) "Benim ekibim zaten hava verisi kullanıyor; ben ne kazanırım?"**
+→ Doğru soru, ve ön testimiz bunu henüz cevaplamıyor: karşılaştırmamız hava girdisiz bir modelle [27]. Sizin tahmininiz muhtemelen ondan iyi, yani gerçek kazanç daha küçük çıkabilir. Bu yüzden pilotta ana karşılaştırma sizin bugünkü tahmininiz: saatlik, gerçek tüketim, o anda bilinen net pozisyon ve döneme uygun uzlaştırma kurallarıyla; açık ve fazla pozisyon ayrı raporlanır. İlk adım canlı entegrasyon değil, 4 haftalık geriye dönük test; sonuç sizin tahmininizi geçmezse lisans konuşmayız.
+
+**50. (Teknik mentor) "Her saat için 48 saat önceden mi tahmin ettiniz, yoksa tek seferde önümüzdeki 48 saati mi?"**
+→ Ön testte her saat, o saat için 2 gün önce koşulmuş hava modelinin tahminini kullandı (Open-Meteo previous_day2); yani her saatte ~48 saatlik sabit ufuk. Bu, gerçek işletmedeki "her gün tek yayın anı, 1–48 saat ufuk" düzeninin birebir aynısı değil; yakın saatler bizde olduğundan zor test edildi. Pilotta yayın anını sabitliyoruz (örneğin 10:00) ve hatayı 1–24 ve 25–48 saat için ayrı veriyoruz [pilot protokolü].
+
+**51. (Teknik mentor) "Canlı ekrandaki %80 aralığı gerçekten %80 mi?"**
+→ Önceki sürümde değildi: ortalama %82 kapsıyordu ama Haziran'da %46; üstelik eski canlı model için ve zamana sıralı olmayan bir yöntemle kurulmuştu. Bugünkü canlı model için zamana sıralı yeniden kalibre ettik: 2025'in her ayı için bant yalnız önceki 12 ayın hatalarından kuruldu; ortalama kapsama %81, ama bayramlı Haziran'da hâlâ %53 [canli/aralik.py]. Test bir şeyi daha gösterdi: güncel tüketim girdisi olmayan canlı model tüketim artışını göremediği için seviyeyi 2025'te ortalama ~%3 düşük tahmin etti; bant bunu içeriyor. Pilotta şirketin güncel tüketim verisi gelince bu sapma kapanır; bayram günleri için ayrı düzeltme gerekir.
+
+**52. (Meteoroloji mentoru) "Derece-saat, termal gecikme, MODIS ve ET₀'dan hangisi sonuca gerçekten katkı verdi?"**
+→ OZNITELIK_CEVAP
+
+**53. (Müşteri deneyimi) "Yüksek fatura ile tedarikçi değiştirme riskini nasıl ayırıyorsunuz?"**
+→ Şu an ayırmıyoruz ve öyle iddia etmiyoruz. İlk sürümdeki liste yalnız "beklenen yüksek fatura riski": tüketimi geçmiş aylara göre belirgin artacak aboneler. Tedarikçi değiştirme tahmini için gerçek geçiş etiketleri ve doğrulama gerekir; pilot veri talebimizde var. Bildirimin etkisini rastgele kontrol grubuyla ölçeceğiz: 1.000 abone başına itiraz ve şikâyet, sayaç verisi olan grupta kWh değişimi (puant 17–22 ayrı).
+
+**54. (Yatırım ve kurum içi sponsor) "Kim ödeyecek, ne kadar fayda elde edecek?"**
+→ Ödeyen perakende şirketi; bütçe sahibi enerji alım ve portföy ekibi, çünkü fayda onların dengesizlik maliyetinde. Ön testte fayda MWh başına ≈1,8 TL (2025, Türkiye geneli, hava girdisiz modele göre) [27]; her 1 TWh saatlik portföy için yılda ≈1,8 mn TL. Gerçek rakamı pilotta sizin tahmininize ve portföyünüze göre ölçüyoruz; lisans fiyatını bu ölçülen faydayla konuşuyoruz. Abone bildirimi ikinci aşama, müşteri deneyimi ekibinin bütçesiyle ve itiraz göstergesiyle ölçülür.
+
 ---
 
 ## Ezberlenecek 5 cevap
@@ -203,4 +224,4 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 4. **"En büyük sınırlılığınız?"** → Bölge bazlı saatlik veriye erişim; pilotun ilk işi bu.
 5. **"En büyük değeriniz?"** → Sıcağı tahmin etmek değil, tahmini perakendecinin ve abonenin eylemine dönüştürmek.
 
-**Tek cümle:** *MetrOtoM, havayı 48 saat önceden okuyarak perakendeciye pozisyonunu, aboneye faturasını önceden gösterir; abone tüketimini azaltıp kaydırdıkça dengesizlik maliyeti ve müşteri kaybı birlikte düşer.*
+**Tek cümle:** *MetrOtoM, havayı 48 saat önceden okuyarak perakendeciye pozisyonunu, aboneye faturasını önceden gösterir; abone tüketimini azaltıp kaydırdıkça dengesizlik maliyeti ve fatura şoku birlikte azalır; ne kadar azaldığını pilotta kontrol grubuyla ölçeriz.*

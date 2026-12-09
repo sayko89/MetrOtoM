@@ -149,7 +149,7 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 → Aylık analizler ön bulgu; bunu açıkça söylüyoruz. Saatlik test ise binlerce saat üzerinde (Mart–Aralık 2024, 7.344 saat) ve iki ayrı hava kaynağıyla tutarlı.
 
 **35. Bunu şu an çalışırken görebilir miyiz?**
-→ Evet: [sayko89.github.io/MetrOtoM](https://sayko89.github.io/MetrOtoM/). Sayfa güncel hava tahminini çekip önümüzdeki 48 saatin hava kaynaklı tüketim riskini tarayıcıda hesaplıyor. Canlı modelde güncel tüketim verisi olmadığı için gecikmeli tüketim yok; görmediği Ekim–Aralık 2024'te ortalama hatası %5,1. "Geçmişte doğrula" sekmesi gerçekleşen tüketimle karşılaştırmayı gösteriyor.
+→ Evet: [sayko89.github.io/MetrOtoM](https://sayko89.github.io/MetrOtoM/). Sayfa güncel hava tahminini çekip önümüzdeki 48 saatin hava kaynaklı tüketim riskini tarayıcıda hesaplıyor. Canlı modelde güncel tüketim verisi olmadığı için gecikmeli tüketim yok; 2024–2025 verisiyle eğitildi, görmediği Ekim–Aralık 2025'te ortalama hatası %2,3. "Geçmişte doğrula" sekmesi 2024 ve 2025 sıcak dalgalarında ve 2024 soğuk havasında gerçekleşen tüketimle karşılaştırmayı gösteriyor.
 
 **36. Ne zaman kâra geçersiniz?**
 → Temel senaryoda 2. yıl: gelir 4,7, gider 3,0 mn TL. 1. yıl gideri (1,34 mn TL) BİGG ile karşılanıyor; ayda ~112 bin TL harcamayla 12 ay pist.

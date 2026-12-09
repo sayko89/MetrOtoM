@@ -432,7 +432,7 @@ function draw(){
  R.forEach((r,i)=>{if(r.risk)g+=`<rect x="${x(i)-bw/2}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="rgba(235,104,52,.16)"/>`});
  const step=(hi-lo)/4;for(let k=0;k<=4;k++){const v=lo+step*k;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${nf(v/1000,W<520?0:1)}</text>`}
  g+=`<text x="${pl+6}" y="${pt+14}" font-size="12" fill="var(--mute)">GWh</text>`;
- R.forEach((r,i)=>{if(r.t.h%6||(W<520&&r.t.h%12)||(W<520&&i>n-4))return;g+=`<text x="${x(i)}" y="${H-10}" text-anchor="${i>n-3?'end':i<2?'start':'middle'}" font-size="12" fill="var(--mute)">${r.t.h===0?GN[r.t.dt.getDay()]+' ':''}${hh(r.t.h)}</text>`;if(r.t.h===0&&i)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="2 4"/>`});
+ R.forEach((r,i)=>{if(r.t.h%6||(W<520&&r.t.h%12)||(W<520&&i>n-4))return;g+=`<text x="${x(i)}" y="${H-10}" text-anchor="${i>n-3?'end':i<2?'start':'middle'}" font-size="12" fill="var(--mute)">${r.t.h===0?GN[r.t.dt.getDay()]+(W<520?'':' '):''}${r.t.h===0&&W<520?'':hh(r.t.h)}</text>`;if(r.t.h===0&&i)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${pt}" y2="${H-pb}" stroke="var(--mute)" stroke-dasharray="2 4"/>`});
  const path=k=>R.map((r,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(r[k]).toFixed(1)).join(' ');
  if(R[0].y==null){const up=R.map((r,i)=>x(i).toFixed(1)+' '+y(r.B*(1+BANT[1])).toFixed(1)),dn=R.map((r,i)=>x(i).toFixed(1)+' '+y(r.B*(1+BANT[0])).toFixed(1)).reverse();g+=`<path d="M${up.join(' L')} L${dn.join(' L')} Z" fill="rgba(235,104,52,.13)" stroke="none"/>`}
  if(R[0].y!=null)g+=`<path d="${path('y')}" fill="none" stroke="var(--gr)" stroke-width="2.5"/>`;
@@ -491,12 +491,12 @@ function render(){
  const rg=ranges(R).sort((a,b)=>(b.e-b.s)-(a.e-a.s)).slice(0,3).sort((a,b)=>a.s-b.s);
  $('riskTxt').innerHTML=rg.length?'Şirkete giden uyarı: '+rg.map(q=>`<b>${GN[R[q.s].t.dt.getDay()]} ${hh(R[q.s].t.h)}–${R[q.e].t.h===23?'24:00':hh(R[q.e].t.h+1)}</b> tüketim ${g?'beklenenden':'normalden'} ${q.dir>0?'yüksek':'düşük'}`).join(' · '):'Bu 48 saatte hava etkisi düşük; olağan tahminle devam.';
  {// Kapalı döngü (canli/dongu.py ile aynı katsayılar): bildirimin beklenen etkisi tahminden düşülür
-  const TEPKI=0.038,ERISIM=0.20,PAY=0.656,d0=R[0].t.dt.getDate(),pen=R.filter(r=>r.t.dt.getDate()!==d0&&r.t.h>=13&&r.t.h<18);
-  const sicak=pen.some(r=>r.risk&&r.dir>0)||Math.max(...pen.map(r=>r.iz))>=32,az=pen.reduce((a,r)=>a+r.B*TEPKI*ERISIM*PAY,0),gun=pen.length?GNU[pen[0].t.dt.getDay()]:'';
+  const TEPKI=0.038,ERISIM=0.20,PAY=0.656,d0=R[0].t.dt.getDate(),pen=R.filter(r=>r.t.dt.getDate()!==d0&&r.t.h>=18&&r.t.h<22);
+  const ert=R.filter(r=>r.t.dt.getDate()!==d0).slice(0,24),sicak=ert.some(r=>r.risk&&r.dir>0)||Math.max(...ert.map(r=>r.iz))>=32,az=pen.reduce((a,r)=>a+r.B*TEPKI*ERISIM*PAY,0),gun=pen.length?GNU[pen[0].t.dt.getDay()]:'';
   $('dongu').innerHTML=`<h4>Kapalı döngü: bildirim tahmine geri döner <span class="bd va">Plan, varsayım</span><span class="bd pi">Pilotta ölçülecek</span></h4>`+(sicak&&pen.length?
-   `<p>${gun} 13:00–18:00 için aboneye sıcak uyarısı ${g?'gönderilseydi':'gidiyor'} (İzmir en yüksek ${nf(Math.max(...pen.map(r=>r.iz)),0)}°C). Beklenen azalma <b>≈ ${nf(TEPKI*ERISIM*PAY*100)}%</b> (${nf(az/1000)} GWh); bu miktar pozisyondan düşülür, yoksa kendi bildirimimiz kendi tahminimizi yanıltır.</p>`:
-   `<p>Önümüzdeki gün 13:00–18:00 arasında sıcak riski yok (İzmir 32°C altında, hava etkisi ±%3 içinde): bildirim gönderilmiyor, tahmin düzeltilmiyor.</p>`)+
-   `<small>Hesap: tepki %3,8 (uyarılı günlerde 13–18 arası, Brandon ve ark. 2019, 42 bin hane) × bildirimi alan mesken payı %20 (varsayım) × meskenin görevli portföydeki payı %66 (EPİAŞ 2025). Profilli abonede etki ay toplamına, saatlik ölçülen abonede saatlik pozisyona yansır. Pilotta kontrol grubuyla ölçülen gerçek tepki bu katsayının yerine geçer.</small>`}
+   `<p>${gun} 18:00–22:00 için aboneye sıcak uyarısı ${g?'gönderilseydi':'gidiyor'} (İzmir en yüksek ${nf(Math.max(...ert.map(r=>r.iz)),0)}°C). Öğleden sonra değil akşam: yazın 13–18 güneş yüzünden ucuz, 18–22 pahalı ve üç zamanlı tarifenin puantı. Beklenen azalma <b>≈ ${nf(TEPKI*ERISIM*PAY*100)}%</b> (${nf(az/1000)} GWh); bu miktar pozisyondan düşülür, yoksa kendi bildirimimiz kendi tahminimizi yanıltır.</p>`:
+   `<p>Ertesi gün sıcak riski yok (İzmir 32°C altında, hava etkisi ±%3 içinde): bildirim gönderilmiyor, tahmin düzeltilmiyor.</p>`)+
+   `<small>Hesap: tepki %3,8 (Brandon ve ark. 2019, 42 bin hane; 13–18 için ölçüldü, 18–22 için aynısını varsayıyoruz) × bildirimi alan mesken payı %20 (varsayım) × meskenin görevli portföydeki payı %66 (EPİAŞ 2025). Profilli abonede etki ay toplamına, saatlik ölçülen abonede saatlik pozisyona yansır. Pilotta kontrol grubuyla ölçülen gerçek tepki bu katsayının yerine geçer.</small>`}
  const t0=R[0].t,yarin=R.filter(r=>r.t.dt.getDate()!==t0.dt.getDate()).slice(0,24);
  const ay=t0.m-1,ytd=g?SC[sc].ytd:HANE.slice(0,ay+1).reduce((a,b)=>a+b,0);
  phone(t0,yarin.length?yarin:R.slice(24),g?(sc==='sicak'?6:10):ay,ytd,g?null:1);

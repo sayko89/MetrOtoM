@@ -1,0 +1,105 @@
+{
+ "itiraz_2023": {
+  "aylik": [
+   2031,
+   1806,
+   1861,
+   1309,
+   1357,
+   1197,
+   1779,
+   1641,
+   1523,
+   1510,
+   1480,
+   1620
+  ],
+  "tepe_ay": 1,
+  "agustos_haziran_orani": 1.37
+ },
+ "itiraz_2024": {
+  "aylik": [
+   1735,
+   1485,
+   1410,
+   1155,
+   1321,
+   1536,
+   2242,
+   2485,
+   1825,
+   642,
+   572,
+   830
+  ],
+  "tepe_ay": 8,
+  "agustos_haziran_orani": 1.62
+ },
+ "itiraz_2025": {
+  "aylik": [
+   805,
+   720,
+   875,
+   804,
+   787,
+   816,
+   1415,
+   1908,
+   795,
+   468,
+   459,
+   658
+  ],
+  "tepe_ay": 8,
+  "agustos_haziran_orani": 2.34
+ },
+ "korelasyon": {
+  "2025_itiraz_ile_izmir_mesken_tuketimi_ayni_ay": 0.91,
+  "2025_itiraz_ile_sicaklik_ayni_ay": 0.61,
+  "2024_oca_eyl_itiraz_ile_onceki_ay_sicaklik": 0.83,
+  "2024_oca_eyl_itiraz_ile_ayni_ay_sicaklik": 0.57,
+  "not": "12 ve 9 aylık küçük örneklem; ilişki nedensellik kanıtı değil. Ekim 2024'teki tanım kırılması nedeniyle 2024 Ocak–Eylül ayrı alındı."
+ },
+ "sikayet_K2_binde_2025": {
+  "aylik": [
+   1.39,
+   2.98,
+   1.55,
+   0.76,
+   1.57,
+   0.87,
+   2.03,
+   5.93,
+   1.51,
+   0.87,
+   0.7,
+   1.16
+  ],
+  "agustos": 5.93,
+  "yil_medyani": 1.45
+ },
+ "2026_K10_ikili_anlasma_kurma_sikayeti": {
+  "2026-01": 0,
+  "2026-02": 0,
+  "2026-03": 13,
+  "2026-04": 17,
+  "2026-05": 18,
+  "2026-06": 16,
+  "2026-07": 58,
+  "2026-08": 339,
+  "2026-09": 490,
+  "2026-10": 264
+ },
+ "2026_rapordaki_tuketici_sayisi": {
+  "2026-01": 29280,
+  "2026-02": 30508,
+  "2026-03": 35063,
+  "2026-04": 35063,
+  "2026-05": 35063,
+  "2026-06": 49393,
+  "2026-07": 53877,
+  "2026-08": 71329,
+  "2026-09": 81035,
+  "2026-10": 85608
+ }
+}

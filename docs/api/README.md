@@ -1,6 +1,6 @@
 # MetrOtoM API (taslak)
 
-Hakem görüşü: ekip Samsun'da; Ege'deki saha doğrulaması ve mobil uygulama API entegrasyonu yakın koordinasyon istiyor. Entegrasyonun büyük kısmı uzaktan yapılabilir. Bu klasör, şirketin sistemleriyle nasıl bağlanacağımızı bugünden tanımlar.
+Hakem görüşü: ekip Ege dışında; Ege'deki saha doğrulaması ve mobil uygulama API entegrasyonu yakın koordinasyon istiyor. Entegrasyonun büyük kısmı uzaktan yapılabilir. Bu klasör, şirketin sistemleriyle nasıl bağlanacağımızı bugünden tanımlar.
 
 - [`openapi.yaml`](openapi.yaml): API sözleşmesi (OpenAPI 3.0). Swagger Editor'e (https://editor.swagger.io) yapıştırarak okunabilir.
 - [`ornek-tahmin.json`](ornek-tahmin.json): `/portfoy/tahmin` için örnek çıktı (canlı modelle, 16–17 Temmuz 2025 havası).

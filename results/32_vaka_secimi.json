@@ -1,0 +1,34 @@
+{
+ "en_sicak_hafta_2025": {
+  "bas": "2025-07-23",
+  "son": "2025-07-29",
+  "nat_at_7g_ort": 31.07,
+  "dengesizlik_A_mn_TL": 119.5,
+  "dengesizlik_B_mn_TL": 77.5,
+  "degisim_%": -35.1,
+  "gunluk_degisim_%": {
+   "2025-07-23": 90.0,
+   "2025-07-24": 11.7,
+   "2025-07-25": -49.3,
+   "2025-07-26": -53.1,
+   "2025-07-27": -33.5,
+   "2025-07-28": -58.9,
+   "2025-07-29": -45.6
+  }
+ },
+ "en_sicak_48_saat": {
+  "bas": "2025-07-27",
+  "son": "2025-07-28",
+  "dengesizlik_A_mn_TL": 45.6,
+  "dengesizlik_B_mn_TL": 27.3,
+  "degisim_%": -40.1
+ },
+ "sicak_gun_esigi_2024": {
+  "esik_nat_at_C": 34.6,
+  "gun_sayisi": 25
+ },
+ "sicak_gun_esigi_2025": {
+  "esik_nat_at_C": 34.4,
+  "gun_sayisi": 25
+ }
+}

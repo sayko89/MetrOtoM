@@ -318,6 +318,8 @@ MODIS verisini yeniden üretmek için [`gee/kentsel_isi_adasi.js`](gee/kentsel_i
 | [`docs/bildirim-tasarimi.md`](docs/bildirim-tasarimi.md) | Abone bildirimi: literatür, bildirim yorgunluğuna karşı altı ilke, kontrol gruplu ölçüm |
 | [`docs/api/`](docs/api) | API sözleşmesi (OpenAPI) ve örnek çıktı: uzaktan entegrasyon |
 | [`docs/juri-sorulari.md`](docs/juri-sorulari.md) | Jüri soruları ve ölçülmüş rakamlarla cevaplarımız |
+| [`docs/hakem-elestiri-esleme.md`](docs/hakem-elestiri-esleme.md) | Hakem eleştirisi → değişiklik → kanıt → pilotta ölçülecek sonuç; altı zor soru |
+| [`docs/sunum-taslak/`](docs/sunum-taslak/) | 4 dakikalık yatırım sunumu taslağı (8 ana slayt + ek), süreli konuşma metni ve PDF |
 | [`assets/`](assets) | README görselleri; [`assets/ekran/`](assets/ekran) canlı demo ve sunum ekran görüntüleri |
 
 ## Veri kaynakları

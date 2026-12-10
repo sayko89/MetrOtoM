@@ -35,7 +35,7 @@
 
 <br>
 
-**Ekip:** Safiye Özkan · Zeynep Dikbaş · Nida Özen · Ceyda Köprülü (Samsun Üniversitesi) · **Tema:** Yapay Zekâ ve Otonom Enerji Sistemleri · **Etkinlik:** Yenilikçi Fikirler Kampı 2026 (Ege Teknopark · Aydem Perakende · Gediz Perakende)
+**Ekip:** Safiye Özkan · Zeynep Dikbaş · Nida Özen · Ceyda Köprülü · **Tema:** Yapay Zekâ ve Otonom Enerji Sistemleri · **Etkinlik:** Yenilikçi Fikirler Kampı 2026 (Ege Teknopark · Aydem Perakende · Gediz Perakende)
 
 **MetrOtoM**, meteorolojik tahminleri ve iklimsel parametreleri makine öğrenmesiyle birleştirip perakende abone portföyünün saatlik tüketimini 48 saat önceden, belirsizlik aralığıyla birlikte tahmin eder. Tek bir tahmin motorundan iki çıktı üretir:
 

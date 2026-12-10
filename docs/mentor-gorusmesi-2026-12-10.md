@@ -32,7 +32,7 @@ Amaç: internette bulamadığımız, iki mentorun uzmanlığıyla cevaplanabilec
 5. **3.000 kWh sınırı:** 2027'de yüksek tüketimli gruba geçecek mesken abonelerinin bölgesel dağılımını (il, gelir düzeyi) tahmin etmek için hangi veri ya da yöntemi önerirsiniz? Hedeflememiz buna dayanıyor.
 6. **Girdi-çıktı ile dolaylı etki:** Sizin de içinde olduğunuz İzmir bölgesel girdi-çıktı çalışmasını (İZKA için hazırlanan tablo) kullanarak sıcak dalgasının ticarethane maliyetine dolaylı etkisini örnek düzeyde göstermek doğru olur mu? Tabloyu paylaşabilir misiniz; İzmir dışındaki dört il için hangi uyarlama savunulabilir? (Şu an hiçbir çarpan kullanmıyoruz.)
 7. **Hava noktası:** Analiz 25'te beş nokta ortalaması tek noktadan iyi çıktı. Sensör yerleşimi çalışmanızdaki yöntem (ör. kapsama ya da ağırlıklandırma) noktaları tüketime ya da nüfusa göre ağırlıklandırmamız için uygun mu?
-8. **Hakem eleştirisi "Samsun'dan Ege'ye":** Bölge dışından gelen bir ekibin bölgesel ekonomiye katkısını anlatırken neyi vurgulamalıyız?
+8. **Hakem eleştirisi "Ege dışından bir ekip":** Bölge dışından gelen bir ekibin bölgesel ekonomiye katkısını anlatırken neyi vurgulamalıyız?
 
 ## Murat Ödemiş'e sorular (girişim, ürün, mobil analitik)
 

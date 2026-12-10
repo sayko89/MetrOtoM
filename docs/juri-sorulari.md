@@ -223,6 +223,10 @@ Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri
 **55. "Vakaları nasıl seçtiniz? 25 Temmuz'u işinize geldiği için mi aldınız?"**
 → Sonuca bakmadan, kuralla [Analiz 32]. "Yazın en sıcak %20 günü": Haziran–Eylül günlük en yüksek ulusal hissedilen sıcaklığın üst %20'si (yılda 25 gün). En sıcak hafta: aynı sıcaklığın 7 günlük ortalaması en yüksek hafta, 23–29 Temmuz 2025 → −%35, ama ilk iki gün model daha kötüydü. 25–26 Temmuz bir karar örneği, kanıt değil: İzmir için 2 gün önceki tahminin yazın en yükseği (42,8°C). Muğla: büyük il, kıyı–iç iklim farkı, turizme duyarlı ticarethane [Analiz 25]. Kurallar kodda; herkes yeniden üretebilir.
 
+
+**56. "Lisans bedeliniz ne kadar, nereden çıkardınız?"**
+→ Hepsi tahmin, gerçek veriyle temellendireceğiz. Dört kalem: (1) ücretli pilot ~0,3 mn TL, tek sefer (pilot maliyetimiz kadar); (2) kurulum ve entegrasyon ~0,2 mn TL, şirket başı (2 kişi × 2 ay); (3) alım ekibi lisansı 0,3–0,5 TL/MWh/yıl — testte fayda ≈1,8 TL/MWh [27], bunun yaklaşık dörtte biri; Aydem + Gediz saatlik ölçülen ~5 TWh ile ~1,5–2,5 mn TL/yıl [30]; (4) abone bildirim modülü ~1 TL/aktif abone/yıl, 2. aşama. 2. yıl gelir tahmini 1,9–3,9 mn TL, gider 3,0 mn TL: başabaş sınırda. Önceki 4,7 mn TL (abone × 1 TL) varsayımını bu kalem bazlı tahminle değiştirdik.
+
 ---
 
 ## Ezberlenecek 5 cevap

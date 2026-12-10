@@ -1,1 +1,65 @@
-{"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-08T18:16:58Z"}, "lists": "css", "format": {"v": 1, "shared": ["project/deck.css"]}, "title": "MetrOtoM Pitch – Yenilikçi Fikirler Kampı 2026", "order": ["soru", "cover", "problem", "bugun", "demo", "kanit", "bolgesel", "alici", "gelir", "pilot", "yatirim", "kapanis", "pazar", "finans", "senaryo", "rakip", "bildirim", "fark", "vakalar", "kaynakca"], "sections": {"s1": {"description": "Ana akış: açılış sorusu, problem, ürün ve kanıt", "start": "soru"}, "s2": {"description": "Ana akış: alıcı, pilot, yatırım talebi ve kapanış", "start": "alici"}, "s3": {"description": "Ek: pazar, nakit akışı, senaryolar, rakipler, bildirim deneyi, öznitelik katkısı, kaynakça", "start": "pazar"}}, "cover": "cover", "faces": {"rubik": {"family": "Rubik", "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap"}, "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"}}, "designSystems": []}
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T18:16:58Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "MetrOtoM Pitch – Yenilikçi Fikirler Kampı 2026",
+ "order": [
+  "soru",
+  "cover",
+  "problem",
+  "bugun",
+  "demo",
+  "kanit",
+  "bolgesel",
+  "alici",
+  "gelir",
+  "pilot",
+  "yatirim",
+  "kapanis",
+  "pazar",
+  "finans",
+  "birim",
+  "regulasyon",
+  "senaryo",
+  "rakip",
+  "bildirim",
+  "fark",
+  "vakalar",
+  "kaynakca"
+ ],
+ "sections": {
+  "s1": {
+   "description": "Ana akış: açılış sorusu, problem, ürün ve kanıt",
+   "start": "soru"
+  },
+  "s2": {
+   "description": "Ana akış: alıcı, pilot, yatırım talebi ve kapanış",
+   "start": "alici"
+  },
+  "s3": {
+   "description": "Ek: pazar, nakit akışı, senaryolar, rakipler, bildirim deneyi, öznitelik katkısı, kaynakça",
+   "start": "pazar"
+  }
+ },
+ "cover": "cover",
+ "faces": {
+  "rubik": {
+   "family": "Rubik",
+   "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@400..800&display=swap"
+  },
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

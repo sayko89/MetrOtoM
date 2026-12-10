@@ -1,0 +1,102 @@
+{
+ "etiket": "TAHMİN - gerçek veriyle (şirketin tahmini, portföy hacmi) temellendirilecek",
+ "girdiler": {
+  "fayda_TL_MWh": 1.77,
+  "gider_y2_mn_TL": 3.0,
+  "sirket_basi_hizmet_mn_TL": 0.42,
+  "kurulum_y2_mn_TL": 0.4
+ },
+ "sirket_basi_temel": {
+  "hacim_TWh": 2.5,
+  "lisans_mn_TL": 1.11,
+  "hizmet_maliyeti_mn_TL": 0.42,
+  "brut_marj_%": 62.0,
+  "katki_mn_TL": 0.69
+ },
+ "sabit_gider_mn_TL": 2.16,
+ "basabas_sirket_sayisi": 3.15,
+ "basabas_hacim_TWh_pay25": 5.88,
+ "duyarlilik": [
+  {
+   "fayda_payi": 0.15,
+   "TL_MWh": 0.27,
+   "hacim_TWh": 3,
+   "lisans_mn_TL": 0.8,
+   "gelir_y2_mn_TL": 1.2,
+   "net_y2_mn_TL": -1.8,
+   "basabas_y2": false
+  },
+  {
+   "fayda_payi": 0.15,
+   "TL_MWh": 0.27,
+   "hacim_TWh": 5,
+   "lisans_mn_TL": 1.33,
+   "gelir_y2_mn_TL": 1.73,
+   "net_y2_mn_TL": -1.27,
+   "basabas_y2": false
+  },
+  {
+   "fayda_payi": 0.15,
+   "TL_MWh": 0.27,
+   "hacim_TWh": 8,
+   "lisans_mn_TL": 2.12,
+   "gelir_y2_mn_TL": 2.52,
+   "net_y2_mn_TL": -0.48,
+   "basabas_y2": false
+  },
+  {
+   "fayda_payi": 0.25,
+   "TL_MWh": 0.44,
+   "hacim_TWh": 3,
+   "lisans_mn_TL": 1.33,
+   "gelir_y2_mn_TL": 1.73,
+   "net_y2_mn_TL": -1.27,
+   "basabas_y2": false
+  },
+  {
+   "fayda_payi": 0.25,
+   "TL_MWh": 0.44,
+   "hacim_TWh": 5,
+   "lisans_mn_TL": 2.21,
+   "gelir_y2_mn_TL": 2.61,
+   "net_y2_mn_TL": -0.39,
+   "basabas_y2": false
+  },
+  {
+   "fayda_payi": 0.25,
+   "TL_MWh": 0.44,
+   "hacim_TWh": 8,
+   "lisans_mn_TL": 3.54,
+   "gelir_y2_mn_TL": 3.94,
+   "net_y2_mn_TL": 0.94,
+   "basabas_y2": true
+  },
+  {
+   "fayda_payi": 0.35,
+   "TL_MWh": 0.62,
+   "hacim_TWh": 3,
+   "lisans_mn_TL": 1.86,
+   "gelir_y2_mn_TL": 2.26,
+   "net_y2_mn_TL": -0.74,
+   "basabas_y2": false
+  },
+  {
+   "fayda_payi": 0.35,
+   "TL_MWh": 0.62,
+   "hacim_TWh": 5,
+   "lisans_mn_TL": 3.1,
+   "gelir_y2_mn_TL": 3.5,
+   "net_y2_mn_TL": 0.5,
+   "basabas_y2": true
+  },
+  {
+   "fayda_payi": 0.35,
+   "TL_MWh": 0.62,
+   "hacim_TWh": 8,
+   "lisans_mn_TL": 4.96,
+   "gelir_y2_mn_TL": 5.36,
+   "net_y2_mn_TL": 2.36,
+   "basabas_y2": true
+  }
+ ]
+}

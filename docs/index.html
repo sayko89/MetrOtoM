@@ -150,6 +150,9 @@ body{background:var(--bg)}[id]{scroll-margin-top:84px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .12s;z-index:2}
 .risk{margin-top:14px;font-size:15px}
 .risk b{color:var(--orInk)}
+.rtab{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.rtab caption{text-align:left;font-weight:700;font-size:14px;margin-bottom:4px}.rtab th,.rtab td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.rtab td.n,.rtab th.n{text-align:right;white-space:nowrap}
+.dtab{margin-top:10px;font-size:14px}.dtab summary{cursor:pointer;color:var(--blInk);font-weight:600}.dtab>div{max-height:320px;overflow:auto}
+.fallback{margin-top:10px;padding:12px 14px;border-radius:12px;background:#FFF4E5;color:#3A2A12;font-size:15px}.fallback button{margin-top:8px;border:0;border-radius:999px;background:#0E1B2C;color:#fff;font:600 14px Inter,sans-serif;padding:8px 16px;cursor:pointer}
 .dongu{margin-top:14px;padding:14px 16px;border-radius:12px;background:light-dark(#F3F6FA,#16202E);font-size:14.5px;line-height:1.5}.dongu h4{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dongu p{margin:0}.dongu small{display:block;margin-top:6px;color:var(--mute)}
 </style>
 <section class="band" style="padding-top:16px"><div class="wrap">
@@ -164,6 +167,8 @@ body{background:var(--bg)}[id]{scroll-margin-top:84px}
 <div class="legend" id="legend"><span><i style="border-color:var(--gr)"></i>Gerçekleşen tüketim</span><span><i style="border-color:var(--bl);border-top-style:dashed"></i>Hava girdisiz tahmin</span><span><i style="border-color:var(--or)"></i>MetrOtoM tahmini</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.18)"></i>Riskli saat</span></div>
 <div class="fig" id="fig"><svg id="svg" role="img" aria-label="48 saatlik tüketim grafiği"></svg><div class="tip" id="tip"></div></div>
 <p class="risk" id="riskTxt"></p>
+<div id="riskTab"></div>
+<details class="dtab" id="dataTab"><summary>Grafik verisini tablo olarak göster (48 saat)</summary><div id="dataTabIn"></div></details>
 <div class="dongu" id="dongu"></div>
 </div>
 </div></section>
@@ -241,7 +246,7 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--blInk)}
 </style>
 <div class="phoneWrap">
 <h2>Abonenin telefonu</h2>
-<div class="tsel" role="group" aria-label="Abonenin tarifesi"><button type="button" data-tz="tek" class="on">Tek zamanlı</button><button type="button" data-tz="uc">Üç zamanlı</button></div>
+<span class="tag" style="display:inline-block;margin:0 8px 8px 0;background:#FFF4E5;color:#7A4A12">ÖRNEK HANE · ÖRNEK BİLDİRİM (3.300 kWh/yıl, İzmir)</span><div class="tsel" role="group" aria-label="Abonenin tarifesi"><button type="button" data-tz="tek" class="on">Tek zamanlı</button><button type="button" data-tz="uc">Üç zamanlı</button></div>
 <div class="phone"><div class="screen">
 <div class="sbar"><span id="pTime">09:00</span><span>Elektrik uygulaması</span></div>
 <div class="clock"><b id="pClock">09:00</b><small id="pDate"></small></div>
@@ -314,16 +319,16 @@ footer{font-size:14px;color:var(--mute)}footer a{color:var(--blInk)}
 <div class="view" id="v-yatirimci" hidden>
 <style>
 .ykp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media(max-width:800px){.ykp{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.ykp{grid-template-columns:1fr 1fr}}@media(max-width:480px){.ykp{grid-template-columns:1fr}}
 .yk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.yk .v{font:800 clamp(26px,3.2vw,36px)/1.05 Rubik;white-space:nowrap}.yk .l{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+.yk .v{font:800 clamp(24px,3vw,34px)/1.05 Rubik}.yk .q{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--orInk);margin:0 0 6px}.yq .yk{border-top:4px solid var(--or)}.vrs{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:#FFF4E5;color:#7A4A12;font-size:12px;font-weight:700}.yk .l{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
 .y2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
 @media(max-width:900px){.y2{grid-template-columns:1fr}}
 table.ft{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
 .ft th{text-align:right;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
 .ft th:first-child,.ft td:first-child{text-align:left}
 .ft td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.ft tr.t td{font-weight:700}.ft tr.n td{background:light-dark(#FDE9DF,#3A2418);font-weight:700}
+@media(max-width:440px){.ft td,.ft th{padding:7px 5px;font-size:13.5px}}.ft tr.t td{font-weight:700}.ft tr.n td{background:light-dark(#FDE9DF,#3A2418);font-weight:700}
 .ms{display:grid;gap:12px;margin-top:12px}
 .ms div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start;border-left:4px solid var(--bl);padding-left:12px}
 .ms div.hot{border-color:var(--or)}
@@ -331,15 +336,24 @@ table.ft{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
 .ms p{font-size:15px}
 </style>
 <section class="band"><div class="wrap">
+<h2 style="margin-bottom:12px">Dört soruda yatırım</h2>
+<div class="ykp yq">
+<div class="yk"><p class="q">Kim öder?</p><div class="v">Perakende şirketi</div><div class="l">Bütçe sahibi <b>enerji alım ve portföy ekibi</b>: fayda dengesizlik maliyetinde. Abone için ücretsiz. 2. aşama: müşteri deneyimi ekibi (fatura uyarısı, etkisi kontrol grubuyla ölçülür).</div></div>
+<div class="yk"><p class="q">İlk ticari teklif</p><div class="v">4 hafta → pilot</div><div class="l">1) Geçmiş veriyle <b>4 haftalık karşılaştırma</b>: bir portföy, şirketin mevcut tahminine karşı, aynı karar saatinde. 2) Ölçüt tutarsa yaz dahil <b>ücretli pilot</b> (sabit bedel). 3) Lisans: ölçülen hacme (MWh) göre. <span class="vrs">Varsayım: fiyatlar doğrulanmadı</span></div></div>
+<div class="yk"><p class="q">1,35 mn TL ile hangi sonuçlar?</p><div class="v">12 ay, 3 teslimat</div><div class="l">Ege portföyünde veri doğrulaması (ay 0–2) · test ortamında API ve bildirim akışı prototipi · yaz dahil pilot raporu. Gider planı 1,34 mn TL (ekip 0,67 · bulut, veri 0,20 · pilot, satış 0,27 · şirketleşme 0,20) + 10 bin TL yedek. Kaynak: planlanan TÜBİTAK BİGG tohum öncesi yatırımı (1,35 mn TL, hisse karşılığı).</div></div>
+<div class="yk"><p class="q">Hangi sonuçta lisansa geçilir?</p><div class="v">≥ %10 düşüş</div><div class="l"><b>Şirketin kendi tahminine göre</b> tüm dönemde dengesizlik maliyetinde en az %10 düşüş; açık ve fazla pozisyon ayrı, %95 güven aralığıyla. Tutmazsa lisans konuşulmaz; model şirket verisiyle yeniden kurulur.</div></div>
+</div>
+<p class="src" style="margin-top:10px">Kanıt bugün: Türkiye geneli, geriye dönük, hava girdisiz modele karşı (yaz 2024 −%13,5, 2025 −%21,9; Analiz 27). Şirketin kendi tahminine karşı ve Ege portföyünde henüz ölçülmedi: pilotun işi bu. BİGG: 2026 çağrılarında 1,35 mn TL, hisse karşılığı; başvuru uygulayıcı kuruluşun hızlandırma programı üzerinden (TÜBİTAK 1812).</p>
+<h2 style="margin:26px 0 12px">Pazar ve gelir: varsayımlar</h2>
 <div class="ykp">
-<div class="yk"><div class="v">52,6 mn TL</div><div class="l">toplam pazar: 52,6 mn abone × 1 TL/yıl lisans; 21 görevli perakende şirketi</div></div>
-<div class="yk"><div class="v">4,7 mn TL</div><div class="l">ilk hedef: Aydem + Gediz, 5 il, ~4,7 mn abone</div></div>
-<div class="yk"><div class="v">−%10 / −%14</div><div class="l">ön testte yanlış tahmin bedeli: 10 ay / sıcak günler; 10 ay için %95 güven aralığı −%15 ile −%5</div></div>
-<div class="yk"><div class="v">≈ 2–6 kat</div><div class="l">iki hacim varsayımıyla, Aydem + Gediz için üst sınır senaryoları: 8,8 mn TL/yıl (yalnız ticarethane + sulama) ve 29,6 mn TL/yıl (bütün portföy). Gerçek değer pilotta ölçülecek (Analiz 30)</div></div>
+<div class="yk"><div class="v">52,6 mn</div><div class="l">abone (EPDK): <b>bildirimin potansiyel erişimi</b>; ödeyen birim değil</div></div>
+<div class="yk"><div class="v">21 şirket</div><div class="l">görevli perakende şirketi: <b>satılabilir pazar birimi</b>. İlk hedef: Aydem ve Gediz, ayrı ayrı karar verir</div></div>
+<div class="yk"><div class="v">4,7 mn TL/yıl</div><div class="l">Aydem + Gediz, ~4,7 mn abone × 1 TL/yıl. <span class="vrs">Doğrulanmamış fiyat ve satış varsayımı</span></div></div>
+<div class="yk"><div class="v">≈1,8 TL/MWh</div><div class="l">2025 ön testinde yanlış tahmin bedelindeki düşüş (Türkiye, hava girdisiz modele karşı; Analiz 27). Ölçekleme senaryoları 8,8 ve 29,6 mn TL/yıl ikisi de üst sınır (Analiz 30)</div></div>
 </div>
 <div class="y2">
 <div class="story">
-<h2>Gelir, gider ve başabaş</h2>
+<h2>Gelir, gider ve başabaş <span class="vrs">Plan, varsayım</span></h2>
 <table class="ft stack"><thead><tr><th>mn TL</th><th>1. yıl</th><th>2. yıl</th><th>3. yıl</th></tr></thead><tbody>
 <tr><td>Gelir (temel senaryo)</td><td>0</td><td>4,70</td><td>9,70</td></tr>
 <tr><td>Ekip</td><td>0,67</td><td>2,16</td><td>3,60</td></tr>
@@ -349,17 +363,17 @@ table.ft{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
 <tr class="t"><td>Toplam gider</td><td>1,34</td><td>3,00</td><td>4,90</td></tr>
 <tr class="n"><td>Net nakit akışı</td><td>−1,34</td><td>+1,70</td><td>+4,80</td></tr>
 </tbody></table>
-<p style="font-size:15px;margin-top:12px"><b>Pist 12 ay:</b> 1,35 mn TL ÷ ayda ~112 bin TL. <b>Başabaş 2. yıl:</b> gelir 4,7 &gt; gider 3,0 mn TL. Kötümser senaryoda (yalnız Gediz) 2. yıl gelir gideri tam karşılar.</p>
+<p style="font-size:15px;margin-top:12px"><b>Pist 12 ay:</b> 1,35 mn TL ÷ ayda ~112 bin TL (plan 1,34 + 10 bin TL yedek). <b>Zamanlama:</b> lisans 12. ayda imzalanırsa yıllık peşin fatura ve ilk tahsilat 13. ayda, yani 2. yılın nakdinde. <b>Başabaş 2. yıl:</b> gelir 4,7 &gt; gider 3,0 mn TL, Aydem ve Gediz’in ikisi de alırsa. Yalnız Gediz alırsa 2. yıl gelir gideri ancak karşılar; satış 6 ay gecikirse ~0,7 mn TL ek kaynak gerekir (aşağıda).</p>
 <p class="src">Varsayımlar: abone başına 1 TL/yıl lisans; 2. yıldan kişi başı ~45 bin TL/ay işveren maliyeti (2026 asgari ücretin işverene maliyeti 40.874,63 TL); teknopark SGK ve gelir vergisi teşvikleri bu maliyeti düşürür. Lisans yıllık peşin faturalanır.</p>
 </div>
 <div class="story">
 <h2>1,35 mn TL ile 12 ayda üç ölçülebilir hedef</h2>
 <div class="ms">
-<div><b>AY 0–2</b><p><b>Veri akışı:</b> Aydem/Gediz’in anonim sayaç verisi geliyor, tahmin her gün otomatik API’den çıkıyor. Bu sayfadaki canlı akış bunun ilk hâli.</p></div>
-<div><b>AY 3–8</b><p><b>Yaz dahil pilot:</b> yanlış tahmin bedelinde en az %10, sıcak günlerde %14 düşüş; abone uyarısının etkisi kontrol grubuyla ölçülür.</p></div>
-<div class="hot"><b>AY 9–12</b><p><b>İlk ücretli lisans:</b> Aydem + Gediz sözleşmesi (≈4,7 mn TL/yıl) ve bir yeni şirketle niyet mektubu.</p></div>
+<div><b>AY 0–2</b><p><b>Ege doğrulaması (hedef):</b> bir portföyün geçmiş verisiyle şirketin mevcut tahminine karşı 4 haftalık karşılaştırma; test ortamında günlük tahmin API’si. Bu sayfadaki canlı akış bunun ilk hâli.</p></div>
+<div><b>AY 3–8</b><p><b>Yaz dahil ücretli pilot (hedef):</b> şirketin kendi tahminine göre yanlış tahmin bedelinde en az %10 düşüş; abone uyarısının etkisi kontrol grubuyla ölçülür.</p></div>
+<div class="hot"><b>AY 9–12</b><p><b>İlk ücretli lisans (hedef):</b> bir şirketle, ölçülen hacme göre. İki şirketin de alması varsayımında ≈4,7 mn TL/yıl (doğrulanmamış fiyat varsayımı).</p></div>
 </div>
-<p style="font-size:15px;margin-top:14px">Finansman: TÜBİTAK BİGG tohum öncesi yatırım (hisse karşılığı); kullanım ekip %50, pilot %20, bulut %15, şirketleşme %15. Alternatif: EGİAD Melekleri, Ege Teknopark kuluçka.</p>
+<p style="font-size:15px;margin-top:14px">Finansman (planlanan yol): TÜBİTAK BİGG tohum öncesi yatırımı (hisse karşılığı); kullanım ekip %50, pilot ve satış %20, bulut ve veri %15, şirketleşme %15. Sonra: Ege Teknopark kuluçka, EGİAD Melekleri, TÜBİTAK 1507.</p>
 <p class="src">Kaynaklar: EPDK Temmuz 2026 sektör raporu (52,6 mn tüketici); Capital 500 (Aydem ~1,73 mn, Gediz ~3 mn müşteri); <a href="https://tubitak.gov.tr/sites/default/files/2026-09/1812-2026-2_Cagri_Duyurusu_v2.pdf">TÜBİTAK 1812-2026-2 çağrısı</a>; ön test kodu ve sonuçları bu repoda (Analiz 7, 8, 9).</p>
 </div>
 </div>
@@ -497,7 +511,7 @@ async function loadLive(){
    const pv=panel(pick(m.rad),pick(m.t),t1.m,10),top=yi.map((i,j)=>[times[i].h,pv[j]]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(a=>a[0]).sort((a,b)=>a-b);
    LIVE.et={v:et0(pick(m.t),pick(m.rh),pick(m.ws),pick(m.rad),38.63,doy),n:ETN[t1.m-1],t:t1,pv:pv.reduce((a,b)=>a+b,0),pvH:[top[0]-1,top[top.length-1]]}}
   render();
- }catch(e){$('status').innerHTML='Canlı tahmin şu an alınamadı (internet bağlantısı ya da hava servisi). <b>Geçmişte doğrula</b> sekmesi çalışır durumda.';LIVE=null;render()}
+ }catch(e){$('status').textContent='';LIVE=false;render()}
 }
 function rowsGecmis(){const g=SC[sc].gun[di];const i=D[sc].findIndex(r=>r[0].startsWith(g));return D[sc].slice(i,i+48).map(r=>({t:pd(r[0]),y:r[1],A:r[2],B:r[3],cA:r[4],cB:r[5],iz:r[7]}))}
 function btns(){
@@ -551,7 +565,7 @@ function phone(t0,yarin,ayIdx,ytd,izN){
  $('bK').textContent=HANE[ayIdx]+' kWh';$('bS').textContent=nf(ytd,0)+' / 3.000';$('bM').style.width=Math.min(100,ytd/30)+'%';
 }
 function etRender(){
- if(!LIVE||!LIVE.et){$('etM').textContent=LIVE===null?'Canlı tahmin alınamadı.':'Hava tahmini bekleniyor…';return}
+ if(!LIVE||!LIVE.et){$('etM').textContent=LIVE===false?'Canlı tahmin alınamadı.':'Hava tahmini bekleniyor…';return}
  const e=LIVE.et,su=e.v*0.85*10;$('etV').textContent=nf(e.v)+' mm';$('etT').textContent=`Bitki su ihtiyacı (ET₀), ${e.t.d} ${AYS[e.t.m-1]} ${GNU[e.t.dt.getDay()]}`;
  $('etN').textContent=`Bu ayın normali: ${nf(e.n)} mm/gün (2025)`;
  $('pvV').textContent=nf(e.pv,0)+' kWh';$('pvT').textContent=`En verimli saatler ${hh(e.pvH[0])}–${hh(e.pvH[1])}: pompa bu aralıkta çalışırsa şebekeden çekilen elektrik azalır (tarımsal sulamada mahsuplaşma saatlik).`;
@@ -565,8 +579,8 @@ function render(){
  const g=mode==='gecmis';$('ctrlSec').hidden=!g;$('weekSec').hidden=!g;$('et').style.opacity=g?.55:1;
  $('legend').innerHTML=(g?'<span><i style="border-color:var(--gr)"></i>Gerçekleşen tüketim</span><span><i style="border-color:var(--bl);border-top-style:dashed"></i>Hava girdisiz tahmin</span>':'<span><i style="border-color:var(--bl);border-top-style:dashed"></i>Normal hava olsaydı</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.13);outline:1px solid rgba(235,104,52,.4)"></i>%80 tahmin aralığı</span>')+'<span><i style="border-color:var(--or)"></i>MetrOtoM tahmini</span><span><i style="border:0;height:12px;width:16px;background:rgba(235,104,52,.18)"></i>Riskli saat</span>';
  if(g){btns();R=rowsGecmis();$('stamp').textContent=SC[sc].gun[0].slice(0,4)+' · geriye dönük';$('status').textContent='O gün 2 gün önceden yayımlanmış gerçek hava tahminiyle yapılan ön test; gri çizgi gerçekleşen tüketim.'}
- else{if(!LIVE){R=[];$('svg').innerHTML='';['kRisk','kA','kB'].forEach(k=>$(k).textContent='–');$('riskTxt').textContent='';$('dongu').innerHTML='';return}
-  R=LIVE.rows;const a=LIVE.at;$('stamp').textContent=`Canlı · ${a.getDate()} ${AYS[a.getMonth()]} ${String(a.getHours()).padStart(2,'0')}:${String(a.getMinutes()).padStart(2,'0')}`;
+ else{if(!LIVE){R=[];$('svg').innerHTML='';['kRisk','kA','kB'].forEach(k=>$(k).textContent='–');$('riskTxt').innerHTML=LIVE===false?`<div class="fallback" role="status"><b>Canlı hava tahmini şu an alınamadı</b> (internet bağlantısı ya da hava servisi). Aynı ekranı gerçek bir sıcak gün üzerinde görmek için:<br><button type="button" onclick="document.querySelector('button.qt[data-to=ctrlSec]').click()">Geçmiş senaryoyu aç: 25–26 Temmuz 2025 (Tek gün, iki karar)</button></div>`:'';$('riskTab').innerHTML='';$('dataTabIn').innerHTML='';$('dongu').innerHTML='';return}
+  R=LIVE.rows;const a=LIVE.at;$('stamp').textContent=`Canlı · son güncelleme ${a.getDate()} ${AYS[a.getMonth()]} ${String(a.getHours()).padStart(2,'0')}:${String(a.getMinutes()).padStart(2,'0')}`;
   const tot=R.reduce((s,r)=>s+r.B-r.A,0)/R.reduce((s,r)=>s+r.A,0)*100;
   $('status').innerHTML=(Math.abs(tot)<0.5?'Önümüzdeki 48 saatte hava mevsim normallerine yakın; Türkiye tüketimine toplam etkisi %0,5’in altında.':`Önümüzdeki 48 saatte hava, Türkiye tüketimini normale göre <b>${sgn(tot)}</b> ${tot>=0?'yukarı':'aşağı'} itiyor.`)+` Turuncu bant %80 tahmin aralığı, zamana sıralı testle kalibre edildi: 2025’te her ay, yalnız önceki 12 ayın hatalarıyla kurulan bant gerçek tüketimin ortalama %${nf(BANT_KAP,0)}’ini kapsadı; bayramlı Haziran’da yalnız %${nf(BANT_HAZ,0)}. Bant çizginin üstüne kayık: güncel tüketim girdisi olmayan canlı model, tüketim artışını göremediği için seviyeyi 2025’te ortalama ~%3 düşük tahmin etti. Kaynak: Open-Meteo güncel tahmini.`}
  $('liveNote').style.display=g?'none':'';
@@ -575,10 +589,13 @@ function render(){
  if(g){const sA=R.reduce((a,r)=>a+r.cA,0),sB=R.reduce((a,r)=>a+r.cB,0),ch=(sB/sA-1)*100;
   $('kA').textContent=nf(sA/1e6)+' mn TL';$('kAl').textContent='yanlış tahmin bedeli, hava girdisiz model (48 saat)';$('kB').textContent=nf(sB/1e6)+' mn TL';$('kBl').textContent=`MetrOtoM ile (${sgn(ch)})`;document.querySelector('.kpi:last-child').classList.toggle('good',ch<=0)}
  else{const net=R.reduce((a,r)=>a+r.B-r.A,0),pk=R.reduce((m,r)=>Math.abs(r.B-r.A)>Math.abs(m.B-m.A)?r:m,R[0]),pd=pk.B-pk.A;
-  $('kA').textContent=(net>=0?'+':'−')+nf(Math.abs(net),0)+' MWh';$('kAl').textContent='normal hava senaryosuna göre, önümüzdeki 48 saat (Türkiye)';
+  $('kA').textContent=(net>=0?'+':'−')+nf(Math.abs(net),0)+' MWh';$('kAl').textContent='normal hava senaryosuna göre tahmini sapma: önümüzdeki 48 saat, net (Türkiye)';
   $('kB').textContent=(pd>=0?'+':'−')+nf(Math.abs(pd),0)+' MWh';$('kBl').textContent=`en büyük saatlik fark: ${GN[pk.t.dt.getDay()]} ${hh(pk.t.h)}. TL kıyası yalnız gerçekleşen tüketimin bilindiği “Geçmişte doğrula”da.`;document.querySelector('.kpi:last-child').classList.remove('good')}
  const rg=ranges(R).sort((a,b)=>(b.e-b.s)-(a.e-a.s)).slice(0,3).sort((a,b)=>a.s-b.s);
  $('riskTxt').innerHTML=rg.length?'Şirkete giden uyarı: '+rg.map(q=>`<b>${GN[R[q.s].t.dt.getDay()]} ${hh(R[q.s].t.h)}–${R[q.e].t.h===23?'24:00':hh(R[q.e].t.h+1)}</b> tüketim ${g?'beklenenden':'normalden'} ${q.dir>0?'yüksek':'düşük'}`).join(' · '):'Bu 48 saatte hava etkisi düşük; olağan tahminle devam.';
+ {const all=ranges(R).sort((x,y)=>x.s-y.s),fmt=q=>`${GN[R[q.s].t.dt.getDay()]} ${hh(R[q.s].t.h)}–${R[q.e].t.h===23?'24:00':hh(R[q.e].t.h+1)}`;
+  $('riskTab').innerHTML=all.length?`<table class="rtab"><caption>Kritik saatler (${g?'geriye dönük test':'canlı tahmin'}; hava etkisi ±%3’ü aşan aralıklar)</caption><thead><tr><th>Saat aralığı</th><th>Yön (${g?'beklenene':'normal havaya'} göre)</th><th class="n">En büyük saatlik fark</th></tr></thead><tbody>`+all.map(q=>{let m=0;for(let k=q.s;k<=q.e;k++){const d=R[k].B-R[k].A;if(Math.abs(d)>Math.abs(m))m=d}return `<tr><td>${fmt(q)}</td><td>${q.dir>0?'yüksek':'düşük'}</td><td class="n">${m>=0?'+':'−'}${nf(Math.abs(m),0)} MWh</td></tr>`}).join('')+'</tbody></table>':'';
+  $('dataTabIn').innerHTML=`<table class="rtab"><thead><tr><th>Saat</th><th class="n">Hava girdisiz (MWh)</th><th class="n">MetrOtoM (MWh)</th>${g?'<th class="n">Gerçekleşen (MWh)</th>':''}</tr></thead><tbody>`+R.map(r=>`<tr><td>${GN[r.t.dt.getDay()]} ${hh(r.t.h)}</td><td class="n">${nf(r.A,0)}</td><td class="n">${nf(r.B,0)}</td>${g?`<td class="n">${r.y==null?'–':nf(r.y,0)}</td>`:''}</tr>`).join('')+'</tbody></table>'}
  {// Kapalı döngü (canli/dongu.py ile aynı katsayılar): bildirimin beklenen etkisi tahminden düşülür
   const TEPKI=0.038,ERISIM=0.20,PAY=0.656,d0=R[0].t.dt.getDate(),pen=R.filter(r=>r.t.dt.getDate()!==d0&&r.t.h>=18&&r.t.h<22);
   const ert=R.filter(r=>r.t.dt.getDate()!==d0).slice(0,24),sicak=ert.some(r=>r.risk&&r.dir>0)||Math.max(...ert.map(r=>r.iz))>=32,az=pen.reduce((a,r)=>a+r.B*TEPKI*ERISIM*PAY,0),gun=pen.length?GNU[pen[0].t.dt.getDay()]:'';

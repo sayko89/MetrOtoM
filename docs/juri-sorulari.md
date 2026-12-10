@@ -233,6 +233,12 @@ Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri
 **58. "Birim ekonominiz ne? Kaç müşteride başabaş?"**
 → Tahmin [Analiz 33]. Şirket başı: lisans %25 × 1,77 TL/MWh × 2,5 TWh ≈ 1,11 mn TL/yıl; hizmet maliyeti ≈ 0,42 mn TL (bulut 0,15 + yarım kişi destek 0,27) → katkı 0,69 mn TL, brüt marj ~%62. 2. yıl sabit gider ~2,16 mn TL → başabaş ~3,2 şirket ya da iki şirketle ~5,9 TWh. Duyarlılık (2. yıl net, kurulum dahil, bildirim hariç): %15 payda 3/5/8 TWh → −1,80/−1,27/−0,48; %25 → −1,27/−0,39/+0,94; %35 → −0,74/+0,50/+2,36 mn TL. Temel durumda iki şirketle bildirim modülü olmadan başabaş yok; bu yüzden "2. yılda sınırda" diyoruz. En hassas değişken fayda payı ve hacim; ikisini de pilot ölçecek.
 
+**59. "Şirketleşince parayı nasıl kazanacaksınız, sizin cebinize ne girecek?"**
+→ Tahmin [Analiz 33]. Para görevli tedarik şirketinden gelir (pilot, kurulum, lisans, 2. aşamada bildirim modülü); abone ücretsiz. Gelirden önce maaşlar ve bulut ödenir, kalan kâr. 1. yıl planlanan BİGG ile yarı zamanlı (kişi başı ~14 bin TL/ay işveren maliyeti). 2. yıl iki şirketle 4 kişi tam zamanlı (~45 bin TL/ay); kâr yok, başabaş sınırda. 3. yıl 6 kişi (~50 bin TL/ay); net: 3 şirket −1,38 / 4 şirket −0,08 / 6 şirket +1,70 mn TL; bildirim modülüyle (~1 mn TL) −0,38 / +0,92 / +2,70. Yani ilk iki yıl ekibe giren maaş; kâr 4. şirketle (bildirim modülüyle) gelir ve önce büyümeye gider. Türkiye'de 21 görevli tedarik şirketi var, Aydem ve Gediz ilk ikisi. Maaşlar işveren maliyetidir, net daha düşük.
+
+**60. "Sulamaya odaklanmışsınız, toprak verisini neden almadınız? Veriyi nasıl seçtiniz?"**
+→ Her veriyi önce test ettik, katkı yoksa eklemedik. Sulamaya odaklandık çünkü tüketimi Nisan'dan Temmuz'a ~6 kat artıyor [3], ET₀ (bitki su ihtiyacı) ile aylık r = 0,87 [10], portföyün %9'u, yazın %16'sı ve saatlik ölçülüyor [20]. Toprak nemini denedik: ET₀'ın üstüne açıklama katmadı (bir ayı dışarıda bırak R² 0,646 → 0,599–0,646) [16]; 12 aylık veriyle sınırlı, pilotta günlük sulama verisiyle yeniden test edeceğiz. Hazır topluluk tahminini de denedik, aralığı gerçek hatanın yarısı (fazla kesin) olduğu için ölçülmüş hatadan bant kurduk [16]. Termal gecikme 2024'te katkı verdi, 2025'te vermedi; sade ve tam modeli birlikte raporlayacağız [31]. Sanayiye odaklanmadık: havaya az duyarlı (+%5) ve %96'sı serbest piyasada [3, 20].
+
 ---
 
 ## Ezberlenecek 5 cevap

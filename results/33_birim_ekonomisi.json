@@ -98,5 +98,36 @@
    "net_y2_mn_TL": 2.36,
    "basabas_y2": true
   }
- ]
+ ],
+ "yil3_sirket_sayisina_gore": [
+  {
+   "sirket": 3,
+   "lisans": 3.32,
+   "kurulum": 0.2,
+   "gider": 4.9,
+   "net_bildirimsiz": -1.38,
+   "net_bildirimli": -0.38
+  },
+  {
+   "sirket": 4,
+   "lisans": 4.42,
+   "kurulum": 0.4,
+   "gider": 4.9,
+   "net_bildirimsiz": -0.08,
+   "net_bildirimli": 0.92
+  },
+  {
+   "sirket": 6,
+   "lisans": 6.64,
+   "kurulum": 0.8,
+   "gider": 5.74,
+   "net_bildirimsiz": 1.7,
+   "net_bildirimli": 2.7
+  }
+ ],
+ "ekip_kisi_basi_aylik_TL": {
+  "yil1": 13958,
+  "yil2": 45000,
+  "yil3": 50000
+ }
 }

@@ -57,3 +57,24 @@ p.write_text(json.dumps(out, ensure_ascii=False, indent=1))
 print(json.dumps({k: v for k, v in out.items() if k != "duyarlilik"}, ensure_ascii=False, indent=1))
 for r in tablo:
     print(r["fayda_payi"], r["hacim_TWh"], r["lisans_mn_TL"], r["gelir_y2_mn_TL"], r["net_y2_mn_TL"])
+
+# --- 3. yıl: şirket sayısına göre (TAHMİN) ---
+# Gider 3. yıl 4,90 mn TL (finans planı, 6 kişi; 4 şirkete kadar hizmet dahil kabul),
+# 4'ün üstündeki her şirket için +0,42 hizmet. Yeni şirket başı kurulum 0,2.
+# Bildirim modülü: 1 mn aktif abone x ~1 TL = 1,0 mn TL (varsayım, ayrı satır).
+GIDER_Y3 = 4.90
+yil3 = []
+for n in [3, 4, 6]:
+    lisans = n * lisans_sirket
+    kurulum = max(n - 2, 0) * 0.2
+    gider = GIDER_Y3 + max(n - 4, 0) * SIRKET_HIZMET
+    net = lisans + kurulum - gider
+    yil3.append({"sirket": n, "lisans": round(lisans, 2), "kurulum": round(kurulum, 2),
+                 "gider": round(gider, 2), "net_bildirimsiz": round(net, 2),
+                 "net_bildirimli": round(net + 1.0, 2)})
+out["yil3_sirket_sayisina_gore"] = yil3
+# Ekip maliyeti (finans planı): kişi başı aylık işveren maliyeti
+out["ekip_kisi_basi_aylik_TL"] = {"yil1": round(0.67e6 / 4 / 12), "yil2": round(2.16e6 / 4 / 12),
+                                  "yil3": round(3.60e6 / 6 / 12)}
+p.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+print(yil3, out["ekip_kisi_basi_aylik_TL"])

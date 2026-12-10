@@ -16,8 +16,9 @@ Hakemlerin ilk sorusu buydu: ön test Türkiye geneliyle yapıldı; Ege'de tarı
 2. **Ana karşılaştırma: şirketin bugünkü tahmini.** "Ekibimiz zaten hava verisi kullanıyor" sorusunun cevabı budur; hava girdisiz model (A) yalnız ikincil referanstır. MetrOtoM'un tam modeli ve sade modeli (yalnız sıcaklık; Analiz 11 ve 31'de sıcak günlerde tam modelden iyi) ikisi de raporlanır; hangisinin kullanılacağına veriyi görmeden karar verilmez.
 3. Değerlendirme: saatlik; gerçek tüketim, **o anda bilinen net pozisyon** (gün öncesi ve gün içi alım/satım sonrası) ve **döneme uygun uzlaştırma kuralları** (PTF/SMF, tolerans, profil/saatlik uzlaştırma) ile. **Açık ve fazla pozisyon ayrı raporlanır.** Haftalık yeniden eğitim; günlük blok bootstrap ile %95 güven aralığı [Analiz 12].
 4. **Tek yayın anı:** her gün sabit bir saatte (örneğin 10:00, gün öncesi teklif kapanışından önce) yayımlanan tahmin kullanılır; hata **1–24 saat** ve **25–48 saat** önden ayrı raporlanır. (Ön testte her saat 2 gün önceki model koşusunun hava tahminini kullandı; bu, tek yayın anındaki 48 saatlik ufku birebir temsil etmez.)
-5. Kırılım: toplam portföy, mesken, ticarethane, tarımsal sulama; sıcak hava dalgası günleri ayrı.
-6. Başarı ölçütü: şirketin mevcut tahminine göre tüm dönemde dengesizlik maliyetinde en az %10 düşüş ve güven aralığının sıfırı içermemesi. Tutmazsa canlı pilot öncesi model bölge verisiyle yeniden kurulur.
+5. **Hedef kitle:** tüm aboneler değil. Bir şirket, bir portföy, tek pilot bölge (öneri: Muğla — elimizde aylık ticarethane sonucu var [Analiz 25]; bölge şirketle birlikte seçilir). Abone bildirimi yalnız bu bölgede, sayaç verisi olan abonelerden rastgele seçilen örneklemle ve kontrol grubuyla. Bölgede ölçüt tutarsa öteki illere genişlenir.
+6. Kırılım: toplam portföy, mesken, ticarethane, tarımsal sulama; sıcak hava dalgası günleri ayrı.
+7. Başarı ölçütü: şirketin mevcut tahminine göre tüm dönemde dengesizlik maliyetinde en az %10 düşüş ve güven aralığının sıfırı içermemesi. Tutmazsa canlı pilot öncesi model bölge verisiyle yeniden kurulur.
 
 Şirketten istenen yalnız geçmiş veri; sistem entegrasyonu, abone bildirimi ve saha çalışması bu adımda yok. Sonuç canlı pilotun başlayıp başlamayacağına karar vermek için kullanılır.
 

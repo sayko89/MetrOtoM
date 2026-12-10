@@ -1,14 +1,14 @@
 <section id="bugun">
 <div class="crit"><span>Özgünlük</span><span>Katma değer</span></div>
 <p class="eyebrow">Bugün nasıl çözülüyor, biz nasıl çözüyoruz</p>
-<h2 style="width:1500px;font-size:54px">Farkımız: sıcağı saat saat, kararın ve abonenin önüne getirmek</h2>
+<h2 style="width:1500px;font-size:54px">Farkımız: havayı saat saat, kararın ve abonenin önüne getirmek</h2>
 <table class="t sm rise" style="width:1660px;margin-top:28px">
 <tr><th style="width:250px"></th><th style="width:640px">Bugün (sektörde yaygın uygulama)</th><th>MetrOtoM</th></tr>
-<tr><td>Tahmin</td><td>Geçmiş tüketim ve hava ile şirket içi tahmin. Profilli abonede resmî profil katsayıları: GDZ ve ADM katsayılarının günlük sıcaklıkla ilişkisi ≈ 0 [Analiz 19]</td><td>2 gün önce yayımlanan saatlik hava tahmininden meteorolojik öznitelikler (hissedilen sıcaklık, nem, soğutma derece-saati) + takvim; XGBoost, iki yıl test edildi. Pilotta: il ve ilçe hava noktaları; mesken, ticarethane, sulama ayrı</td></tr>
+<tr><td>Tahmin</td><td>Geçmiş tüketim ve hava ile şirket içi tahmin. Profilli abonede resmî profil katsayıları: GDZ ve ADM katsayılarının günlük sıcaklıkla ilişkisi ≈ 0 [Analiz 19]</td><td>2 gün önce yayımlanan saatlik hava tahmininden meteorolojik öznitelikler: sıcaklık, hissedilen sıcaklık (rüzgâr dahil), bağıl nem, güneş ışınımı, bulutluluk, soğutma ve ısıtma derece-saati, ısı birikimi + takvim; XGBoost, iki yıl test edildi. Sulama için buharlaşma (ET₀) ayrı modülde. Pilotta: il ve ilçe hava noktaları; mesken, ticarethane, sulama ayrı</td></tr>
 <tr><td>Alım kararı</td><td>Gün öncesi alım tek tahmin sayısıyla; sapma dengesizlik bedeli olarak ödenir</td><td>48 saat önce riskli saatler ve TL etkisi; alım ekibi o saatlere göre pozisyon alır</td></tr>
 <tr><td>Abone</td><td>Yüksek tutarlı faturayı ödeme anında görür; 2025’te iki şirkette 17.818 itiraz [Analiz 17, 22]</td><td>Faturadan önce fatura tahmini ve sınır uyarısı; şirketin uygulamasında otomatik (2. aşama)</td></tr>
 <tr class="us"><td>Nasıl satılır</td><td>—</td><td>Pilot ücretsiz; şirketin kendi tahminine karşı ölçülür, kazanç çıkarsa ondan pay alırız</td></tr>
 </table>
 <p class="foot" style="width:1660px">Aydem ve Gediz’in kendi tahmin yöntemini bilmiyoruz; kampta öğrenip bu tabloyu güncelleyeceğiz</p>
-<aside>Bugün resmî profil katsayıları sıcakla neredeyse hiç değişmiyor. Meteoroloji mühendislerimiz iki gün önceki hava tahmininden meteorolojik öznitelikler üretiyor: hissedilen sıcaklık, nem, soğutma derece-saati. Bunları makine öğrenmesiyle, XGBoost ile, modele katıyoruz; riskli saatler alım ekibine gidiyor.</aside>
+<aside>Bugün resmî profil katsayıları sıcaklıkla neredeyse hiç değişmiyor. Meteoroloji mühendislerimiz iki gün önceki hava tahmininden öznitelikler üretiyor: hissedilen sıcaklık, bağıl nem, güneş ışınımı, bulutluluk, derece-saat; sulama için buharlaşma ihtiyacı ayrı. Bunları XGBoost ile modele katıyoruz; riskli saatler alım ekibine gidiyor.</aside>
 </section>

@@ -219,6 +219,10 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 
 Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri-esleme.md). Özet: fiyat doğrulanmamış varsayım, ilk satış ücretli pilot; veri için önce toplulaştırılmış geçmiş veri; ana kıyas şirketin mevcut tahmini (49); bildirim etkisi kontrol grubuyla; entegrasyon önce dosya, sonra tek test API'si; satış 6 ay gecikirse ~0,7 mn TL ek kaynak.
 
+
+**55. "Vakaları nasıl seçtiniz? 25 Temmuz'u işinize geldiği için mi aldınız?"**
+→ Sonuca bakmadan, kuralla [Analiz 32]. "Yazın en sıcak %20 günü": Haziran–Eylül günlük en yüksek ulusal hissedilen sıcaklığın üst %20'si (yılda 25 gün). En sıcak hafta: aynı sıcaklığın 7 günlük ortalaması en yüksek hafta, 23–29 Temmuz 2025 → −%35, ama ilk iki gün model daha kötüydü. 25–26 Temmuz bir karar örneği, kanıt değil: İzmir için 2 gün önceki tahminin yazın en yükseği (42,8°C). Muğla: büyük il, kıyı–iç iklim farkı, turizme duyarlı ticarethane [Analiz 25]. Kurallar kodda; herkes yeniden üretebilir.
+
 ---
 
 ## Ezberlenecek 5 cevap

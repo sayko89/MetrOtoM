@@ -6,9 +6,9 @@
 <tr><th style="width:250px"></th><th style="width:640px">Bugün (sektörde yaygın uygulama)</th><th>MetrOtoM</th></tr>
 <tr><td>Tahmin</td><td>Geçmiş tüketim ve hava ile şirket içi tahmin. Profilli abonede resmî profil katsayıları: GDZ ve ADM katsayılarının günlük sıcaklıkla ilişkisi ≈ 0 [Analiz 19]</td><td>2 gün önce yayımlanan saatlik hava tahmini + takvim; il ve ilçe hava noktaları; mesken, ticarethane, sulama ayrı</td></tr>
 <tr><td>Alım kararı</td><td>Gün öncesi alım tek tahmin sayısıyla; sapma dengesizlik bedeli olarak ödenir</td><td>48 saat önce riskli saatler ve TL etkisi; alım ekibi o saatlere göre pozisyon alır</td></tr>
-<tr><td>Abone</td><td>Yüksek faturayı ödeme anında görür; 2025’te iki şirkette 17.818 itiraz [Analiz 17, 22]</td><td>Faturadan önce, tarifesine göre tek öneri (2. aşama)</td></tr>
-<tr class="us"><td>Nasıl satılır</td><td>—</td><td>Şirketin kendi tahminine karşı, aynı karar saatinde ölçülür; geçemezse lisans yok</td></tr>
+<tr><td>Abone</td><td>Yüksek faturayı ödeme anında görür; 2025’te iki şirkette 17.818 itiraz [Analiz 17, 22]</td><td>Faturadan önce fatura tahmini ve sınır uyarısı; şirketin uygulamasında otomatik (2. aşama)</td></tr>
+<tr class="us"><td>Nasıl satılır</td><td>—</td><td>Pilot ücretsiz; şirketin kendi tahminine karşı ölçülür, kazanç çıkarsa ondan pay alırız</td></tr>
 </table>
 <p class="foot" style="width:1660px">Aydem ve Gediz’in kendi tahmin yöntemini bilmiyoruz; kampta öğrenip bu tabloyu güncelleyeceğiz</p>
-<aside>Bugün profilli abonede resmî katsayılar kullanılıyor ve bunlar sıcakla neredeyse hiç değişmiyor. Biz saatlik hava tahminini il ve segment bazında modele katıyor, riskli saatleri iki gün önce alım ekibine veriyoruz.</aside>
+<aside>Bugün resmî profil katsayıları sıcakla neredeyse hiç değişmiyor. Biz makine öğrenmesiyle, XGBoost ile, iki gün önceki hava tahminini sıcaklık, nem ve sulama ihtiyacıyla modele katıyoruz; riskli saatler alım ekibine gidiyor.</aside>
 </section>

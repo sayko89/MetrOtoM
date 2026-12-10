@@ -6,7 +6,9 @@ Girdiler (hepsi repo içinden ya da açıkça varsayım):
 - Gider: 2. yıl 3,0 mn TL (finans planı).
 - Şirket başı hizmet maliyeti (varsayım): bulut/veri 0,15 mn TL (plandaki 0,30'un yarısı)
   + destek 0,5 kişi x 45 bin TL x 12 ay = 0,27 mn TL -> 0,42 mn TL/yıl.
-- Lisans dışı gelir 2. yıl alt uç: kurulum 2 x 0,2 = 0,4 mn TL (bildirim modülü hariç, temkinli).
+- Gelir modeli (10 Aralık mentor geri bildirimi): bir ana gelir = ölçülen kazançtan pay (kullandıkça öde),
+  bir yan gelir = abone başına ücret (şirket öder, ~1 TL/aktif abone/yıl). Ücretli pilot ve ayrı kurulum yok;
+  pilot BİGG / TENMAK TUGEP ile.
 Çıktı: results/33_birim_ekonomisi.json
 """
 import json, math, pathlib
@@ -14,7 +16,7 @@ import json, math, pathlib
 FAYDA = 1.77            # TL/MWh
 GIDER_Y2 = 3.0          # mn TL
 SIRKET_HIZMET = 0.15 + 0.5 * 45_000 * 12 / 1e6   # mn TL/yıl/şirket
-KURULUM_Y2 = 0.4        # mn TL, iki şirket
+KURULUM_Y2 = 0.0        # mn TL; ayrı kurulum geliri yok (v2)
 PAYLAR = [0.15, 0.25, 0.35]
 HACIMLER = [3, 5, 8]    # TWh (iki şirketin lisanslı hacmi toplamı)
 
@@ -66,7 +68,7 @@ GIDER_Y3 = 4.90
 yil3 = []
 for n in [3, 4, 6]:
     lisans = n * lisans_sirket
-    kurulum = max(n - 2, 0) * 0.2
+    kurulum = 0.0
     gider = GIDER_Y3 + max(n - 4, 0) * SIRKET_HIZMET
     net = lisans + kurulum - gider
     yil3.append({"sirket": n, "lisans": round(lisans, 2), "kurulum": round(kurulum, 2),

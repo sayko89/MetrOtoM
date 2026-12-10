@@ -214,6 +214,11 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 **54. (Yatırım ve kurum içi sponsor) "Kim ödeyecek, ne kadar fayda elde edecek?"**
 → Ödeyen perakende şirketi; bütçe sahibi enerji alım ve portföy ekibi, çünkü fayda onların dengesizlik maliyetinde. Ön testte fayda MWh başına ≈1,8 TL (2025, Türkiye geneli, hava girdisiz modele göre) [27]; her 1 TWh saatlik portföy için yılda ≈1,8 mn TL. Gerçek rakamı pilotta sizin tahmininize ve portföyünüze göre ölçüyoruz; lisans fiyatını bu ölçülen faydayla konuşuyoruz. Abone bildirimi ikinci aşama, müşteri deneyimi ekibinin bütçesiyle ve itiraz göstergesiyle ölçülür.
 
+
+## 8. Yatırımcı ve perakende jürisinin altı zor sorusu (sabah taslağı)
+
+Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri-esleme.md). Özet: fiyat doğrulanmamış varsayım, ilk satış ücretli pilot; veri için önce toplulaştırılmış geçmiş veri; ana kıyas şirketin mevcut tahmini (49); bildirim etkisi kontrol grubuyla; entegrasyon önce dosya, sonra tek test API'si; satış 6 ay gecikirse ~0,7 mn TL ek kaynak.
+
 ---
 
 ## Ezberlenecek 5 cevap

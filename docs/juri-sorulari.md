@@ -217,7 +217,7 @@ Jürinin bizi en çok şu dört soruyla sıkıştıracağını varsayıyoruz: **
 
 ## 8. Yatırımcı ve perakende jürisinin altı zor sorusu (sabah taslağı)
 
-Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri-esleme.md). Özet: fiyat doğrulanmamış varsayım, ilk satış ücretli pilot; veri için önce toplulaştırılmış geçmiş veri; ana kıyas şirketin mevcut tahmini (49); bildirim etkisi kontrol grubuyla; entegrasyon önce dosya, sonra tek test API'si; satış 6 ay gecikirse ~0,7 mn TL ek kaynak.
+Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri-esleme.md). Özet: fiyat doğrulanmamış varsayım; pilot şirkete ücretsiz (BİGG / TENMAK TUGEP), gelir ölçülen kazançtan pay; veri için önce toplulaştırılmış geçmiş veri; ana kıyas şirketin mevcut tahmini (49); bildirim etkisi kontrol grubuyla; entegrasyon önce dosya, sonra tek test API'si; satış 6 ay gecikirse ~0,7 mn TL ek kaynak.
 
 
 **55. "Vakaları nasıl seçtiniz? 25 Temmuz'u işinize geldiği için mi aldınız?"**
@@ -225,7 +225,7 @@ Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri
 
 
 **56. "Lisans bedeliniz ne kadar, nereden çıkardınız?"**
-→ Hepsi tahmin, gerçek veriyle temellendireceğiz. Dört kalem: (1) ücretli pilot ~0,3 mn TL, tek sefer (pilot maliyetimiz kadar); (2) kurulum ve entegrasyon ~0,2 mn TL, şirket başı (2 kişi × 2 ay); (3) alım ekibi lisansı 0,3–0,5 TL/MWh/yıl — testte fayda ≈1,8 TL/MWh [27], bunun yaklaşık dörtte biri; Aydem + Gediz saatlik ölçülen ~5 TWh ile ~1,5–2,5 mn TL/yıl [30]; (4) abone bildirim modülü ~1 TL/aktif abone/yıl, 2. aşama. 2. yıl gelir tahmini 1,9–3,9 mn TL, gider 3,0 mn TL: başabaş sınırda. Önceki 4,7 mn TL (abone × 1 TL) varsayımını bu kalem bazlı tahminle değiştirdik.
+→ [Güncellendi: bkz. Q61–63; ücretli pilot ve kurulum kaldırıldı.] Hepsi tahmin, gerçek veriyle temellendireceğiz. Eski dört kalem: (1) ücretli pilot ~0,3 mn TL, tek sefer (pilot maliyetimiz kadar); (2) kurulum ve entegrasyon ~0,2 mn TL, şirket başı (2 kişi × 2 ay); (3) alım ekibi lisansı 0,3–0,5 TL/MWh/yıl — testte fayda ≈1,8 TL/MWh [27], bunun yaklaşık dörtte biri; Aydem + Gediz saatlik ölçülen ~5 TWh ile ~1,5–2,5 mn TL/yıl [30]; (4) abone bildirim modülü ~1 TL/aktif abone/yıl, 2. aşama. 2. yıl gelir tahmini 1,9–3,9 mn TL, gider 3,0 mn TL: başabaş sınırda. Önceki 4,7 mn TL (abone × 1 TL) varsayımını bu kalem bazlı tahminle değiştirdik.
 
 **57. "Tasarrufu kim cebine koyuyor? Görevli tedarik şirketi maliyeti zaten tarifeye yansıtmıyor mu?"**
 → Segmente göre değişiyor. Ulusal tarifedeki aboneler için tarife EPDK'ca, maliyetleri karşılayacak şekilde belirleniyor; öngörülen ile gerçekleşen arasındaki farklar "düzeltme bileşeni" ile sonraki tarifelere yansıtılıyor (Elektrik Piyasası Tarifeler Yönetmeliği; Perakende Satış Tarifesinin Düzenlenmesi Hakkında Tebliğ, son değişiklik RG 20.12.2025/33113). Yani bu segmentte tasarrufun bir kısmı zamanla tüketiciye geçebilir; şirkete kalan payı bilmiyoruz, alım ekibine soracağız. Son kaynak tedarik tarifesinde (yüksek tüketim) tarife enerji tedarik maliyeti + makul kâr ile belirleniyor (SKTT Tebliği md. 5); serbest piyasada fiyat sözleşmeyle. Bu iki segmentte tahmin hatası şirketin marjını doğrudan etkiler. Bu yüzden lisansı faydanın ~¼'ü ile sınırlı tuttuk ve pilotta faydayı segment segment ölçeceğiz. Hukuki yorum değil; şirketin regülasyon ekibiyle doğrulanacak. Ayrıca tüketiciye geçen kısım da bir değer: tarife baskısını azaltır (kamu yararı argümanı).
@@ -239,6 +239,34 @@ Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri
 **60. "Sulamaya odaklanmışsınız, toprak verisini neden almadınız? Veriyi nasıl seçtiniz?"**
 → Her veriyi önce test ettik, katkı yoksa eklemedik. Sulamaya odaklandık çünkü tüketimi Nisan'dan Temmuz'a ~6 kat artıyor [3], ET₀ (bitki su ihtiyacı) ile aylık r = 0,87 [10], portföyün %9'u, yazın %16'sı ve saatlik ölçülüyor [20]. Toprak nemini denedik: ET₀'ın üstüne açıklama katmadı (bir ayı dışarıda bırak R² 0,646 → 0,599–0,646) [16]; 12 aylık veriyle sınırlı, pilotta günlük sulama verisiyle yeniden test edeceğiz. Hazır topluluk tahminini de denedik, aralığı gerçek hatanın yarısı (fazla kesin) olduğu için ölçülmüş hatadan bant kurduk [16]. Termal gecikme 2024'te katkı verdi, 2025'te vermedi; sade ve tam modeli birlikte raporlayacağız [31]. Sanayiye odaklanmadık: havaya az duyarlı (+%5) ve %96'sı serbest piyasada [3, 20].
 
+## 9. Üç mentorun ortak çerçevesi (10 Aralık öğleden sonra)
+
+Murat Ödemiş, Ali Erhan Zalluhoğlu ve Elif Tunalı Çalışkan geri bildirimleriyle güncel cevaplar. Ayrıntı: [Analiz 33](../results/33_birim_ekonomisi.json). Eski cevaplarda (Q56, Q58, Q59) geçen "ücretli pilot", "kurulum" ve "lisans + kurulum" rakamlarının yerine bunlar geçerli.
+
+**61. "Parayı nasıl kazanıyorsunuz? İki cümleyle."**
+→ Elektrik alıp satan şirketlerin alım kararını hava verisiyle iyileştiriyoruz ve kazandırdığımız paradan pay alıyoruz. Yan gelirimiz abone hizmeti; şirket abone başına öder.
+
+**62. "Pilot neden ücretsiz? 0,3 milyon pahalı değil miydi?"**
+→ Evet, büyük bir şirket için ilk adımda pahalı bulundu; kaldırdık. Pilotu BİGG ve, Aydem ya da Gediz sanayi ortağı olursa, TENMAK TUGEP (Teknoloji ve Ürün Geliştirme Projeleri) desteğiyle yapıyoruz; TUGEP en az bir sanayi ortağı şartı arıyor. Şirketten para değil veri ve alım ekibinin zamanı istiyoruz. Ödeme ancak ölçülen kazanç çıkınca başlar.
+
+**63. "Fiyatınız ne? Neden lisans değil?"**
+→ Kullandıkça öde: ölçülen kazancın ~¼'ü, MWh başına 0,3–0,5 TL (tahmin). Aydem + Gediz ~5 TWh → ~1,5–2,5 mn TL/yıl. Kazanca bağlı olduğu için küçük şirket az, büyük çok öder; ölçeklenir. Kazanç yoksa ödeme yok, şirket için risk düşük.
+
+**64. "Dengesizlik maliyeti tarifeye yansıyorsa şirketin faydası ne? Herkes zaten faturasını ödemek zorunda."**
+→ Önce marj: son kaynak tedarik ve serbest piyasa segmentinde tahmin hatası doğrudan şirketin marjından çıkar; ulusal tarifede düzeltme bileşeniyle bir kısmı sonraki tarifelere geçer (Q57). Sonra abonenin hayat boyu değeri: memnun abone faturasını zamanında öder (tahsilat riski EPDK'nın tarife hesabında ayrı kalem), itiraz ve çağrı yükü azalır (17.818 itiraz, 2025), serbest tüketici olabilen abone ayrılmaz.
+
+**65. "Sadece iki müşteriniz mi var? Yoğunlaşma riski?"**
+→ Önce Aydem ve Gediz, çünkü kanıtı Ege'de üretiyoruz. Sonra diğer 19 görevli tedarik şirketi (EPDK: 21), serbest piyasadaki tedarikçiler ve sulama kooperatifleri. Santral sahipleri için üretim tahmini (elimizde panel üretim hesabı var, Analiz 15) ayrı ürün, ikinci pazar.
+
+**66. "Aboneye ne veriyorsunuz? Sıcağı zaten hissediyor."**
+→ Akıl vermiyoruz. Şirketin uygulamasında otomatik: fatura tahmini (telefon kotası uyarısı gibi) ve 3.000 kWh sınır uyarısı. Abone bunu kendi hesaplayamaz. Apartman yönetimleri gibi merkezi sistemlerde etki daha büyük. Akıllı sayaçtan doğrudan telefona akış 2. aşama (sayaç verisi dağıtım şirketinde, KVKK; mesken sayaçları büyük ölçüde profilde [20]).
+
+**67. "Gelecek planınız?"**
+→ TÜBİTAK BİGG 1,35 mn TL ile şirket → TUGEP ile ücretsiz pilot (tek bölge, öneri Muğla) → 3–5 müşteri, TÜBİTAK 1832 (Dünya Bankası Türkiye Yeşil Sanayi Projesi) çağrısı, enerji hızlandırıcısı → gelir oluşunca melek yatırımcı. Şirket kurulunca KOSGEB; aynı gider iki destekten karşılanmaz. 1832 ve TUGEP açık çağrı ve şirket gerektirir; tarihleri henüz kontrol etmedik.
+
+**68. "Yapay zekânız ne?"**
+→ Makine öğrenmesi, XGBoost; iki gün önce yayımlanmış hava tahminiyle iki yıl test edildi [27]. Farkımız ekip: üç iklim bilimi ve meteoroloji mühendisi, bir yazılım mühendisi; sıcaklığın yanında hissedilen sıcaklık, nem, derece-saat ve sulama ihtiyacını (ET₀) katıyoruz, katkısı olmayanı (toprak nemi) eliyoruz [16, 31].
+
 ---
 
 ## Ezberlenecek 5 cevap
@@ -249,4 +277,4 @@ Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri
 4. **"En büyük sınırlılığınız?"** → Bölge bazlı saatlik veriye erişim; pilotun ilk işi bu.
 5. **"En büyük değeriniz?"** → Sıcağı tahmin etmek değil, tahmini perakendecinin ve abonenin eylemine dönüştürmek.
 
-**Tek cümle:** *MetrOtoM, havayı 48 saat önceden okuyarak perakendeciye pozisyonunu, aboneye faturasını önceden gösterir; abone tüketimini azaltıp kaydırdıkça dengesizlik maliyeti ve fatura şoku birlikte azalır; ne kadar azaldığını pilotta kontrol grubuyla ölçeriz.*
+**İş modeli, iki cümle:** *Elektrik alıp satan şirketlerin alım kararını hava verisiyle iyileştiriyoruz ve kazandırdığımız paradan pay alıyoruz. Yan gelirimiz abone hizmeti (fatura tahmini, sınır uyarısı); şirket abone başına öder.*

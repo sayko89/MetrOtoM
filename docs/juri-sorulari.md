@@ -227,6 +227,12 @@ Kısa cevaplar ve eleştiri eşlemesi: [hakem-elestiri-esleme.md](hakem-elestiri
 **56. "Lisans bedeliniz ne kadar, nereden çıkardınız?"**
 → Hepsi tahmin, gerçek veriyle temellendireceğiz. Dört kalem: (1) ücretli pilot ~0,3 mn TL, tek sefer (pilot maliyetimiz kadar); (2) kurulum ve entegrasyon ~0,2 mn TL, şirket başı (2 kişi × 2 ay); (3) alım ekibi lisansı 0,3–0,5 TL/MWh/yıl — testte fayda ≈1,8 TL/MWh [27], bunun yaklaşık dörtte biri; Aydem + Gediz saatlik ölçülen ~5 TWh ile ~1,5–2,5 mn TL/yıl [30]; (4) abone bildirim modülü ~1 TL/aktif abone/yıl, 2. aşama. 2. yıl gelir tahmini 1,9–3,9 mn TL, gider 3,0 mn TL: başabaş sınırda. Önceki 4,7 mn TL (abone × 1 TL) varsayımını bu kalem bazlı tahminle değiştirdik.
 
+**57. "Tasarrufu kim cebine koyuyor? Görevli tedarik şirketi maliyeti zaten tarifeye yansıtmıyor mu?"**
+→ Segmente göre değişiyor. Ulusal tarifedeki aboneler için tarife EPDK'ca, maliyetleri karşılayacak şekilde belirleniyor; öngörülen ile gerçekleşen arasındaki farklar "düzeltme bileşeni" ile sonraki tarifelere yansıtılıyor (Elektrik Piyasası Tarifeler Yönetmeliği; Perakende Satış Tarifesinin Düzenlenmesi Hakkında Tebliğ, son değişiklik RG 20.12.2025/33113). Yani bu segmentte tasarrufun bir kısmı zamanla tüketiciye geçebilir; şirkete kalan payı bilmiyoruz, alım ekibine soracağız. Son kaynak tedarik tarifesinde (yüksek tüketim) tarife enerji tedarik maliyeti + makul kâr ile belirleniyor (SKTT Tebliği md. 5); serbest piyasada fiyat sözleşmeyle. Bu iki segmentte tahmin hatası şirketin marjını doğrudan etkiler. Bu yüzden lisansı faydanın ~¼'ü ile sınırlı tuttuk ve pilotta faydayı segment segment ölçeceğiz. Hukuki yorum değil; şirketin regülasyon ekibiyle doğrulanacak. Ayrıca tüketiciye geçen kısım da bir değer: tarife baskısını azaltır (kamu yararı argümanı).
+
+**58. "Birim ekonominiz ne? Kaç müşteride başabaş?"**
+→ Tahmin [Analiz 33]. Şirket başı: lisans %25 × 1,77 TL/MWh × 2,5 TWh ≈ 1,11 mn TL/yıl; hizmet maliyeti ≈ 0,42 mn TL (bulut 0,15 + yarım kişi destek 0,27) → katkı 0,69 mn TL, brüt marj ~%62. 2. yıl sabit gider ~2,16 mn TL → başabaş ~3,2 şirket ya da iki şirketle ~5,9 TWh. Duyarlılık (2. yıl net, kurulum dahil, bildirim hariç): %15 payda 3/5/8 TWh → −1,80/−1,27/−0,48; %25 → −1,27/−0,39/+0,94; %35 → −0,74/+0,50/+2,36 mn TL. Temel durumda iki şirketle bildirim modülü olmadan başabaş yok; bu yüzden "2. yılda sınırda" diyoruz. En hassas değişken fayda payı ve hacim; ikisini de pilot ölçecek.
+
 ---
 
 ## Ezberlenecek 5 cevap

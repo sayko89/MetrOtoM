@@ -1,0 +1,75 @@
+{
+ "aciklama": "Analiz 34 – Rüzgâr hızını ayrı öznitelik olarak eklemek (2025, 2 gün önceki gerçek tahmin). Karar: eklenmedi; tüm yıl ve yaz kötüleşti, kış ve sıcak günlerde küçük iyileşme, tutarsız.",
+ "tum_test_2025": {
+  "A_takvim": {
+   "MAPE": 3.09,
+   "dengesizlik_degisim_%": 0.0
+  },
+  "B_tahmin": {
+   "MAPE": 2.82,
+   "dengesizlik_degisim_%": -13.7
+  },
+  "B_tahmin_ws": {
+   "MAPE": 2.83,
+   "dengesizlik_degisim_%": -12.4
+  }
+ },
+ "yaz_haz_eyl": {
+  "A_takvim": {
+   "MAPE": 3.97,
+   "dengesizlik_degisim_%": 0.0
+  },
+  "B_tahmin": {
+   "MAPE": 3.22,
+   "dengesizlik_degisim_%": -21.9
+  },
+  "B_tahmin_ws": {
+   "MAPE": 3.26,
+   "dengesizlik_degisim_%": -21.3
+  }
+ },
+ "kis_ara_sub": {
+  "A_takvim": {
+   "MAPE": 2.58,
+   "dengesizlik_degisim_%": 0.0
+  },
+  "B_tahmin": {
+   "MAPE": 2.1,
+   "dengesizlik_degisim_%": -27.8
+  },
+  "B_tahmin_ws": {
+   "MAPE": 2.03,
+   "dengesizlik_degisim_%": -28.7
+  }
+ },
+ "sicak_gunler_yazin_en_sicak_%20": {
+  "A_takvim": {
+   "MAPE": 4.05,
+   "dengesizlik_degisim_%": 0.0
+  },
+  "B_tahmin": {
+   "MAPE": 2.76,
+   "dengesizlik_degisim_%": -30.9
+  },
+  "B_tahmin_ws": {
+   "MAPE": 2.7,
+   "dengesizlik_degisim_%": -31.8
+  }
+ },
+ "kis_mevsimi_analiz27": {
+  "2024": {
+   "aylar": [
+    12
+   ],
+   "dengesizlik_degisim_%": -43.5
+  },
+  "2025": {
+   "aylar": [
+    1,
+    2,
+    12
+   ],
+   "dengesizlik_degisim_%": -27.8
+  }
+ }
+}

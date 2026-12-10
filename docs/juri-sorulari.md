@@ -267,6 +267,9 @@ Murat Ödemiş, Ali Erhan Zalluhoğlu ve Elif Tunalı Çalışkan geri bildiriml
 **68. "Yapay zekânız ne?"**
 → Makine öğrenmesi, XGBoost; iki gün önce yayımlanmış hava tahminiyle iki yıl test edildi [27]. Farkımız ekip: üç iklim bilimi ve meteoroloji mühendisi, bir yazılım mühendisi; sıcaklığın yanında hissedilen sıcaklık, nem, derece-saat ve sulama ihtiyacını (ET₀) katıyoruz, katkısı olmayanı (toprak nemi) eliyoruz [16, 31].
 
+**69. "Sunumunuz sıcaklık odaklı; başka meteorolojik değişken kullanıyor musunuz?"**
+→ Evet. Modelde: sıcaklık, hissedilen sıcaklık (sıcaklık, bağıl nem ve rüzgâr hızından), bağıl nem, güneş ışınımı, bulutluluk, soğutma ve ısıtma derece-saati, ısı birikimi. Etkinin çoğu sıcaklıktan gelir ama yalnız yaz değil: 2025 kışında (Aralık–Şubat) yanlış tahmin bedeli −%27,8, 2024 Aralık'ta −%43,5 [34]. Güneş ve bulut küçük ama olumlu katkı veriyor [31]. Rüzgâr hızını ayrı öznitelik olarak denedik, tutarsız çıktı (tüm yıl kötüleşti, kış ve sıcak günlerde biraz iyileşti), eklemedik [34]. Rüzgâr yönü ve yağış 2 gün önceki tahmin arşivimizde yok; İzmir'de imbat etkisi için pilotta ekleyeceğiz. Buharlaşma (ET₀) sulama modülünde; toprak nemi denenip elendi [16]. Ayrıntı: ek "Veri seçimi".
+
 ---
 
 ## Ezberlenecek 5 cevap

@@ -19,7 +19,7 @@ Hakem görüşü (9 Aralık 2026): mobil bildirimlerin abonede gerçek bir tasar
    **Ekledik:** Her bildirim sayısal bir karşılık taşır: bugün kWh (demodaki telefonda aylık tüketim ve 3.000 kWh sınırı), pilotta şirketin tarife verisiyle **TL** ("22:00'den sonra çalıştırırsanız bu ay ~X TL"). Yalnız çağrı içeren metin kullanılmaz. TL tutarını şirketin güncel tarife ve abone verisi olmadan uydurmuyoruz. Pilotta "TL karşılıklı" ve "yalnız bilgi" metinleri ayrı gruplarla karşılaştırılır. Şirkete, kaydırma yapan aboneye puan ya da kampanya verilip verilemeyeceğini soruyoruz (bkz. pilot-veri-talebi.md, soru 4).
 
 2. **Fark ettik:** Aralar yeterince uzun olunca sönen etki geri geliyor [3]; seyrek raporda etki raporlar arasında azalıp yeniyle artıyor [1].
-   **Ekledik:** "Haftada en fazla 2" kuralının dayanağı bu. Ayrıca **aynı sıcak dalga için tek bildirim** ve risk olmayan haftalarda bildirim yok kuralı; böylece her bildirim arasında doğal bir ara kalıyor.
+   **Ekledik:** İlk tasarımdaki "haftada en fazla 2" kotasının dayanağı bu; uygulamada bu sabit kota yerine dinamik bütçe kullanılıyor (aşağıda madde 2, Analiz 24). Ayrıca **aynı sıcak dalga için tek bildirim** ve risk olmayan haftalarda bildirim yok kuralı; böylece her bildirim arasında doğal bir ara kalıyor.
 
 3. **Fark ettik:** Bizim tasarımımızın (bir gün önce, yalnız risk günü) neredeyse aynısı ölçülmüş: önceki öğleden sonra gelen uyarı, ertesi gün 13:00–18:00'de tüketimi %3,8 düşürmüş ve aylık raporla birlikte etki toplanmış [4].
    **Ekledik:** Pilot için beklenen etki aralığını yazılı hale getirdik: risk günlerinde ilgili saatlerde **%2–4**, aylık toplamda **~%2**. İki kanal birlikte: risk günü uyarısı + aylık fatura özeti. Etki uyarılar bitince sürmediği için uyarılar sezon boyunca devam eder.

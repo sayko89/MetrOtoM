@@ -41,7 +41,7 @@ paths:
   /abone/bildirim-adaylari:
     post:
       summary: Anonim abone listesinden bildirim adaylarını ve önerilen metni üretir
-      description: Haftada en fazla 2 bildirim kuralı ve abonenin sıklık tercihi uygulanır (bkz. docs/bildirim-tasarimi.md).
+      description: Dinamik bildirim bütçesi uygulanır (canli/bildirim_butcesi.py) — risk eşiği aşılınca aday olunur; aynı aboneye aynı gerekçeyle 48 saat dolmadan tekrar anlık bildirim yok; üst üste 3 uyarıya etkileşim yoksa ay sonuna kadar yalnız özet. Sabit haftalık kota yok. Abonenin sıklık tercihi uygulanır (bkz. docs/bildirim-tasarimi.md).
       requestBody:
         required: true
         content:

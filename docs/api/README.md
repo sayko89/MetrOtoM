@@ -9,7 +9,7 @@ Hakem görüşü: ekip Samsun'da; Ege'deki saha doğrulaması ve mobil uygulama 
 |---|---|---|
 | `GET /portfoy/tahmin` | 48 saatlik tahmin, normal havaya göre hava etkisi, riskli saat | Tahmin ve portföy ekibi |
 | `GET /portfoy/riskli-saatler` | Ardışık risk aralıkları ve tahmini TL etkisi | Enerji ticareti |
-| `POST /abone/bildirim-adaylari` | Anonim abone listesinden bildirim önerisi; haftada en fazla 2 kuralı ve kontrol grubu işareti | Mobil uygulama ekibi |
+| `POST /abone/bildirim-adaylari` | Anonim abone listesinden bildirim önerisi; dinamik bildirim bütçesi (48 saat kuralı, 3 sessiz uyarıda soğuma; sabit haftalık kota yok) ve kontrol grubu işareti | Mobil uygulama ekibi |
 | `GET /sulama/et0` | FAO-56 bitki su ihtiyacı, gün gün | Tarımsal sulama abonelerine bildirim |
 | Webhook `riskOlustu` | Yeni risk aralığı oluşunca şirketin adresine bildirim | Entegrasyon |
 
